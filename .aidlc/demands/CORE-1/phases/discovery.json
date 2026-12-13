@@ -53,6 +53,13 @@
         "text": "esperamos adequacao as normas definidas, maior capacidade de teste, menor acoplamento",
         "by": "Gustavo",
         "at": "2026-12-13T20:06:54.949Z"
+      },
+      {
+        "id": "6d8960d7-7e06-4e26-bc2c-25532651c677",
+        "role": "agent",
+        "text": "Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos e existe algum prazo ou restrição técnica para a migração?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:06:59.843Z"
       }
     ]
   }

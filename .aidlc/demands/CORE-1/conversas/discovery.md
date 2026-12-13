@@ -15,3 +15,5 @@ Status: em andamento
 **Agente:** Qual resultado o time core espera com a migração e quais métricas indicariam sucesso, como cobertura de testes, tempo de desenvolvimento ou facilidade de substituição de tecnologias?
 
 **PO (Gustavo):** esperamos adequacao as normas definidas, maior capacidade de teste, menor acoplamento
+
+**Agente:** Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos e existe algum prazo ou restrição técnica para a migração?
