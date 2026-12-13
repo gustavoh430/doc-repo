@@ -27,7 +27,7 @@
    - A lógica foi desacoplada das implementações específicas.
 
 6. **Testes**
-   - Testes unitários para as novas interfaces e adaptadores foram criados.
+   - Testes unitários foram criados para as novas interfaces e adaptadores.
    - Testes de integração foram realizados para validar a comunicação entre componentes.
 
 7. **Documentação**
@@ -35,6 +35,6 @@
    - Instruções sobre como interagir com as novas portas e adaptadores foram incluídas.
 
 ## Observações Finais
-- A migração foi realizada sem a introdução de novas funcionalidades.
+- A migração foi realizada sem introduzir novas funcionalidades.
 - A cobertura de testes foi monitorada para mitigar riscos de falhas.
-- A comunicação com stakeholders foi mantida constante durante o processo.
+- Comunicação constante com stakeholders foi mantida sobre o progresso e impactos da migração.
