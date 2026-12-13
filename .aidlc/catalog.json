@@ -480,7 +480,7 @@
     {
       "id": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
       "origin": "local",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "active",
       "key": "dev",
       "name": "dev",
@@ -488,8 +488,12 @@
       "tags": [
         "engineering"
       ],
-      "inputs": [],
-      "outputs": []
+      "inputs": [
+        "plano"
+      ],
+      "outputs": [
+        "codigo alterado"
+      ]
     },
     {
       "id": "77b2e8a7-4700-42b4-ba33-3b29ef987fae",
