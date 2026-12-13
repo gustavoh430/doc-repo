@@ -32,6 +32,13 @@
         "text": "Qual sistemas, equipes ou tipos de usuários são diretamente afetados pelo erro de serialização em produção?",
         "by": "Agente de discovery",
         "at": "2026-12-13T16:40:25.515Z"
+      },
+      {
+        "id": "51f3aa01-780a-4aa9-8300-676add4666b0",
+        "role": "po",
+        "text": "teste teste teste",
+        "by": "Gustavo",
+        "at": "2026-12-13T16:40:34.386Z"
       }
     ]
   }

@@ -9,3 +9,5 @@ Status: em andamento
 **PO (Gustavo):** proxima pergunta
 
 **Agente:** Qual sistemas, equipes ou tipos de usuários são diretamente afetados pelo erro de serialização em produção?
+
+**PO (Gustavo):** teste teste teste
