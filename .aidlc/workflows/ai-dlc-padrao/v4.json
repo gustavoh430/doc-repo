@@ -1,0 +1,416 @@
+{
+  "number": 4,
+  "publishedAt": "2026-12-13T20:27:38.669Z",
+  "changelog": "tese",
+  "publishedBy": {
+    "memberId": "af905281-d2e2-4f22-8d63-7598ba34cf0c",
+    "name": "Gustavo"
+  },
+  "stages": [
+    {
+      "id": "st-discovery",
+      "name": "Discovery",
+      "phases": [
+        {
+          "id": "ph-discovery",
+          "key": "discovery",
+          "name": "Discovery",
+          "executorRoleId": "role-po",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-discovery-analyst",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-mapear-problema",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-entrevistar-stakeholders",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-analisar-contexto",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "01-discovery.md",
+            "title": "Discovery",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Descreva o problema, quem é afetado e o contexto atual.",
+          "conversation": {
+            "enabled": true,
+            "questions": [
+              "Qual problema queremos resolver e para quem?",
+              "Como isso acontece hoje? Quais são as dores do processo atual?",
+              "Qual resultado esperamos e como saberemos que deu certo (métricas)?",
+              "Quais regras de negócio, restrições regulatórias ou prazos existem?",
+              "O que está fora do escopo desta demanda?",
+              "Quem são os usuários e stakeholders impactados?",
+              "Há dependências, riscos ou dúvidas já conhecidos?"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-inception",
+      "name": "Inception",
+      "phases": [
+        {
+          "id": "ph-inception",
+          "key": "inception",
+          "name": "Inception",
+          "executorRoleId": "role-po",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-requirements-writer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-escrever-historias",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-criterios-de-aceite",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-priorizar-backlog",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-discovery",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "02-inception.md",
+            "title": "Inception",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Transforme o problema em histórias com critérios de aceite.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-solution",
+      "name": "Solution Design",
+      "phases": [
+        {
+          "id": "ph-solution",
+          "key": "solution-design",
+          "name": "Solution Design",
+          "executorRoleId": "role-tl",
+          "approverRoleId": "role-po",
+          "agent": {
+            "id": "ag-solution-architect",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-desenhar-arquitetura",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-registrar-adr",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-avaliar-riscos",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-inception",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "03-solution-design.md",
+            "title": "Solution Design",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Desenhe a solução, registre decisões e riscos.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-engineering",
+      "name": "Engineering",
+      "phases": [
+        {
+          "id": "ph-engineering",
+          "key": "engineering",
+          "name": "Engineering",
+          "executorRoleId": "role-dev",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-implementation-planner",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-quebrar-tarefas",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-plano-de-implementacao",
+              "version": "1.0.0"
+            },
+            {
+              "id": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
+              "version": "0.1.2"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-solution",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "04-engineering.md",
+            "title": "Engineering",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Engineering com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-quality",
+      "name": "Validação",
+      "phases": [
+        {
+          "id": "ph-quality",
+          "key": "quality",
+          "name": "Quality",
+          "executorRoleId": "role-qa",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-qa-engineer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-gerar-casos-de-teste",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-relatorio-de-qualidade",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-criterios-de-aceite",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-engineering",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "05-quality.md",
+            "title": "Quality",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Quality com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        },
+        {
+          "id": "ph-security",
+          "key": "security-review",
+          "name": "Security Review",
+          "executorRoleId": "role-tl",
+          "approverRoleId": "role-po",
+          "agent": {
+            "id": "ag-threat-modeler",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-modelagem-de-ameacas",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-checklist-owasp",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-engineering",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "05b-security-review.md",
+            "title": "Security Review",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": true,
+          "guidance": "Avalie ameaças e controles. Fase opcional: pode ser pulada com justificativa.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-delivery",
+      "name": "Delivery",
+      "phases": [
+        {
+          "id": "ph-delivery",
+          "key": "delivery",
+          "name": "Delivery",
+          "executorRoleId": "role-delivery",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-release-coordinator",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-plano-de-deploy",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-plano-de-rollback",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-quality",
+              "required": true
+            },
+            {
+              "phaseId": "ph-security",
+              "required": false
+            }
+          ],
+          "artifact": {
+            "fileName": "06-delivery.md",
+            "title": "Delivery",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Delivery com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-observability",
+      "name": "Observability",
+      "phases": [
+        {
+          "id": "ph-observability",
+          "key": "observability",
+          "name": "Observability",
+          "executorRoleId": "role-sre",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-sre-observer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-definir-slos",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-relatorio-de-observabilidade",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-delivery",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "07-observability.md",
+            "title": "Observability",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Observability com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    }
+  ]
+}
