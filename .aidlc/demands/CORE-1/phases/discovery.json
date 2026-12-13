@@ -88,6 +88,13 @@
         "text": "Quais dependências externas, riscos técnicos ou dúvidas conhecidas podem impedir concluir a migração até amanhã?",
         "by": "Agente de discovery",
         "at": "2026-12-13T20:08:00.092Z"
+      },
+      {
+        "id": "b2d4e949-154c-412e-bf1a-21efa6a27683",
+        "role": "po",
+        "text": "nenhuma",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:08:11.596Z"
       }
     ]
   }

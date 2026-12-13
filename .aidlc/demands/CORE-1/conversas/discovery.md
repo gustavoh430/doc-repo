@@ -25,3 +25,5 @@ Status: em andamento
 **PO (Gustavo):** nenhuma nova funcionalidade deve ser implementada e nada relacionado a infraestrutura
 
 **Agente:** Quais dependências externas, riscos técnicos ou dúvidas conhecidas podem impedir concluir a migração até amanhã?
+
+**PO (Gustavo):** nenhuma
