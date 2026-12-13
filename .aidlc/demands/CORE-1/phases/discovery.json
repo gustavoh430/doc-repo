@@ -95,6 +95,13 @@
         "text": "nenhuma",
         "by": "Gustavo",
         "at": "2026-12-13T20:08:11.596Z"
+      },
+      {
+        "id": "d19eddb4-11da-430f-a467-b35bdf137acf",
+        "role": "agent",
+        "text": "Além do time core, existem usuários finais ou outros stakeholders que devam ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:08:19.906Z"
       }
     ]
   }

@@ -27,3 +27,5 @@ Status: em andamento
 **Agente:** Quais dependências externas, riscos técnicos ou dúvidas conhecidas podem impedir concluir a migração até amanhã?
 
 **PO (Gustavo):** nenhuma
+
+**Agente:** Além do time core, existem usuários finais ou outros stakeholders que devam ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto?
