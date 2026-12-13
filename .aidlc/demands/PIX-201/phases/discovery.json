@@ -25,6 +25,13 @@
         "text": "proxima pergunta",
         "by": "Gustavo",
         "at": "2026-12-13T16:40:20.205Z"
+      },
+      {
+        "id": "d6d852e8-cf91-4b5e-b23d-f2d8b703e502",
+        "role": "agent",
+        "text": "Qual sistemas, equipes ou tipos de usuários são diretamente afetados pelo erro de serialização em produção?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T16:40:25.515Z"
       }
     ]
   }
