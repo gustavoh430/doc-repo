@@ -74,6 +74,13 @@
         "text": "Qual fica explicitamente fora do escopo da migração — por exemplo, novas funcionalidades, troca de tecnologias ou ajustes de infraestrutura — apesar do prazo de amanhã?",
         "by": "Agente de discovery",
         "at": "2026-12-13T20:07:26.350Z"
+      },
+      {
+        "id": "f6a8db32-aa5e-4b85-9120-dd0e402e050e",
+        "role": "po",
+        "text": "nenhuma nova funcionalidade deve ser implementada e nada relacionado a infraestrutura",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:07:55.084Z"
       }
     ]
   }
