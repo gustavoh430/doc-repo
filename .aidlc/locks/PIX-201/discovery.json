@@ -1,0 +1,12 @@
+{
+  "id": "b2aaab5a-5f63-4ca8-8e1a-81a6f049fe4e",
+  "demandId": "570faef6-d9b1-4106-947d-62dc72ac97a3",
+  "phaseId": "ph-discovery",
+  "demandKey": "PIX-201",
+  "phaseKey": "discovery",
+  "memberId": "af905281-d2e2-4f22-8d63-7598ba34cf0c",
+  "memberName": "Gustavo",
+  "at": "2026-12-13T16:41:26.272Z",
+  "expiresAt": "2026-12-13T18:41:26.272Z",
+  "baseVersion": 1
+}
