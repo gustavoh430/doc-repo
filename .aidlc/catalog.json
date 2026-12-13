@@ -141,6 +141,21 @@
         "engineering"
       ],
       "status": "active"
+    },
+    {
+      "id": "c672bb01-d30b-4863-8437-49063dd54a07",
+      "origin": "local",
+      "version": "0.1.0",
+      "status": "active",
+      "key": "implamentar",
+      "name": "aplicar codigo",
+      "description": "aplica a alteracao gerada pelo plano na pasta do workspace",
+      "compatibleSkillTags": [
+        "engineering"
+      ],
+      "suggestedRoleKeys": [
+        "TL"
+      ]
     }
   ],
   "skills": [
