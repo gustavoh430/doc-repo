@@ -18,6 +18,13 @@
         "text": "Qual problema concreto na manutenção ou evolução do `loginproject` motivou a migração para arquitetura hexagonal, e quais desenvolvedores ou equipes são mais afetados por ele?",
         "by": "Agente de discovery",
         "at": "2026-12-13T20:04:58.322Z"
+      },
+      {
+        "id": "0185758c-d039-4dda-a853-c863b5083676",
+        "role": "po",
+        "text": "precisamos adequar ao padrao atual de arquitetura. Por enquanto, somente o time core é afetada por ele",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:05:37.837Z"
       }
     ]
   }
