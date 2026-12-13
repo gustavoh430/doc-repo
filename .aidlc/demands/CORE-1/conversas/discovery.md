@@ -13,3 +13,5 @@ Status: em andamento
 **PO (Gustavo):** Muito acoplamento e pouca divisao de responsabilidades
 
 **Agente:** Qual resultado o time core espera com a migração e quais métricas indicariam sucesso, como cobertura de testes, tempo de desenvolvimento ou facilidade de substituição de tecnologias?
+
+**PO (Gustavo):** esperamos adequacao as normas definidas, maior capacidade de teste, menor acoplamento
