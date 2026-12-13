@@ -1,5 +1,17 @@
 {
   "phaseId": "ph-discovery",
   "status": "ready",
-  "artifacts": []
+  "artifacts": [],
+  "conversation": {
+    "status": "open",
+    "messages": [
+      {
+        "id": "d520a642-4927-4624-b3fa-69660ae8c4b1",
+        "role": "po",
+        "text": "Quero corrigir um erro em producao relacionado a serializacao do jackson 2 para o jackson 3",
+        "by": "Gustavo",
+        "at": "2026-12-13T16:39:18.047Z"
+      }
+    ]
+  }
 }
