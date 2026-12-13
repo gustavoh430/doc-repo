@@ -526,6 +526,24 @@
         "tarefas"
       ],
       "status": "active"
+    },
+    {
+      "id": "a0ae9427-a3ba-4f0e-a2f3-2a8d343a5cfc",
+      "key": "plano-de-implementacao-local",
+      "name": "Plano de implementação (local)",
+      "description": "Sequência, dependências e pontos de atenção.",
+      "version": "0.1.0",
+      "origin": "local",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas"
+      ],
+      "outputs": [
+        "plano"
+      ],
+      "status": "active"
     }
   ]
 }
