@@ -1,5 +1,56 @@
 {
   "phaseId": "ph-engineering",
-  "status": "ready",
-  "artifacts": []
+  "status": "review",
+  "artifacts": [
+    {
+      "id": "9c06c523-a18b-4dce-b338-e4a1b0b14f09",
+      "version": 1,
+      "fileName": "04-engineering.md",
+      "content": "# Engineering · PIX-201\n\n## Tarefas\n\n1. **Revisão dos Endpoints**\n   - Analisar todos os endpoints que utilizam a serialização com Jackson 2.\n   - Identificar as mudanças necessárias para a migração para Jackson 3.\n\n2. **Atualização da Biblioteca**\n   - Substituir a dependência de Jackson 2 pela Jackson 3 no projeto.\n   - Verificar a compatibilidade da nova versão com o código existente.\n\n3. **Implementação da Serialização**\n   - Adaptar o código dos endpoints para utilizar a nova API de serialização do Jackson 3.\n   - Testar a serialização de dados em cada endpoint.\n\n4. **Testes Unitários**\n   - Criar ou atualizar testes unitários para todos os endpoints afetados.\n   - Garantir que todos os testes passem com a nova implementação.\n\n5. **Testes de Integração**\n   - Realizar testes de integração com o banco de dados e serviços externos.\n   - Validar que a migração não impactou a comunicação com sistemas externos.\n\n6. **Backup de Dados**\n   - Realizar backup completo do banco de dados antes da migração.\n   - Documentar o processo de backup e restauração.\n\n7. **Validação de Dados**\n   - Após a migração, validar a integridade dos dados no banco.\n   - Comparar os dados antes e depois da migração para garantir que não houve perda.\n\n8. **Documentação**\n   - Atualizar a documentação do projeto para refletir as mudanças realizadas.\n   - Incluir informações sobre a nova versão do Jackson e suas funcionalidades.\n\n## Plano de Implementação\n\n1. **Sequência de Tarefas**\n   - Iniciar com a revisão dos endpoints.\n   - Atualizar a biblioteca e implementar a serialização.\n   - Criar/atualizar testes unitários.\n   - Realizar testes de integração.\n   - Executar o backup de dados.\n   - Validar dados após a migração.\n   - Atualizar a documentação.\n\n2. **Dependências**\n   - A tarefa de atualização da biblioteca depende da revisão dos endpoints.\n   - Os testes unitários dependem da implementação da serialização.\n   - Os testes de integração dependem da conclusão dos testes unitários.\n   - A validação de dados depende da realização do backup.\n\n3. **Pontos de Atenção**\n   - Monitorar o tempo de desenvolvimento devido à necessidade de testes rigorosos.\n   - Garantir que todas as dependências externas sejam mapeadas antes da migração.\n   - Realizar a validação de dados com cuidado para evitar perda de informações.",
+      "createdAt": "2026-12-13T19:49:28.113Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "engineering",
+        "agent": "Implementation Planner",
+        "skills": [
+          "Quebrar tarefas",
+          "Plano de implementação"
+        ],
+        "simulated": false,
+        "model": "copilot"
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-13T19:49:21.538Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-implementation-planner",
+        "name": "Implementation Planner",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-quebrar-tarefas",
+        "name": "Quebrar tarefas",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-plano-de-implementacao",
+        "name": "Plano de implementação",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-13T19:49:28.113Z"
+  }
 }
