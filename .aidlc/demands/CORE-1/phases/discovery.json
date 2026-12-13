@@ -39,6 +39,13 @@
         "text": "Muito acoplamento e pouca divisao de responsabilidades",
         "by": "Gustavo",
         "at": "2026-12-13T20:06:14.905Z"
+      },
+      {
+        "id": "ae912716-2ac2-42ec-8e6b-2da0a7954021",
+        "role": "agent",
+        "text": "Qual resultado o time core espera com a migração e quais métricas indicariam sucesso, como cobertura de testes, tempo de desenvolvimento ou facilidade de substituição de tecnologias?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:06:19.213Z"
       }
     ]
   }

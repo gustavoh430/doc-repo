@@ -11,3 +11,5 @@ Status: em andamento
 **Agente:** Quais dores o MVC atual causa ao time core, por exemplo, dificuldade para testar, acoplar serviços ou trocar tecnologias?
 
 **PO (Gustavo):** Muito acoplamento e pouca divisao de responsabilidades
+
+**Agente:** Qual resultado o time core espera com a migração e quais métricas indicariam sucesso, como cobertura de testes, tempo de desenvolvimento ou facilidade de substituição de tecnologias?
