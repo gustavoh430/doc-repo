@@ -11,28 +11,23 @@
    - Criar interfaces para as portas de saída (`UserRepository`, `NotificationService`).
 
 3. **Implementação dos Adaptadores de Entrada**
-   - Desenvolver controladores HTTP para as portas de entrada.
-   - Garantir que os adaptadores de entrada chamem as portas de entrada corretamente.
+   - Desenvolver controladores HTTP ou CLI que implementem as portas de entrada.
 
 4. **Implementação dos Adaptadores de Saída**
-   - Criar implementações para os repositórios e serviços de terceiros.
-   - Assegurar que os adaptadores de saída se comuniquem com as portas de saída.
+   - Criar implementações para os repositórios e serviços de terceiros que implementem as portas de saída.
 
-5. **Integração com Banco de Dados**
+5. **Integração com o Banco de Dados**
    - Adaptar o acesso ao banco de dados utilizando o repositório definido.
-   - Testar a persistência de dados após a migração.
 
 6. **Integração com Serviços Externos**
-   - Revisar e adaptar as integrações com APIs externas.
-   - Testar a comunicação com serviços externos.
+   - Adaptar as chamadas para APIs externas utilizando os adaptadores de saída.
 
-7. **Testes Abrangentes**
-   - Criar e executar testes unitários e de integração.
-   - Garantir que a cobertura de testes seja maior que a atual.
+7. **Testes**
+   - Criar testes unitários para as portas e adaptadores.
+   - Realizar testes de integração para garantir a funcionalidade da aplicação.
 
 8. **Documentação**
-   - Atualizar a documentação da arquitetura da aplicação.
-   - Comunicar as mudanças para os stakeholders.
+   - Atualizar a documentação da aplicação para refletir a nova arquitetura.
 
 ## Plano de Implementação
 
@@ -40,15 +35,19 @@
    - Iniciar com a análise do código existente.
    - Definir as portas antes de implementar os adaptadores.
    - Implementar adaptadores de entrada e saída em sequência.
-   - Realizar integrações com banco de dados e serviços externos.
-   - Concluir com testes abrangentes e documentação.
+   - Integrar com o banco de dados e serviços externos.
+   - Finalizar com testes e documentação.
 
 2. **Dependências**
-   - A implementação dos adaptadores de entrada depende da definição das portas.
-   - A implementação dos adaptadores de saída depende da criação das interfaces correspondentes.
-   - Os testes dependem da conclusão das implementações.
+   - A implementação dos adaptadores depende da definição das portas.
+   - Os testes dependem da conclusão da implementação dos adaptadores.
 
 3. **Pontos de Atenção**
-   - Monitorar a cobertura de testes durante a migração.
-   - Garantir que as integrações com serviços externos sejam revisadas e testadas.
-   - Manter comunicação constante com stakeholders sobre o progresso e impactos da migração.
+   - Garantir que a lógica de negócio no domínio não seja alterada durante a migração.
+   - Manter comunicação constante com stakeholders sobre o progresso e riscos.
+   - Realizar testes abrangentes para mitigar riscos de falhas na migração.
+
+## Considerações Finais
+
+- A migração para a arquitetura hexagonal deve ser realizada com foco na manutenção da funcionalidade existente.
+- A comunicação e o alinhamento com a equipe e stakeholders são cruciais para o sucesso da migração.
