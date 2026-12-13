@@ -46,6 +46,13 @@
         "text": "Que comportamento incorreto ou exceção é observado hoje no ambiente de produção?",
         "by": "Agente de discovery",
         "at": "2026-12-13T16:40:39.021Z"
+      },
+      {
+        "id": "6c16b34b-4ded-4c01-a5ac-a7fa4694a760",
+        "role": "po",
+        "text": "teste teste teste",
+        "by": "Gustavo",
+        "at": "2026-12-13T16:40:46.776Z"
       }
     ]
   }
