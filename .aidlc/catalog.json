@@ -476,6 +476,20 @@
         "publisher": "SecLab Fictícia",
         "installedAt": "2026-12-01T12:00:00.000Z"
       }
+    },
+    {
+      "id": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
+      "origin": "local",
+      "version": "0.1.0",
+      "status": "active",
+      "key": "dev",
+      "name": "dev",
+      "description": "Executar uma implementacao de codigo diretamente a partir de um artefato de plano de implementacao criado anteriormente, no codigo do workspace com validacao segura e minimo desvio em relacao ao artefato",
+      "tags": [
+        "dev"
+      ],
+      "inputs": [],
+      "outputs": []
     }
   ]
 }
