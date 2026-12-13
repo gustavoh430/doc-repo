@@ -19,3 +19,5 @@ Status: em andamento
 **Agente:** Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos e existe algum prazo ou restrição técnica para a migração?
 
 **PO (Gustavo):** somente o hexagonal. O prazo é amanha
+
+**Agente:** Qual fica explicitamente fora do escopo da migração — por exemplo, novas funcionalidades, troca de tecnologias ou ajustes de infraestrutura — apesar do prazo de amanhã?

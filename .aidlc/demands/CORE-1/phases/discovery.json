@@ -67,6 +67,13 @@
         "text": "somente o hexagonal. O prazo é amanha",
         "by": "Gustavo",
         "at": "2026-12-13T20:07:21.763Z"
+      },
+      {
+        "id": "fda78eab-b5cd-45e3-a260-9d5ba29bc39f",
+        "role": "agent",
+        "text": "Qual fica explicitamente fora do escopo da migração — por exemplo, novas funcionalidades, troca de tecnologias ou ajustes de infraestrutura — apesar do prazo de amanhã?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:07:26.350Z"
       }
     ]
   }
