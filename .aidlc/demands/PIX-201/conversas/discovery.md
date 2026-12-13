@@ -11,3 +11,5 @@ Status: em andamento
 **Agente:** Qual sistemas, equipes ou tipos de usuários são diretamente afetados pelo erro de serialização em produção?
 
 **PO (Gustavo):** teste teste teste
+
+**Agente:** Que comportamento incorreto ou exceção é observado hoje no ambiente de produção?
