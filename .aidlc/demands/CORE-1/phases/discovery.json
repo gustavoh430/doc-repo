@@ -1,5 +1,17 @@
 {
   "phaseId": "ph-discovery",
   "status": "ready",
-  "artifacts": []
+  "artifacts": [],
+  "conversation": {
+    "status": "open",
+    "messages": [
+      {
+        "id": "dcb60774-daa1-4be5-9f5b-aa6619b9fa70",
+        "role": "po",
+        "text": "A aplicacao de nome loginproject, encontrada em https://github.com/gustavoh430/loginproject, está numa arquitetura mvc, mas quero transformar em hexagonal, seguindo o padrao de mercado",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:04:53.680Z"
+      }
+    ]
+  }
 }
