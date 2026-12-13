@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-solution",
-  "status": "review",
+  "status": "approved",
   "artifacts": [
     {
       "id": "18862e37-9c72-478e-b6c1-0c0ce98c629e",
@@ -8,7 +8,7 @@
       "fileName": "03-solution-design.md",
       "content": "# Solution Design · PIX-201\n\n## Arquitetura da Solução\n\n### Componentes\n- **Aplicação Principal**: Sistema que utiliza Jackson para serialização de dados.\n- **Endpoints**: Interfaces que recebem requisições e retornam respostas.\n- **Biblioteca Jackson 3**: Nova versão da biblioteca para serialização.\n\n### Integrações\n- **Banco de Dados**: Armazenamento de dados que será acessado pela aplicação.\n- **Serviços Externos**: APIs que podem ser afetadas pela migração.\n\n### Fluxos\n1. **Requisição do Usuário**: O usuário realiza uma requisição em um dos endpoints.\n2. **Processamento da Requisição**: A aplicação utiliza Jackson 3 para serializar os dados.\n3. **Resposta ao Usuário**: A resposta é enviada ao usuário com os dados serializados corretamente.\n\n## Decisões de Arquitetura (ADR)\n\n1. **Decisão**: Migrar de Jackson 2 para Jackson 3.\n   - **Justificativa**: Melhorias de desempenho e novas funcionalidades na versão 3.\n   - **Impacto**: Necessidade de revisar todos os endpoints que utilizam a serialização.\n\n2. **Decisão**: Realizar testes em todos os endpoints após a migração.\n   - **Justificativa**: Garantir que a funcionalidade não seja afetada.\n   - **Impacto**: Aumento no tempo de desenvolvimento, mas redução de riscos.\n\n## Riscos e Mitigações\n\n1. **Risco**: Possibilidade de novos erros de serialização após a migração.\n   - **Mitigação**: Implementar uma fase de testes rigorosos em todos os endpoints.\n\n2. **Risco**: Dependências de outros sistemas que podem impactar a migração.\n   - **Mitigação**: Mapear todas as dependências e realizar testes de integração.\n\n3. **Risco**: Perda de dados durante a migração.\n   - **Mitigação**: Realizar backups completos antes da migração e validar a integridade dos dados após a migração.",
       "createdAt": "2026-12-13T19:32:49.858Z",
-      "state": "draft",
+      "state": "approved",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "solution-design",
@@ -20,6 +20,11 @@
         ],
         "simulated": false,
         "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-13T19:49:13.030Z",
+        "note": ""
       }
     }
   ],
