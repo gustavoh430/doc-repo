@@ -81,6 +81,13 @@
         "text": "nenhuma nova funcionalidade deve ser implementada e nada relacionado a infraestrutura",
         "by": "Gustavo",
         "at": "2026-12-13T20:07:55.084Z"
+      },
+      {
+        "id": "587b164d-0bf4-4136-8a69-df2a66584669",
+        "role": "agent",
+        "text": "Quais dependências externas, riscos técnicos ou dúvidas conhecidas podem impedir concluir a migração até amanhã?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:08:00.092Z"
       }
     ]
   }

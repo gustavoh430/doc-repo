@@ -23,3 +23,5 @@ Status: em andamento
 **Agente:** Qual fica explicitamente fora do escopo da migração — por exemplo, novas funcionalidades, troca de tecnologias ou ajustes de infraestrutura — apesar do prazo de amanhã?
 
 **PO (Gustavo):** nenhuma nova funcionalidade deve ser implementada e nada relacionado a infraestrutura
+
+**Agente:** Quais dependências externas, riscos técnicos ou dúvidas conhecidas podem impedir concluir a migração até amanhã?
