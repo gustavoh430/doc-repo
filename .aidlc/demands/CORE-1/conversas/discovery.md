@@ -9,3 +9,5 @@ Status: em andamento
 **PO (Gustavo):** precisamos adequar ao padrao atual de arquitetura. Por enquanto, somente o time core é afetada por ele
 
 **Agente:** Quais dores o MVC atual causa ao time core, por exemplo, dificuldade para testar, acoplar serviços ou trocar tecnologias?
+
+**PO (Gustavo):** Muito acoplamento e pouca divisao de responsabilidades

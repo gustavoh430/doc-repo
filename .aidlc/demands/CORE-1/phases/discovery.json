@@ -32,6 +32,13 @@
         "text": "Quais dores o MVC atual causa ao time core, por exemplo, dificuldade para testar, acoplar serviços ou trocar tecnologias?",
         "by": "Agente de discovery",
         "at": "2026-12-13T20:05:42.168Z"
+      },
+      {
+        "id": "37fc258f-4906-4dd0-81f3-7663e894248c",
+        "role": "po",
+        "text": "Muito acoplamento e pouca divisao de responsabilidades",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:06:14.905Z"
       }
     ]
   }
