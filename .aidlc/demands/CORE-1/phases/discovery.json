@@ -60,6 +60,13 @@
         "text": "Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos e existe algum prazo ou restrição técnica para a migração?",
         "by": "Agente de discovery",
         "at": "2026-12-13T20:06:59.843Z"
+      },
+      {
+        "id": "7e251f9c-88cf-4c76-9dc9-30a735dc0590",
+        "role": "po",
+        "text": "somente o hexagonal. O prazo é amanha",
+        "by": "Gustavo",
+        "at": "2026-12-13T20:07:21.763Z"
       }
     ]
   }

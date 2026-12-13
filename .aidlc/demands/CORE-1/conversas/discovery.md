@@ -17,3 +17,5 @@ Status: em andamento
 **PO (Gustavo):** esperamos adequacao as normas definidas, maior capacidade de teste, menor acoplamento
 
 **Agente:** Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos e existe algum prazo ou restrição técnica para a migração?
+
+**PO (Gustavo):** somente o hexagonal. O prazo é amanha
