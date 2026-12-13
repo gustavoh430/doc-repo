@@ -490,6 +490,24 @@
       ],
       "inputs": [],
       "outputs": []
+    },
+    {
+      "id": "77b2e8a7-4700-42b4-ba33-3b29ef987fae",
+      "key": "mapear-problema-local",
+      "name": "Mapear problema (local)",
+      "description": "Descreve o problema e quem é afetado.",
+      "version": "0.1.0",
+      "origin": "local",
+      "tags": [
+        "discovery"
+      ],
+      "inputs": [
+        "briefing"
+      ],
+      "outputs": [
+        "mapa do problema"
+      ],
+      "status": "active"
     }
   ]
 }
