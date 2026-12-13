@@ -11,6 +11,13 @@
         "text": "A aplicacao de nome loginproject, encontrada em https://github.com/gustavoh430/loginproject, está numa arquitetura mvc, mas quero transformar em hexagonal, seguindo o padrao de mercado",
         "by": "Gustavo",
         "at": "2026-12-13T20:04:53.680Z"
+      },
+      {
+        "id": "592f455c-add7-4fe8-9c4b-fef34a3f32f3",
+        "role": "agent",
+        "text": "Qual problema concreto na manutenção ou evolução do `loginproject` motivou a migração para arquitetura hexagonal, e quais desenvolvedores ou equipes são mais afetados por ele?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:04:58.322Z"
       }
     ]
   }

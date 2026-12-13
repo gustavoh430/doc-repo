@@ -3,3 +3,5 @@
 Status: em andamento
 
 **PO (Gustavo):** A aplicacao de nome loginproject, encontrada em https://github.com/gustavoh430/loginproject, está numa arquitetura mvc, mas quero transformar em hexagonal, seguindo o padrao de mercado
+
+**Agente:** Qual problema concreto na manutenção ou evolução do `loginproject` motivou a migração para arquitetura hexagonal, e quais desenvolvedores ou equipes são mais afetados por ele?
