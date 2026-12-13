@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-inception",
-  "status": "review",
+  "status": "approved",
   "artifacts": [
     {
       "id": "4c547015-f605-45b2-aa0c-2016af238388",
@@ -8,7 +8,7 @@
       "fileName": "02-inception.md",
       "content": "# Inception · PIX-201\n\n## Histórias de Usuário\n\n### História 1\nComo **desenvolvedor**, quero **corrigir o erro de serialização ao migrar do Jackson 2 para o Jackson 3**, para **garantir que os dados sejam serializados corretamente e a aplicação funcione sem interrupções**.\n\n## Critérios de Aceite\n\n- **Dado** que o sistema está utilizando Jackson 3,\n- **Quando** um usuário realiza uma requisição nos endpoints afetados,\n- **Então** os dados devem ser serializados corretamente sem erros.\n\n## Prioridade do Backlog\n\n1. **História 1**: Corrigir o erro de serialização ao migrar do Jackson 2 para o Jackson 3.  \n   - **Valor**: Alto (impacta a funcionalidade e a experiência do usuário).\n   - **Risco**: Médio (possibilidade de novos erros após a migração).\n\n## Observações\n\n- A migração deve ser realizada sem perda de dados.\n- Todos os endpoints devem ser testados para garantir a funcionalidade após a migração.\n- Alterações em outros sistemas que não estão diretamente relacionados à serialização do Jackson estão fora de escopo.\n- A equipe deve considerar as dependências de outros sistemas que possam impactar a migração.",
       "createdAt": "2026-12-13T16:42:18.068Z",
-      "state": "draft",
+      "state": "approved",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "inception",
@@ -20,6 +20,11 @@
         ],
         "simulated": false,
         "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-13T16:42:45.804Z",
+        "note": ""
       }
     }
   ],
