@@ -1,0 +1,481 @@
+{
+  "agents": [
+    {
+      "id": "ag-discovery-analyst",
+      "key": "discovery-analyst",
+      "name": "Discovery Analyst",
+      "description": "Mapeia o problema, o contexto e os stakeholders.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "PO"
+      ],
+      "compatibleSkillTags": [
+        "discovery"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-requirements-writer",
+      "key": "requirements-writer",
+      "name": "Requirements Writer",
+      "description": "Escreve histórias e critérios de aceite.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "PO"
+      ],
+      "compatibleSkillTags": [
+        "requirements"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-solution-architect",
+      "key": "solution-architect",
+      "name": "Solution Architect",
+      "description": "Desenha a solução e registra decisões de arquitetura.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "TL"
+      ],
+      "compatibleSkillTags": [
+        "architecture"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-implementation-planner",
+      "key": "implementation-planner",
+      "name": "Implementation Planner",
+      "description": "Quebra a solução em tarefas e plano de implementação.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "Dev",
+        "TL"
+      ],
+      "compatibleSkillTags": [
+        "engineering"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-qa-engineer",
+      "key": "qa-engineer",
+      "name": "QA Engineer",
+      "description": "Planeja testes e consolida a qualidade.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "QA"
+      ],
+      "compatibleSkillTags": [
+        "quality"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-release-coordinator",
+      "key": "release-coordinator",
+      "name": "Release Coordinator",
+      "description": "Planeja deploy e rollback.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "Delivery"
+      ],
+      "compatibleSkillTags": [
+        "delivery"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-sre-observer",
+      "key": "sre-observer",
+      "name": "SRE Observer",
+      "description": "Define SLOs e acompanha a observabilidade.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "SRE"
+      ],
+      "compatibleSkillTags": [
+        "observability"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-threat-modeler",
+      "key": "threat-modeler",
+      "name": "Threat Modeler",
+      "description": "Modela ameaças por componente e sugere mitigações.",
+      "version": "1.0.0",
+      "origin": "marketplace",
+      "suggestedRoleKeys": [
+        "TL"
+      ],
+      "compatibleSkillTags": [
+        "security"
+      ],
+      "status": "active",
+      "source": {
+        "listingId": "mk-threat-modeler",
+        "publisher": "SecLab Fictícia",
+        "installedAt": "2026-12-01T12:00:00.000Z"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk-mapear-problema",
+      "key": "mapear-problema",
+      "name": "Mapear problema",
+      "description": "Descreve o problema e quem é afetado.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "discovery"
+      ],
+      "inputs": [
+        "briefing"
+      ],
+      "outputs": [
+        "mapa do problema"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-entrevistar-stakeholders",
+      "key": "entrevistar-stakeholders",
+      "name": "Entrevistar stakeholders",
+      "description": "Roteiro e síntese de entrevistas.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "discovery"
+      ],
+      "inputs": [
+        "lista de stakeholders"
+      ],
+      "outputs": [
+        "síntese"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-analisar-contexto",
+      "key": "analisar-contexto",
+      "name": "Analisar contexto",
+      "description": "Levanta restrições, sistemas e dados envolvidos.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "discovery",
+        "architecture"
+      ],
+      "inputs": [],
+      "outputs": [
+        "contexto"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-escrever-historias",
+      "key": "escrever-historias",
+      "name": "Escrever histórias",
+      "description": "Histórias de usuário no formato padrão.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "requirements"
+      ],
+      "inputs": [
+        "mapa do problema"
+      ],
+      "outputs": [
+        "histórias"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-criterios-de-aceite",
+      "key": "criterios-de-aceite",
+      "name": "Critérios de aceite",
+      "description": "Critérios em Dado/Quando/Então.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "requirements",
+        "quality"
+      ],
+      "inputs": [
+        "histórias"
+      ],
+      "outputs": [
+        "critérios"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-priorizar-backlog",
+      "key": "priorizar-backlog",
+      "name": "Priorizar backlog",
+      "description": "Ordena histórias por valor e risco.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "requirements"
+      ],
+      "inputs": [
+        "histórias"
+      ],
+      "outputs": [
+        "backlog"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-desenhar-arquitetura",
+      "key": "desenhar-arquitetura",
+      "name": "Desenhar arquitetura",
+      "description": "Componentes, integrações e fluxos.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "architecture"
+      ],
+      "inputs": [
+        "histórias"
+      ],
+      "outputs": [
+        "desenho"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-registrar-adr",
+      "key": "registrar-adr",
+      "name": "Registrar ADR",
+      "description": "Registra decisões de arquitetura.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "architecture"
+      ],
+      "inputs": [
+        "desenho"
+      ],
+      "outputs": [
+        "ADR"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-avaliar-riscos",
+      "key": "avaliar-riscos",
+      "name": "Avaliar riscos",
+      "description": "Lista riscos técnicos e mitigações.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "architecture",
+        "security"
+      ],
+      "inputs": [
+        "desenho"
+      ],
+      "outputs": [
+        "riscos"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-quebrar-tarefas",
+      "key": "quebrar-tarefas",
+      "name": "Quebrar tarefas",
+      "description": "Divide o trabalho em tarefas pequenas.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "desenho"
+      ],
+      "outputs": [
+        "tarefas"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-plano-de-implementacao",
+      "key": "plano-de-implementacao",
+      "name": "Plano de implementação",
+      "description": "Sequência, dependências e pontos de atenção.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas"
+      ],
+      "outputs": [
+        "plano"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-gerar-casos-de-teste",
+      "key": "gerar-casos-de-teste",
+      "name": "Gerar casos de teste",
+      "description": "Casos de teste a partir dos critérios.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality"
+      ],
+      "inputs": [
+        "critérios"
+      ],
+      "outputs": [
+        "casos de teste"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-relatorio-de-qualidade",
+      "key": "relatorio-de-qualidade",
+      "name": "Relatório de qualidade",
+      "description": "Consolida resultados e riscos de qualidade.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality"
+      ],
+      "inputs": [
+        "casos de teste"
+      ],
+      "outputs": [
+        "relatório"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-plano-de-deploy",
+      "key": "plano-de-deploy",
+      "name": "Plano de deploy",
+      "description": "Passos, janelas e responsáveis.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "delivery"
+      ],
+      "inputs": [
+        "plano"
+      ],
+      "outputs": [
+        "plano de deploy"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-plano-de-rollback",
+      "key": "plano-de-rollback",
+      "name": "Plano de rollback",
+      "description": "Como voltar atrás com segurança.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "delivery"
+      ],
+      "inputs": [
+        "plano de deploy"
+      ],
+      "outputs": [
+        "rollback"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-definir-slos",
+      "key": "definir-slos",
+      "name": "Definir SLOs",
+      "description": "Indicadores e metas de serviço.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "observability"
+      ],
+      "inputs": [],
+      "outputs": [
+        "SLOs"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-relatorio-de-observabilidade",
+      "key": "relatorio-de-observabilidade",
+      "name": "Relatório de observabilidade",
+      "description": "Painéis e alertas sugeridos.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "observability"
+      ],
+      "inputs": [
+        "SLOs"
+      ],
+      "outputs": [
+        "relatório"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-modelagem-de-ameacas",
+      "key": "modelagem-de-ameacas",
+      "name": "Modelagem de ameaças",
+      "description": "Identifica ameaças com STRIDE.",
+      "version": "1.0.0",
+      "origin": "marketplace",
+      "tags": [
+        "security"
+      ],
+      "inputs": [
+        "desenho"
+      ],
+      "outputs": [
+        "ameaças"
+      ],
+      "status": "active",
+      "source": {
+        "listingId": "mk-modelagem-de-ameacas",
+        "publisher": "SecLab Fictícia",
+        "installedAt": "2026-12-01T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "sk-checklist-owasp",
+      "key": "checklist-owasp",
+      "name": "Checklist OWASP",
+      "description": "Verifica o OWASP Top 10 de forma guiada.",
+      "version": "1.0.0",
+      "origin": "marketplace",
+      "tags": [
+        "security"
+      ],
+      "inputs": [],
+      "outputs": [
+        "checklist"
+      ],
+      "status": "active",
+      "source": {
+        "listingId": "mk-checklist-owasp",
+        "publisher": "SecLab Fictícia",
+        "installedAt": "2026-12-01T12:00:00.000Z"
+      }
+    }
+  ]
+}

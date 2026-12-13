@@ -1,0 +1,57 @@
+{
+  "name": "Core",
+  "repo": "gustavoh430/doc-repo",
+  "harness": "",
+  "okf": "",
+  "branch": "main",
+  "channel": "",
+  "teamsSimulation": true,
+  "defaultWorkflowId": "wf-padrao",
+  "roles": [
+    {
+      "id": "role-po",
+      "key": "PO",
+      "name": "Product Owner",
+      "builtin": true
+    },
+    {
+      "id": "role-tl",
+      "key": "TL",
+      "name": "Tech Lead",
+      "builtin": true
+    },
+    {
+      "id": "role-dev",
+      "key": "Dev",
+      "name": "Desenvolvimento",
+      "builtin": true
+    },
+    {
+      "id": "role-qa",
+      "key": "QA",
+      "name": "Qualidade",
+      "builtin": true
+    },
+    {
+      "id": "role-delivery",
+      "key": "Delivery",
+      "name": "Delivery",
+      "builtin": true
+    },
+    {
+      "id": "role-sre",
+      "key": "SRE",
+      "name": "SRE",
+      "builtin": true
+    }
+  ],
+  "members": [
+    {
+      "id": "af905281-d2e2-4f22-8d63-7598ba34cf0c",
+      "name": "Gustavo",
+      "roleId": "role-tl",
+      "git": "gustavoh430",
+      "email": "gustavoh430@gmail.com"
+    }
+  ]
+}

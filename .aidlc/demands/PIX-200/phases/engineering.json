@@ -1,0 +1,84 @@
+{
+  "phaseId": "ph-engineering",
+  "status": "approved",
+  "artifacts": [
+    {
+      "id": "art-PIX-200-engineering-1",
+      "version": 1,
+      "fileName": "04-engineering.md",
+      "content": "# Engineering · PIX-200\n\n> Artefato de exemplo da fixture (simulado).\n",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "state": "superseded",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "engineering",
+        "agent": "Implementation Planner",
+        "skills": [
+          "Quebrar tarefas",
+          "Plano de implementação"
+        ],
+        "simulated": true
+      },
+      "decision": {
+        "by": "Fixture da PoC",
+        "at": "2026-12-01T12:00:00.000Z",
+        "note": ""
+      }
+    },
+    {
+      "id": "95256319-a695-4a4b-941d-a611135dbf2c",
+      "version": 2,
+      "fileName": "04-engineering.md",
+      "content": "# Engineering · PIX-200\n\n## Tarefas\n\n### 1. Frontend\n- **1.1**: Criar tela de configuração do limite noturno.\n- **1.2**: Implementar campo para inserir o limite.\n- **1.3**: Adicionar validação de entrada (0 a 10.000).\n- **1.4**: Implementar feedback visual para o usuário após a submissão.\n\n### 2. Backend\n- **2.1**: Criar endpoint para salvar o limite configurado.\n- **2.2**: Implementar lógica para aplicar o limite durante o horário noturno.\n- **2.3**: Validar limite no backend.\n\n### 3. Banco de Dados\n- **3.1**: Criar tabela `configuracoes_pix` com colunas necessárias.\n- **3.2**: Implementar lógica para persistir o limite noturno.\n\n### 4. Serviço de Notificação\n- **4.1**: Implementar envio de e-mails ou notificações push para alertar clientes sobre mudanças no limite.\n\n### 5. Integrações\n- **5.1**: Integrar com o sistema de autenticação para garantir acesso seguro.\n- **5.2**: Integrar com o serviço de monitoramento de fraudes.\n\n### 6. Testes\n- **6.1**: Criar testes unitários para validação de entrada.\n- **6.2**: Criar testes de integração para o fluxo de configuração do limite.\n- **6.3**: Implementar testes de performance para acesso ao banco de dados.\n\n## Plano de Implementação\n\n### Sequência\n1. **Banco de Dados**: Criar a tabela `configuracoes_pix`.\n2. **Backend**: Implementar endpoint para salvar o limite e lógica de aplicação do limite noturno.\n3. **Frontend**: Criar tela de configuração e implementar validação.\n4. **Integrações**: Integrar com sistema de autenticação e serviço de monitoramento.\n5. **Serviço de Notificação**: Implementar notificações para clientes.\n6. **Testes**: Criar e executar testes unitários e de integração.\n\n### Dependências\n- O **Banco de Dados** deve ser implementado antes do **Backend**.\n- O **Backend** deve estar pronto antes do **Frontend**.\n- As **Integrações** dependem da implementação do **Backend**.\n- Os **Testes** devem ser realizados após a implementação dos componentes.\n\n### Pontos de Atenção\n- Garantir que a validação de entrada funcione corretamente em ambos os lados (frontend e backend).\n- Monitorar a performance do banco de dados e otimizar consultas conforme necessário.\n- Criar documentação e tutoriais para auxiliar os clientes na utilização da nova funcionalidade.",
+      "createdAt": "2026-12-12T06:00:35.625Z",
+      "state": "approved",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "engineering",
+        "agent": "Implementation Planner",
+        "skills": [
+          "Quebrar tarefas",
+          "Plano de implementação"
+        ],
+        "simulated": false,
+        "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-12T06:01:17.164Z",
+        "note": ""
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-12T06:00:30.048Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-implementation-planner",
+        "name": "Implementation Planner",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-quebrar-tarefas",
+        "name": "Quebrar tarefas",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-plano-de-implementacao",
+        "name": "Plano de implementação",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-12T06:00:35.624Z"
+  }
+}

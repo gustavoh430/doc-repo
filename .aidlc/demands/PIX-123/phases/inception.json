@@ -1,0 +1,69 @@
+{
+  "phaseId": "ph-inception",
+  "status": "approved",
+  "artifacts": [
+    {
+      "id": "art-PIX-123-inception-1",
+      "version": 1,
+      "fileName": "02-inception.md",
+      "content": "# Inception · PIX-123\n\n> Artefato de exemplo da fixture (simulado).\n",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "state": "approved",
+      "provenance": {
+        "workflowVersion": 1,
+        "phaseKey": "inception",
+        "agent": "Requirements Writer",
+        "skills": [
+          "Escrever histórias",
+          "Critérios de aceite",
+          "Priorizar backlog"
+        ],
+        "simulated": true
+      },
+      "decision": {
+        "by": "Fixture da PoC",
+        "at": "2026-12-01T12:00:00.000Z",
+        "note": ""
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-01T12:00:00.000Z",
+    "finishedAt": "2026-12-01T12:00:09.000Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-requirements-writer",
+        "name": "Requirements Writer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-escrever-historias",
+        "name": "Escrever histórias",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-criterios-de-aceite",
+        "name": "Critérios de aceite",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-priorizar-backlog",
+        "name": "Priorizar backlog",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "phaseId": "ph-observability",
+  "status": "approved",
+  "artifacts": [
+    {
+      "id": "97e818b0-f650-4414-b646-b1dac4402407",
+      "version": 1,
+      "fileName": "07-observability.md",
+      "content": "# Observability · PIX-200\n\n## SLOs (Indicadores e Metas de Serviço)\n\n### 1. Disponibilidade do Serviço\n- **Meta**: 99.9% de uptime durante o horário de operação.\n- **Indicador**: Monitoramento de disponibilidade em tempo real.\n\n### 2. Tempo de Resposta\n- **Meta**: Tempo de resposta médio inferior a 200ms para requisições ao serviço de limite noturno.\n- **Indicador**: Monitoramento de latência em requisições.\n\n### 3. Taxa de Erros\n- **Meta**: Taxa de erros inferior a 1% em todas as requisições.\n- **Indicador**: Monitoramento de erros HTTP (status 4xx e 5xx).\n\n### 4. Alertas\n- **Meta**: Alertas configurados para qualquer violação dos SLOs acima.\n- **Indicador**: Sistema de notificação em tempo real para a equipe de SRE.\n\n## Relatório de Observabilidade\n\n### Painéis Sugeridos\n1. **Painel de Disponibilidade**\n   - Gráfico de uptime do serviço.\n   - Indicador de status (verde, amarelo, vermelho).\n\n2. **Painel de Desempenho**\n   - Gráfico de tempo de resposta médio.\n   - Distribuição de latência das requisições.\n\n3. **Painel de Erros**\n   - Gráfico de taxa de erros por hora.\n   - Detalhamento de erros mais comuns.\n\n### Alertas Sugeridos\n1. **Alerta de Disponibilidade**\n   - Notificação se a disponibilidade cair abaixo de 99.9%.\n\n2. **Alerta de Tempo de Resposta**\n   - Notificação se o tempo de resposta médio exceder 200ms.\n\n3. **Alerta de Taxa de Erros**\n   - Notificação se a taxa de erros exceder 1%.\n\n### Monitoramento e Validação\n- Monitorar logs e métricas de desempenho após o deploy.\n- Validar se os SLOs estão sendo atendidos e ajustar conforme necessário.",
+      "createdAt": "2026-12-12T06:03:44.540Z",
+      "state": "approved",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "observability",
+        "agent": "SRE Observer",
+        "skills": [
+          "Definir SLOs",
+          "Relatório de observabilidade"
+        ],
+        "simulated": false,
+        "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-12T06:03:57.897Z",
+        "note": ""
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-12T06:03:39.464Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-sre-observer",
+        "name": "SRE Observer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-definir-slos",
+        "name": "Definir SLOs",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-relatorio-de-observabilidade",
+        "name": "Relatório de observabilidade",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-12T06:03:44.540Z"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "wf-hotfix",
+  "key": "hotfix",
+  "name": "Hotfix",
+  "description": "Processo curto e linear para correções urgentes.",
+  "archived": false
+}

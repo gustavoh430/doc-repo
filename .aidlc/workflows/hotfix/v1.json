@@ -1,0 +1,186 @@
+{
+  "number": 1,
+  "publishedAt": "2026-11-15T12:00:00.000Z",
+  "changelog": "Versão inicial.",
+  "publishedBy": {
+    "memberId": "seed",
+    "name": "Fixture da PoC"
+  },
+  "stages": [
+    {
+      "id": "st-hf-triage",
+      "name": "Triagem",
+      "phases": [
+        {
+          "id": "ph-hf-triage",
+          "key": "triagem",
+          "name": "Triagem",
+          "executorRoleId": "role-tl",
+          "approverRoleId": "role-po",
+          "agent": {
+            "id": "ag-solution-architect",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-avaliar-riscos",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "01-triagem.md",
+            "title": "Triagem",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Triagem com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-hf-fix",
+      "name": "Correção",
+      "phases": [
+        {
+          "id": "ph-hf-fix",
+          "key": "correcao",
+          "name": "Correção",
+          "executorRoleId": "role-dev",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-implementation-planner",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-quebrar-tarefas",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-hf-triage",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "02-correcao.md",
+            "title": "Correção",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Correção com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-hf-validation",
+      "name": "Validação",
+      "phases": [
+        {
+          "id": "ph-hf-validation",
+          "key": "validacao",
+          "name": "Validação",
+          "executorRoleId": "role-qa",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-qa-engineer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-gerar-casos-de-teste",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-hf-fix",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "03-validacao.md",
+            "title": "Validação",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Validação com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-hf-deploy",
+      "name": "Deploy",
+      "phases": [
+        {
+          "id": "ph-hf-deploy",
+          "key": "deploy",
+          "name": "Deploy",
+          "executorRoleId": "role-delivery",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-release-coordinator",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-plano-de-deploy",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-plano-de-rollback",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [
+            {
+              "phaseId": "ph-hf-validation",
+              "required": true
+            }
+          ],
+          "artifact": {
+            "fileName": "04-deploy.md",
+            "title": "Deploy",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Produza o artefato de Deploy com base nas entradas aprovadas.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    }
+  ]
+}

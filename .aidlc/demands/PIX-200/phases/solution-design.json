@@ -1,0 +1,94 @@
+{
+  "phaseId": "ph-solution",
+  "status": "approved",
+  "artifacts": [
+    {
+      "id": "art-PIX-200-solution-design-1",
+      "version": 1,
+      "fileName": "03-solution-design.md",
+      "content": "# Solution Design · PIX-200\n\n> Artefato de exemplo da fixture (simulado).\n",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "state": "superseded",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "solution-design",
+        "agent": "Solution Architect",
+        "skills": [
+          "Desenhar arquitetura",
+          "Registrar ADR",
+          "Avaliar riscos"
+        ],
+        "simulated": true
+      },
+      "decision": {
+        "by": "Fixture da PoC",
+        "at": "2026-12-01T12:00:00.000Z",
+        "note": ""
+      }
+    },
+    {
+      "id": "3bbd32ef-cb1d-421e-89cd-42caafe826cb",
+      "version": 2,
+      "fileName": "03-solution-design.md",
+      "content": "# Solution Design · PIX-200\n\n## Arquitetura da Solução\n\n### Componentes\n1. **Frontend**: Interface do usuário para configuração do limite noturno.\n   - Tela de configuração com campo para inserir o limite.\n   - Validação de entrada (0 a 10.000).\n\n2. **Backend**: API para gerenciar a configuração do limite noturno.\n   - Endpoint para salvar o limite configurado.\n   - Lógica para aplicar o limite durante o horário noturno.\n\n3. **Banco de Dados**: Armazenamento das configurações de limite.\n   - Tabela `configuracoes_pix` com colunas:\n     - `id_cliente`\n     - `limite_noturno`\n     - `data_atualizacao`\n\n4. **Serviço de Notificação**: Para alertar o cliente sobre mudanças no limite.\n   - Envio de e-mails ou notificações push.\n\n### Integrações\n- **Sistema de Autenticação**: Para garantir que apenas clientes autenticados possam alterar o limite.\n- **Serviço de Monitoramento de Fraudes**: Para verificar transações durante o horário noturno.\n\n### Fluxos\n1. **Configuração do Limite**:\n   - O cliente acessa a tela de configuração.\n   - O cliente insere um novo limite e submete.\n   - O sistema valida e salva o novo limite no banco de dados.\n   - O sistema aplica o limite imediatamente se estiver dentro do horário noturno.\n\n2. **Aplicação do Limite Noturno**:\n   - Durante o horário noturno, o sistema verifica o limite configurado antes de processar transações.\n\n## Decisões de Arquitetura (ADR)\n\n1. **Decisão**: O limite noturno será armazenado no banco de dados para persistência.\n   - **Justificativa**: Permite que o limite seja mantido entre sessões e acessível para futuras transações.\n\n2. **Decisão**: A validação do limite será feita no frontend e no backend.\n   - **Justificativa**: Garante uma melhor experiência do usuário e segurança adicional.\n\n3. **Decisão**: O horário noturno será definido como das 20h às 6h.\n   - **Justificativa**: Alinha-se com as práticas comuns de segurança financeira.\n\n## Riscos e Mitigações\n\n1. **Risco**: Possibilidade de fraudes com limites noturnos elevados.\n   - **Mitigação**: Implementar monitoramento de transações e alertas para atividades suspeitas.\n\n2. **Risco**: Insatisfação de clientes que não compreendem a nova funcionalidade.\n   - **Mitigação**: Criar tutoriais e FAQs para explicar a funcionalidade e suas vantagens.\n\n3. **Risco**: Erros na validação de entrada do limite.\n   - **Mitigação**: Testes unitários e de integração para garantir que a validação funcione corretamente.\n\n4. **Risco**: Problemas de performance ao acessar o banco de dados.\n   - **Mitigação**: Otimizar consultas e considerar caching para dados frequentemente acessados.",
+      "createdAt": "2026-12-12T06:00:03.086Z",
+      "state": "approved",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "solution-design",
+        "agent": "Solution Architect",
+        "skills": [
+          "Desenhar arquitetura",
+          "Registrar ADR",
+          "Avaliar riscos"
+        ],
+        "simulated": false,
+        "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-12T06:00:25.048Z",
+        "note": ""
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-12T05:59:54.231Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-solution-architect",
+        "name": "Solution Architect",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-desenhar-arquitetura",
+        "name": "Desenhar arquitetura",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-registrar-adr",
+        "name": "Registrar ADR",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-avaliar-riscos",
+        "name": "Avaliar riscos",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-12T06:00:03.086Z"
+  }
+}
