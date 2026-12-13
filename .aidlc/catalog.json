@@ -508,6 +508,24 @@
         "mapa do problema"
       ],
       "status": "active"
+    },
+    {
+      "id": "2b07fb99-0ecb-4e37-b954-751852f71a39",
+      "key": "quebrar-tarefas-local",
+      "name": "Quebrar tarefas (local)",
+      "description": "Divide o trabalho em tarefas pequenas.",
+      "version": "0.1.0",
+      "origin": "local",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "desenho"
+      ],
+      "outputs": [
+        "tarefas"
+      ],
+      "status": "active"
     }
   ]
 }
