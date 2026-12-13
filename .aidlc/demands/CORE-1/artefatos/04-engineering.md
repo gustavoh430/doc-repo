@@ -16,40 +16,36 @@
 
 4. **Implementação dos Adaptadores de Saída**
    - Criar implementações para os repositórios e serviços de terceiros.
-   - Adaptar as chamadas para serviços externos conforme necessário.
+   - Assegurar que as interações com o banco de dados e APIs externas estejam funcionando.
 
-5. **Integração com o Banco de Dados**
-   - Configurar o adaptador de saída para o acesso ao banco de dados.
-   - Garantir que as operações de persistência estejam funcionando corretamente.
+5. **Refatoração da Lógica de Negócio**
+   - Adaptar a lógica de negócio existente para utilizar as novas portas.
+   - Garantir que a lógica esteja desacoplada das implementações específicas.
 
 6. **Testes**
-   - Criar testes unitários para as portas e adaptadores.
-   - Realizar testes de integração para garantir que todos os componentes funcionem juntos.
+   - Criar testes unitários para as novas interfaces e adaptadores.
+   - Realizar testes de integração para validar a comunicação entre componentes.
 
 7. **Documentação**
    - Atualizar a documentação da aplicação para refletir a nova arquitetura.
-   - Comunicar as mudanças para os stakeholders.
+   - Incluir instruções sobre como interagir com as novas portas e adaptadores.
 
 ## Plano de Implementação
 
 1. **Sequência de Tarefas**
    - Iniciar com a análise do código existente.
    - Definir as portas antes de implementar os adaptadores.
-   - Implementar adaptadores de entrada e saída em paralelo.
-   - Integrar com o banco de dados após a implementação dos adaptadores.
-   - Realizar testes após a implementação de cada componente.
+   - Implementar adaptadores de entrada e saída em sequência.
+   - Refatorar a lógica de negócio após a implementação dos adaptadores.
+   - Conduzir testes após a refatoração.
    - Finalizar com a documentação.
 
 2. **Dependências**
    - A implementação dos adaptadores de entrada depende da definição das portas.
-   - A integração com o banco de dados depende da implementação dos adaptadores de saída.
+   - A refatoração da lógica de negócio depende da implementação dos adaptadores.
+   - Os testes dependem da conclusão da refatoração.
 
 3. **Pontos de Atenção**
-   - Garantir que a lógica de negócio no domínio não seja alterada durante a migração.
-   - Manter comunicação constante com os stakeholders sobre o progresso e possíveis riscos.
-   - Realizar testes abrangentes para mitigar riscos de falhas na migração.
-
-## Considerações Finais
-
-- A migração para a arquitetura hexagonal deve ser feita com cuidado para evitar impactos na funcionalidade existente.
-- A comunicação e documentação são essenciais para o sucesso da migração e alinhamento com os stakeholders.
+   - Garantir que a migração não introduza novas funcionalidades.
+   - Monitorar a cobertura de testes para mitigar riscos de falhas.
+   - Manter comunicação constante com stakeholders sobre o progresso e impactos da migração.
