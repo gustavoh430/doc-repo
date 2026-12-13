@@ -18,6 +18,13 @@
         "text": "Qual erro específico ocorre em produção com a serialização do Jackson 2 para o Jackson 3, e em quais endpoints ou fluxos ele aparece?",
         "by": "Agente de discovery",
         "at": "2026-12-13T16:39:22.121Z"
+      },
+      {
+        "id": "367b92a3-4b6e-4e95-874f-546f6b6efb05",
+        "role": "po",
+        "text": "proxima pergunta",
+        "by": "Gustavo",
+        "at": "2026-12-13T16:40:20.205Z"
       }
     ]
   }
