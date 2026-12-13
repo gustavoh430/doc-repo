@@ -53,6 +53,13 @@
         "text": "teste teste teste",
         "by": "Gustavo",
         "at": "2026-12-13T16:40:46.776Z"
+      },
+      {
+        "id": "a4a41c10-a4d5-42b5-ad8b-c18f0168de8a",
+        "role": "agent",
+        "text": "Qual resultado específico você espera após a migração do Jackson 2 para o Jackson 3, e como mediremos o sucesso dessa correção?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T16:40:50.151Z"
       }
     ]
   }

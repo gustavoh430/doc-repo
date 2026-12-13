@@ -15,3 +15,5 @@ Status: em andamento
 **Agente:** Que comportamento incorreto ou exceção é observado hoje no ambiente de produção?
 
 **PO (Gustavo):** teste teste teste
+
+**Agente:** Qual resultado específico você espera após a migração do Jackson 2 para o Jackson 3, e como mediremos o sucesso dessa correção?
