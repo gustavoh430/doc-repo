@@ -125,6 +125,22 @@
         "publisher": "SecLab Fictícia",
         "installedAt": "2026-12-01T12:00:00.000Z"
       }
+    },
+    {
+      "id": "5ab1abba-3454-4852-b193-d25c7f564098",
+      "key": "implementation-planner-local",
+      "name": "Implementation Planner (local)",
+      "description": "Quebra a solução em tarefas e plano de implementação.",
+      "version": "0.1.0",
+      "origin": "local",
+      "suggestedRoleKeys": [
+        "Dev",
+        "TL"
+      ],
+      "compatibleSkillTags": [
+        "engineering"
+      ],
+      "status": "active"
     }
   ],
   "skills": [
