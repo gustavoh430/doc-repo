@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-engineering",
-  "status": "approved",
+  "status": "ready",
   "artifacts": [
     {
       "id": "51b2426c-6450-4fa9-b912-cdeeb34e4ba4",
@@ -8,7 +8,7 @@
       "fileName": "04-engineering.md",
       "content": "# Engineering · CORE-1\n\n## Tarefas\n\n1. **Análise do Código Existente**\n   - Revisar a estrutura atual da aplicação `loginproject`.\n   - Identificar componentes que precisam ser adaptados para a arquitetura hexagonal.\n\n2. **Definição das Portas**\n   - Criar interfaces para as portas de entrada (`LoginService`, `UserService`).\n   - Criar interfaces para as portas de saída (`UserRepository`, `NotificationService`).\n\n3. **Implementação dos Adaptadores de Entrada**\n   - Desenvolver controladores HTTP para as portas de entrada.\n   - Garantir que os adaptadores de entrada chamem as portas de entrada corretamente.\n\n4. **Implementação dos Adaptadores de Saída**\n   - Criar implementações para os repositórios e serviços de terceiros.\n   - Assegurar que os adaptadores de saída se comuniquem com as portas de saída.\n\n5. **Integração com Banco de Dados**\n   - Adaptar o acesso ao banco de dados utilizando o repositório definido.\n   - Testar a persistência de dados após a migração.\n\n6. **Integração com Serviços Externos**\n   - Revisar e adaptar as integrações com APIs externas.\n   - Testar a comunicação com serviços externos.\n\n7. **Testes Abrangentes**\n   - Criar e executar testes unitários e de integração.\n   - Garantir que a cobertura de testes seja maior que a atual.\n\n8. **Documentação**\n   - Atualizar a documentação da arquitetura da aplicação.\n   - Comunicar as mudanças para os stakeholders.\n\n## Plano de Implementação\n\n1. **Sequência de Tarefas**\n   - Iniciar com a análise do código existente.\n   - Definir as portas antes de implementar os adaptadores.\n   - Implementar adaptadores de entrada e saída em sequência.\n   - Realizar integrações com banco de dados e serviços externos.\n   - Concluir com testes abrangentes e documentação.\n\n2. **Dependências**\n   - A implementação dos adaptadores de entrada depende da definição das portas.\n   - A implementação dos adaptadores de saída depende da criação das interfaces correspondentes.\n   - Os testes dependem da conclusão das implementações.\n\n3. **Pontos de Atenção**\n   - Monitorar a cobertura de testes durante a migração.\n   - Garantir que as integrações com serviços externos sejam revisadas e testadas.\n   - Manter comunicação constante com stakeholders sobre o progresso e impactos da migração.",
       "createdAt": "2026-12-13T20:10:27.968Z",
-      "state": "approved",
+      "state": "returned",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "engineering",
@@ -22,40 +22,9 @@
       },
       "decision": {
         "by": "Gustavo",
-        "at": "2026-12-13T20:10:47.162Z",
-        "note": ""
+        "at": "2026-12-13T20:23:59.227Z",
+        "note": "testar nova skill"
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-13T20:10:22.159Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-implementation-planner",
-        "name": "Implementation Planner",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-quebrar-tarefas",
-        "name": "Quebrar tarefas",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-plano-de-implementacao",
-        "name": "Plano de implementação",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-13T20:10:27.968Z"
-  }
+  ]
 }

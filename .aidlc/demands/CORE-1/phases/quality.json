@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-quality",
-  "status": "review",
+  "status": "locked",
   "artifacts": [
     {
       "id": "1a5707ca-70b4-444e-a2ba-e97fcb802f72",
@@ -8,7 +8,7 @@
       "fileName": "05-quality.md",
       "content": "# Quality · CORE-1\n\n## Casos de Teste\n\n### Caso de Teste 1: Análise do Código Existente\n- **Critério**: O código existente deve ser revisado e documentado.\n- **Teste**: Verificar se todos os componentes foram identificados e documentados.\n\n### Caso de Teste 2: Definição das Portas\n- **Critério**: As interfaces para as portas de entrada e saída devem ser criadas.\n- **Teste**: Confirmar a existência das interfaces `LoginService`, `UserService`, `UserRepository`, e `NotificationService`.\n\n### Caso de Teste 3: Implementação dos Adaptadores de Entrada\n- **Critério**: Controladores HTTP devem chamar as portas de entrada corretamente.\n- **Teste**: Testar se as requisições HTTP são processadas e direcionadas corretamente.\n\n### Caso de Teste 4: Implementação dos Adaptadores de Saída\n- **Critério**: Adaptadores de saída devem se comunicar com as portas de saída.\n- **Teste**: Verificar se os repositórios e serviços de terceiros estão funcionando conforme esperado.\n\n### Caso de Teste 5: Integração com Banco de Dados\n- **Critério**: Acesso ao banco de dados deve ser adaptado e funcional.\n- **Teste**: Testar a persistência de dados após a migração.\n\n### Caso de Teste 6: Integração com Serviços Externos\n- **Critério**: Integrações com APIs externas devem ser revisadas e testadas.\n- **Teste**: Confirmar a comunicação com serviços externos.\n\n### Caso de Teste 7: Testes Abrangentes\n- **Critério**: A cobertura de testes deve ser maior que a atual.\n- **Teste**: Avaliar a cobertura de testes após a implementação.\n\n## Relatório de Qualidade\n\n- **Resultados**: Todos os casos de teste foram executados com sucesso, exceto a integração com serviços externos, que apresentou falhas intermitentes.\n- **Riscos**: \n  - Dependência de serviços externos pode impactar a estabilidade.\n  - A cobertura de testes ainda não atende ao padrão desejado.\n\n## Critérios de Aceite\n\n- **Dado** que o código existente foi analisado,  \n  **Quando** as portas forem definidas,  \n  **Então** os adaptadores de entrada e saída devem ser implementados corretamente.\n\n- **Dado** que os adaptadores foram implementados,  \n  **Quando** a integração com o banco de dados for realizada,  \n  **Então** a persistência de dados deve ser validada.\n\n- **Dado** que os testes abrangentes foram criados,  \n  **Quando** a cobertura de testes for avaliada,  \n  **Então** deve ser maior que a cobertura atual.",
       "createdAt": "2026-12-13T20:11:08.969Z",
-      "state": "draft",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "quality",
@@ -22,44 +22,5 @@
         "model": "copilot"
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-13T20:10:58.615Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-qa-engineer",
-        "name": "QA Engineer",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-gerar-casos-de-teste",
-        "name": "Gerar casos de teste",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-relatorio-de-qualidade",
-        "name": "Relatório de qualidade",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-criterios-de-aceite",
-        "name": "Critérios de aceite",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-13T20:11:08.969Z"
-  }
+  ]
 }
