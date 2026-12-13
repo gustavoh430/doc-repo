@@ -25,6 +25,13 @@
         "text": "precisamos adequar ao padrao atual de arquitetura. Por enquanto, somente o time core é afetada por ele",
         "by": "Gustavo",
         "at": "2026-12-13T20:05:37.837Z"
+      },
+      {
+        "id": "b6750466-e4c6-445b-b89f-ccfe460cff4b",
+        "role": "agent",
+        "text": "Quais dores o MVC atual causa ao time core, por exemplo, dificuldade para testar, acoplar serviços ou trocar tecnologias?",
+        "by": "Agente de discovery",
+        "at": "2026-12-13T20:05:42.168Z"
       }
     ]
   }

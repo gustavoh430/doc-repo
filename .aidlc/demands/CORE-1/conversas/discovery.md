@@ -7,3 +7,5 @@ Status: em andamento
 **Agente:** Qual problema concreto na manutenção ou evolução do `loginproject` motivou a migração para arquitetura hexagonal, e quais desenvolvedores ou equipes são mais afetados por ele?
 
 **PO (Gustavo):** precisamos adequar ao padrao atual de arquitetura. Por enquanto, somente o time core é afetada por ele
+
+**Agente:** Quais dores o MVC atual causa ao time core, por exemplo, dificuldade para testar, acoplar serviços ou trocar tecnologias?
