@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "5956a69e-f926-4edc-bfa5-8516a2ed3b0c",
@@ -25,6 +25,56 @@
         "by": "Gustavo",
         "at": "2026-12-14T09:53:19.666Z",
         "note": "sfer"
+      }
+    },
+    {
+      "id": "14215fd4-4682-48b9-b12e-682ed9074065",
+      "version": 2,
+      "fileName": "01-discovery.md",
+      "content": "# Discovery · CORE-1\n\n## Problema\n\nO time core sofre com a arquitetura atual do `loginproject`, que é baseada em MVC. O problema principal é o \"muito acoplamento e pouca divisão de responsabilidades\", o que dificulta a manutenção e a evolução do sistema. Isso importa porque impede a adequação às normas de arquitetura atuais e limita a capacidade de teste, resultando em um custo elevado para a equipe em termos de tempo e esforço para implementar mudanças.\n\n## Contexto\n\nO sistema `loginproject` está atualmente em uma arquitetura MVC e precisa ser adaptado para uma arquitetura hexagonal. Não há dados pessoais envolvidos. A única restrição técnica mencionada é a migração para a arquitetura hexagonal, com um prazo de conclusão definido para amanhã. Não existem dependências externas ou riscos técnicos conhecidos que possam impedir a conclusão da migração.\n\n## Stakeholders\n\n- Time core: Impactado diretamente pela migração, pois é o único time afetado neste momento.\n- Usuários finais: (suposição) Não foram identificados, mas podem ser impactados pela migração, mesmo sem mudanças visíveis no produto.\n- Outros times: (suposição) Não foram mencionados, mas podem ter dependências do `loginproject` que precisam ser validadas.\n\n## História de usuário\n\nComo membro do time core, quero migrar o `loginproject` para uma arquitetura hexagonal, para melhorar a capacidade de teste e reduzir o acoplamento.\n\n## Critérios de aceite\n\n- Dado que a aplicação está em arquitetura MVC, quando a migração para arquitetura hexagonal for concluída, então a aplicação deve ter uma estrutura que permita maior capacidade de teste e menor acoplamento.\n- O prazo para a conclusão da migração é até amanhã.\n\n## Regras de negócio\n\n- RN-1: A migração deve seguir o padrão de arquitetura hexagonal.\n- RN-2: Nenhuma nova funcionalidade deve ser implementada durante a migração.\n\n## Fora de escopo\n\n- Implementação de novas funcionalidades.\n- Ajustes relacionados à infraestrutura.\n\n## Riscos e perguntas em aberto\n\n- Q-1: Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração? (PO)\n- Q-2: Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos? (PO)\n",
+      "createdAt": "2026-12-14T09:54:37.352Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 6,
+        "phaseKey": "discovery",
+        "agent": "Discovery Analyst",
+        "skills": [
+          "Mapear problema",
+          "Analisar contexto",
+          "Entrevistar stakeholders"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "GPT-4o mini",
+        "validation": {
+          "typeKey": "discovery",
+          "typeName": "Discovery",
+          "missing": [],
+          "checked": 6,
+          "ok": true
+        },
+        "pipeline": [
+          {
+            "name": "Discovery Analyst",
+            "chars": 1835,
+            "ms": 2822
+          },
+          {
+            "name": "Mapear problema",
+            "chars": 1814,
+            "ms": 2606
+          },
+          {
+            "name": "Analisar contexto",
+            "chars": 651,
+            "ms": 1318
+          },
+          {
+            "name": "Entrevistar stakeholders",
+            "chars": 620,
+            "ms": 1390
+          }
+        ]
       }
     }
   ],
@@ -138,5 +188,44 @@
       }
     ],
     "completedAt": "2026-12-14T09:54:25.197Z"
+  },
+  "run": {
+    "startedAt": "2026-12-14T09:54:29.024Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-discovery-analyst",
+        "name": "Discovery Analyst",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-mapear-problema",
+        "name": "Mapear problema",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-analisar-contexto",
+        "name": "Analisar contexto",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-entrevistar-stakeholders",
+        "name": "Entrevistar stakeholders",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T09:54:37.352Z"
   }
 }
