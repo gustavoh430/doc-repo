@@ -29,3 +29,5 @@ Status: em andamento
 **PO (Gustavo):** nenhuma
 
 **Agente:** Além do time core, existem usuários finais ou outros stakeholders que devam ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto?
+
+**Agente:** Que usuários finais, áreas ou sistemas dependem do `loginproject` e poderiam ser impactados pela migração, mesmo sem mudanças visíveis no produto?
