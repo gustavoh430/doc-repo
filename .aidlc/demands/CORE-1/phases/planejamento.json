@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-planning",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "a9e20323-233a-4812-a10e-3d937b9db01f",
@@ -8,7 +8,7 @@
       "fileName": "04-plano-de-implementacao.md",
       "content": "# Plano de implementação · CORE-1\n\n## Tarefas\n\n### T-01: Estruturar Módulo de Domínio\n- **Objetivo**: Criar a estrutura do Módulo de Domínio, incluindo as entidades `Usuario` e `Credencial`.\n- **HU/CA**: HU-01, CA-01.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/dominio/Usuario.cs`, `src/dominio/Credencial.cs`\n- **Pronto quando**: A estrutura do Módulo de Domínio estiver implementada e testada.\n- **Depende de**: Nenhuma\n- **Estimativa**: P\n\n### T-02: Estruturar Módulo de Aplicação\n- **Objetivo**: Criar a estrutura do Módulo de Aplicação, incluindo o `ServicoAutenticacao`.\n- **HU/CA**: HU-01, CA-01.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/aplicacao/ServicoAutenticacao.cs`\n- **Pronto quando**: A estrutura do Módulo de Aplicação estiver implementada e testada.\n- **Depende de**: T-01\n- **Estimativa**: P\n\n### T-03: Estruturar Módulo de Interface\n- **Objetivo**: Criar a estrutura do Módulo de Interface, incluindo o `ControladorLogin`.\n- **HU/CA**: HU-01, CA-01.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/interface/ControladorLogin.cs`\n- **Pronto quando**: A estrutura do Módulo de Interface estiver implementada e testada.\n- **Depende de**: T-02\n- **Estimativa**: P\n\n### T-04: Estruturar Módulo de Infraestrutura\n- **Objetivo**: Criar a estrutura do Módulo de Infraestrutura, incluindo o `RepositorioUsuarios`.\n- **HU/CA**: HU-01, CA-01.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/infrastrutura/RepositorioUsuarios.cs`\n- **Pronto quando**: A estrutura do Módulo de Infraestrutura estiver implementada e testada.\n- **Depende de**: T-03\n- **Estimativa**: P\n\n### T-05: Implementar migração de código\n- **Objetivo**: Refatorar o código existente para a nova arquitetura hexagonal.\n- **HU/CA**: HU-01, CA-01.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/Program.cs`, `src/Startup.cs` (caminhos reais a confirmar)\n- **Pronto quando**: O código estiver refatorado e testado.\n- **Depende de**: T-04\n- **Estimativa**: M\n\n### T-06: Implementar notificações de atraso\n- **Objetivo**: Criar um mecanismo para notificar a equipe em caso de atraso na migração.\n- **HU/CA**: HU-03, CA-02.1\n- **ADR**: ADR-01\n- **Arquivos**: `src/notificacoes/Notificador.cs`\n- **Pronto quando**: O mecanismo de notificação estiver implementado e testado.\n- **Depende de**: T-05\n- **Estimativa**: P\n\n## Sequência e paralelismo\n\n1. T-01: Estruturar Módulo de Domínio\n2. T-02: Estruturar Módulo de Aplicação (depende de T-01)\n3. T-03: Estruturar Módulo de Interface (depende de T-02)\n4. T-04: Estruturar Módulo de Infraestrutura (depende de T-03)\n5. T-05: Implementar migração de código (depende de T-04)\n6. T-06: Implementar notificações de atraso (depende de T-05)\n\nAs tarefas T-01 a T-04 podem ser realizadas em paralelo, desde que respeitem a ordem de dependência.\n\n## Pontos de atenção\n\n- **Migrações**: Garantir que a migração não introduza bugs na aplicação existente.\n- **Compatibilidade de API**: Verificar se a nova arquitetura mantém a compatibilidade com a API atual.\n- **Segurança**: Assegurar que a migração esteja em conformidade com a LGPD, especialmente nas interações com dados pessoais.\n",
       "createdAt": "2026-12-14T09:56:29.537Z",
-      "state": "approved",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 6,
         "phaseKey": "planejamento",
@@ -51,36 +51,5 @@
         "note": ""
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T09:56:16.129Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-implementation-planner",
-        "name": "Implementation Planner",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-quebrar-tarefas",
-        "name": "Quebrar tarefas",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-plano-de-implementacao",
-        "name": "Plano de implementação",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T09:56:29.537Z"
-  }
+  ]
 }
