@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-engineering",
-  "status": "approved",
+  "status": "ready",
   "artifacts": [
     {
       "id": "51b2426c-6450-4fa9-b912-cdeeb34e4ba4",
@@ -82,7 +82,7 @@
       "fileName": "04-engineering.md",
       "content": "# Engineering · CORE-1\n\n## Tarefas\n\n1. **Análise do Código Existente**\n   - Revisar a estrutura atual da aplicação `loginproject`.\n   - Identificar componentes que precisam ser adaptados para a arquitetura hexagonal.\n\n2. **Definição das Portas**\n   - Criar interfaces para as portas de entrada (`LoginService`, `UserService`).\n   - Criar interfaces para as portas de saída (`UserRepository`, `NotificationService`).\n\n3. **Implementação dos Adaptadores de Entrada**\n   - Desenvolver controladores HTTP ou CLI que implementem as portas de entrada.\n   - Garantir que os adaptadores recebam e processem as solicitações corretamente.\n\n4. **Implementação dos Adaptadores de Saída**\n   - Criar implementações para os repositórios e serviços de terceiros.\n   - Assegurar que as interações com o banco de dados e APIs externas estejam funcionando.\n\n5. **Refatoração da Lógica de Negócio**\n   - Adaptar a lógica de negócio existente para utilizar as novas portas.\n   - Garantir que a lógica esteja desacoplada das implementações específicas.\n\n6. **Testes**\n   - Criar testes unitários para as novas interfaces e adaptadores.\n   - Realizar testes de integração para validar a comunicação entre componentes.\n\n7. **Documentação**\n   - Atualizar a documentação da aplicação para refletir a nova arquitetura.\n   - Incluir instruções sobre como interagir com as novas portas e adaptadores.\n\n## Plano de Implementação\n\n1. **Sequência de Tarefas**\n   - Iniciar com a análise do código existente.\n   - Definir as portas antes de implementar os adaptadores.\n   - Implementar adaptadores de entrada e saída em sequência.\n   - Refatorar a lógica de negócio após a implementação dos adaptadores.\n   - Conduzir testes após a refatoração.\n   - Finalizar com a documentação.\n\n2. **Dependências**\n   - A implementação dos adaptadores de entrada depende da definição das portas.\n   - A refatoração da lógica de negócio depende da implementação dos adaptadores.\n   - Os testes dependem da conclusão da refatoração.\n\n3. **Pontos de Atenção**\n   - Garantir que a migração não introduza novas funcionalidades.\n   - Monitorar a cobertura de testes para mitigar riscos de falhas.\n   - Manter comunicação constante com stakeholders sobre o progresso e impactos da migração.",
       "createdAt": "2026-12-13T20:33:31.987Z",
-      "state": "approved",
+      "state": "returned",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "engineering",
@@ -97,48 +97,9 @@
       },
       "decision": {
         "by": "Gustavo",
-        "at": "2026-12-13T20:33:37.568Z",
-        "note": ""
+        "at": "2026-12-14T09:12:03.869Z",
+        "note": "bhbhb"
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-13T20:33:22.629Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-implementation-planner",
-        "name": "Implementation Planner",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-quebrar-tarefas",
-        "name": "Quebrar tarefas",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-plano-de-implementacao",
-        "name": "Plano de implementação",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
-        "name": "dev",
-        "version": "0.1.2",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-13T20:33:31.987Z"
-  }
+  ]
 }
