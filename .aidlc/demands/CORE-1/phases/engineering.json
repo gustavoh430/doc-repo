@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-engineering",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "51b2426c-6450-4fa9-b912-cdeeb34e4ba4",
@@ -100,6 +100,65 @@
         "at": "2026-12-14T09:12:03.869Z",
         "note": "bhbhb"
       }
+    },
+    {
+      "id": "07e80158-de3d-42c1-83e4-4109910e0c5c",
+      "version": 5,
+      "fileName": "04-engineering.md",
+      "content": "# Engineering · CORE-1\n\n## Tarefas\n\n1. **Análise do Código Existente**\n   - Revisar a estrutura atual da aplicação `loginproject`.\n   - Identificar componentes que precisam ser adaptados para a arquitetura hexagonal.\n\n2. **Definição das Portas**\n   - Criar interfaces para as portas de entrada (`LoginService`, `UserService`).\n   - Criar interfaces para as portas de saída (`UserRepository`, `NotificationService`).\n\n3. **Implementação dos Adaptadores de Entrada**\n   - Desenvolver controladores HTTP ou CLI que implementem as portas de entrada.\n   - Garantir que os adaptadores recebam e processem as solicitações corretamente.\n\n4. **Implementação dos Adaptadores de Saída**\n   - Criar implementações para os repositórios e serviços de terceiros.\n   - Integrar os adaptadores de saída com o banco de dados e APIs externas.\n\n5. **Refatoração da Lógica de Negócio**\n   - Adaptar a lógica de negócio existente para interagir com as novas portas.\n   - Garantir que a lógica de negócio permaneça inalterada em termos de funcionalidade.\n\n6. **Testes**\n   - Criar testes unitários para as novas interfaces e adaptadores.\n   - Realizar testes de integração para garantir que a aplicação funcione como esperado.\n\n7. **Documentação**\n   - Atualizar a documentação da aplicação para refletir a nova arquitetura.\n   - Comunicar as mudanças para os stakeholders.\n\n## Plano de Implementação\n\n1. **Sequência de Tarefas**\n   - Análise do Código Existente\n   - Definição das Portas\n   - Implementação dos Adaptadores de Entrada\n   - Implementação dos Adaptadores de Saída\n   - Refatoração da Lógica de Negócio\n   - Testes\n   - Documentação\n\n2. **Dependências**\n   - A implementação dos adaptadores de entrada depende da definição das portas.\n   - A implementação dos adaptadores de saída depende da definição das portas e da refatoração da lógica de negócio.\n\n3. **Pontos de Atenção**\n   - Garantir que a migração não introduza novas funcionalidades.\n   - Realizar testes abrangentes para mitigar riscos de falhas na migração.\n   - Manter comunicação constante com os stakeholders sobre o progresso e impactos da migração.\n\n## Considerações Finais\n\nA migração para a arquitetura hexagonal visa melhorar a testabilidade e reduzir o acoplamento da aplicação `loginproject`. É fundamental seguir o plano de implementação de forma rigorosa para garantir uma transição suave e bem-sucedida.",
+      "createdAt": "2026-12-14T09:15:01.996Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 5,
+        "phaseKey": "engineering",
+        "agent": "Implementation Planner",
+        "skills": [
+          "Quebrar tarefas",
+          "Plano de implementação",
+          "dev"
+        ],
+        "simulated": false,
+        "model": "copilot"
+      }
     }
-  ]
+  ],
+  "run": {
+    "startedAt": "2026-12-14T09:14:53.405Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-implementation-planner",
+        "name": "Implementation Planner",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-quebrar-tarefas",
+        "name": "Quebrar tarefas",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-plano-de-implementacao",
+        "name": "Plano de implementação",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
+        "name": "dev",
+        "version": "0.1.2",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T09:15:01.996Z"
+  }
 }
