@@ -156,6 +156,22 @@
       "suggestedRoleKeys": [
         "TL"
       ]
+    },
+    {
+      "id": "4d7d4e80-5a74-444b-8070-eb4083b7657b",
+      "origin": "local",
+      "version": "0.1.0",
+      "status": "active",
+      "key": "implamentar-local",
+      "name": "aplicar codigo (local)",
+      "description": "aplica a alteracao gerada pelo plano na pasta do workspace",
+      "compatibleSkillTags": [
+        "engineering"
+      ],
+      "suggestedRoleKeys": [
+        "TL"
+      ],
+      "instructions": "aplica a alteracao gerada pelo plano na pasta do workspace"
     }
   ],
   "skills": [
@@ -579,6 +595,338 @@
         "plano"
       ],
       "status": "active"
+    }
+  ],
+  "artifactTypes": [
+    {
+      "id": "at-discovery",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "discovery",
+      "name": "Discovery",
+      "description": "Entendimento do problema e história inicial, a partir da conversa com o PO.",
+      "sections": [
+        {
+          "key": "problema",
+          "title": "Problema",
+          "required": true,
+          "guidance": "Quem sofre, o que acontece hoje, por que importa e o custo de não resolver."
+        },
+        {
+          "key": "contexto",
+          "title": "Contexto",
+          "required": true,
+          "guidance": "Sistemas, dados, restrições regulatórias, técnicas e de prazo."
+        },
+        {
+          "key": "stakeholders",
+          "title": "Stakeholders",
+          "required": false,
+          "guidance": "Grupos impactados e o interesse de cada um."
+        },
+        {
+          "key": "historia-de-usuario",
+          "title": "História de usuário",
+          "required": true,
+          "guidance": "Como <persona>, quero <ação>, para <benefício>."
+        },
+        {
+          "key": "criterios-de-aceite",
+          "title": "Critérios de aceite",
+          "required": true,
+          "guidance": "Dado/Quando/Então: caminho feliz, erros e limites."
+        },
+        {
+          "key": "regras-de-negocio",
+          "title": "Regras de negócio",
+          "required": false,
+          "guidance": "RN-1, RN-2… rastreáveis até a conversa."
+        },
+        {
+          "key": "fora-de-escopo",
+          "title": "Fora de escopo",
+          "required": true,
+          "guidance": "O que explicitamente não entra."
+        },
+        {
+          "key": "riscos-e-perguntas-em-aberto",
+          "title": "Riscos e perguntas em aberto",
+          "required": true,
+          "guidance": "O que bloqueia as próximas fases."
+        }
+      ]
+    },
+    {
+      "id": "at-historias",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "historias",
+      "name": "Histórias e critérios",
+      "description": "Histórias de usuário testáveis com critérios de aceite.",
+      "sections": [
+        {
+          "key": "historias-de-usuario",
+          "title": "Histórias de usuário",
+          "required": true,
+          "guidance": "Uma intenção por história, formato Como/quero/para."
+        },
+        {
+          "key": "criterios-de-aceite",
+          "title": "Critérios de aceite",
+          "required": true,
+          "guidance": "Dado/Quando/Então para cada história."
+        },
+        {
+          "key": "regras-de-negocio",
+          "title": "Regras de negócio",
+          "required": true,
+          "guidance": "Numeradas e rastreáveis."
+        },
+        {
+          "key": "priorizacao",
+          "title": "Priorização",
+          "required": false,
+          "guidance": "Ordem por valor e risco, com justificativa."
+        },
+        {
+          "key": "perguntas-em-aberto",
+          "title": "Perguntas em aberto",
+          "required": false,
+          "guidance": ""
+        }
+      ]
+    },
+    {
+      "id": "at-solution-design",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "solution-design",
+      "name": "Solution Design",
+      "description": "Desenho da solução, decisões e riscos técnicos.",
+      "sections": [
+        {
+          "key": "visao-geral",
+          "title": "Visão geral",
+          "required": true,
+          "guidance": "Resumo da solução em poucas linhas."
+        },
+        {
+          "key": "arquitetura",
+          "title": "Arquitetura",
+          "required": true,
+          "guidance": "Componentes, responsabilidades e fluxo principal (Mermaid)."
+        },
+        {
+          "key": "integracoes",
+          "title": "Integrações",
+          "required": false,
+          "guidance": "Origem, destino, protocolo e dados."
+        },
+        {
+          "key": "decisoes-adr",
+          "title": "Decisões (ADR)",
+          "required": true,
+          "guidance": "Contexto, decisão, alternativas e consequências."
+        },
+        {
+          "key": "requisitos-nao-funcionais",
+          "title": "Requisitos não funcionais",
+          "required": true,
+          "guidance": "Segurança, desempenho, observabilidade, dados pessoais."
+        },
+        {
+          "key": "riscos",
+          "title": "Riscos",
+          "required": true,
+          "guidance": "Risco, impacto, probabilidade e mitigação."
+        }
+      ]
+    },
+    {
+      "id": "at-plano-de-implementacao",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "plano-de-implementacao",
+      "name": "Plano de implementação",
+      "description": "Tarefas pequenas, ordenadas por dependência.",
+      "sections": [
+        {
+          "key": "tarefas",
+          "title": "Tarefas",
+          "required": true,
+          "guidance": "Até 1 dia cada, com critério de pronto, dependências e estimativa."
+        },
+        {
+          "key": "sequencia-e-paralelismo",
+          "title": "Sequência e paralelismo",
+          "required": true,
+          "guidance": "Ondas ou marcos; o que pode ir em paralelo."
+        },
+        {
+          "key": "pontos-de-atencao",
+          "title": "Pontos de atenção",
+          "required": false,
+          "guidance": "Migrações, feature flags, revisões de segurança."
+        }
+      ]
+    },
+    {
+      "id": "at-plano-de-testes",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "plano-de-testes",
+      "name": "Plano de testes",
+      "description": "Casos de teste e avaliação de qualidade.",
+      "sections": [
+        {
+          "key": "casos-de-teste",
+          "title": "Casos de teste",
+          "required": true,
+          "guidance": "Pré-condição, passos e resultado esperado."
+        },
+        {
+          "key": "cobertura-dos-criterios",
+          "title": "Cobertura dos critérios",
+          "required": true,
+          "guidance": "Cada critério de aceite e os casos que o cobrem."
+        },
+        {
+          "key": "riscos-de-qualidade",
+          "title": "Riscos de qualidade",
+          "required": false,
+          "guidance": ""
+        },
+        {
+          "key": "recomendacao",
+          "title": "Recomendação",
+          "required": true,
+          "guidance": "Seguir, seguir com ressalvas ou não seguir, com motivo."
+        }
+      ]
+    },
+    {
+      "id": "at-modelo-de-ameacas",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "modelo-de-ameacas",
+      "name": "Modelo de ameaças",
+      "description": "Ameaças por componente e mitigações.",
+      "sections": [
+        {
+          "key": "ativos-e-fronteiras-de-confianca",
+          "title": "Ativos e fronteiras de confiança",
+          "required": true,
+          "guidance": ""
+        },
+        {
+          "key": "ameacas-stride",
+          "title": "Ameaças (STRIDE)",
+          "required": true,
+          "guidance": "Tabela: componente, ameaça, categoria, impacto, probabilidade."
+        },
+        {
+          "key": "checklist-owasp",
+          "title": "Checklist OWASP",
+          "required": false,
+          "guidance": "Status por item do Top 10."
+        },
+        {
+          "key": "mitigacoes",
+          "title": "Mitigações",
+          "required": true,
+          "guidance": "Ação, responsável sugerido e prioridade."
+        }
+      ]
+    },
+    {
+      "id": "at-plano-de-entrega",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "plano-de-entrega",
+      "name": "Plano de entrega",
+      "description": "Deploy, go/no-go e rollback.",
+      "sections": [
+        {
+          "key": "passos-de-deploy",
+          "title": "Passos de deploy",
+          "required": true,
+          "guidance": "Numerados, com responsável e verificação."
+        },
+        {
+          "key": "go-no-go",
+          "title": "Go/no-go",
+          "required": true,
+          "guidance": "Critérios objetivos."
+        },
+        {
+          "key": "rollback",
+          "title": "Rollback",
+          "required": true,
+          "guidance": "Gatilhos, passos, tempo estimado e validação."
+        },
+        {
+          "key": "verificacoes-pos-deploy",
+          "title": "Verificações pós-deploy",
+          "required": true,
+          "guidance": ""
+        },
+        {
+          "key": "comunicacao",
+          "title": "Comunicação",
+          "required": false,
+          "guidance": "Quem avisar, quando e por onde."
+        }
+      ]
+    },
+    {
+      "id": "at-observabilidade",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "observabilidade",
+      "name": "Observabilidade",
+      "description": "SLOs, alertas e painéis.",
+      "sections": [
+        {
+          "key": "slis-e-slos",
+          "title": "SLIs e SLOs",
+          "required": true,
+          "guidance": "Metas numéricas e janela de medição."
+        },
+        {
+          "key": "alertas",
+          "title": "Alertas",
+          "required": true,
+          "guidance": "Condição, severidade e quem é acionado."
+        },
+        {
+          "key": "paineis",
+          "title": "Painéis",
+          "required": false,
+          "guidance": ""
+        },
+        {
+          "key": "riscos-operacionais",
+          "title": "Riscos operacionais",
+          "required": false,
+          "guidance": ""
+        }
+      ]
     }
   ]
 }
