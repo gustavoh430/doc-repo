@@ -1,6 +1,6 @@
 {
   "phaseId": "0b2db251-c0a3-4341-aa29-34d7a5ebe9a1",
-  "status": "review",
+  "status": "approved",
   "artifacts": [
     {
       "id": "5c44fc08-2d1b-4c8b-879f-373c6434e964",
@@ -49,7 +49,7 @@
       "fileName": "fase-9.md",
       "content": "# Fase 9 · CORE-1\n\n## Tarefas Realizadas\n\n1. **Análise do Código Existente**\n   - A estrutura atual da aplicação `loginproject` foi revisada.\n   - Componentes que precisam ser adaptados para a arquitetura hexagonal foram identificados.\n\n2. **Definição das Portas**\n   - Interfaces para as portas de entrada foram criadas:\n     - `LoginService`\n     - `UserService`\n   - Interfaces para as portas de saída foram criadas:\n     - `UserRepository`\n     - `NotificationService`\n\n3. **Implementação dos Adaptadores de Entrada**\n   - Controladores HTTP foram desenvolvidos para implementar as portas de entrada.\n   - Os adaptadores foram testados para garantir que recebem e processam as solicitações corretamente.\n\n4. **Implementação dos Adaptadores de Saída**\n   - Implementações para os repositórios e serviços de terceiros foram criadas.\n   - Os adaptadores de saída foram integrados com o banco de dados e APIs externas.\n\n5. **Refatoração da Lógica de Negócio**\n   - A lógica de negócio existente foi adaptada para interagir com as novas portas.\n   - A funcionalidade da lógica de negócio foi mantida inalterada.\n\n6. **Testes**\n   - Testes unitários para as novas interfaces e adaptadores foram criados.\n   - Testes de integração foram realizados para garantir que a aplicação funcione como esperado.\n\n7. **Documentação**\n   - A documentação da aplicação foi atualizada para refletir a nova arquitetura.\n   - As mudanças foram comunicadas aos stakeholders.\n\n## Considerações Finais\n\nA migração para a arquitetura hexagonal foi concluída com sucesso, melhorando a testabilidade e reduzindo o acoplamento da aplicação `loginproject`. A comunicação constante com os stakeholders foi mantida durante todo o processo.",
       "createdAt": "2026-12-14T09:15:25.314Z",
-      "state": "draft",
+      "state": "approved",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "implementacao",
@@ -59,6 +59,11 @@
         ],
         "simulated": false,
         "model": "copilot"
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-14T09:21:38.753Z",
+        "note": ""
       }
     }
   ],
