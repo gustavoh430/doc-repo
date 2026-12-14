@@ -1,0 +1,12 @@
+{
+  "id": "02ceff13-f420-48db-a172-6f973bc2a9d9",
+  "demandId": "abdb59e7-466f-47b6-8480-5581c253d58f",
+  "phaseId": "0b2db251-c0a3-4341-aa29-34d7a5ebe9a1",
+  "demandKey": "CORE-1",
+  "phaseKey": "implementacao",
+  "memberId": "af905281-d2e2-4f22-8d63-7598ba34cf0c",
+  "memberName": "Gustavo",
+  "at": "2026-12-14T09:52:42.891Z",
+  "expiresAt": "2026-12-14T11:52:42.891Z",
+  "baseVersion": 5
+}
