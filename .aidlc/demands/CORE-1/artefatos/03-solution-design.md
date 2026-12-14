@@ -1,44 +1,69 @@
 # Solution Design · CORE-1
 
-## Arquitetura Hexagonal
+## Visão geral
 
-### Componentes
-- **Domínio**: Contém a lógica de negócio da aplicação `loginproject`.
-- **Portas**: Interfaces que definem como o domínio interage com o mundo externo.
-  - **Portas de Entrada**: Interfaces que recebem comandos e consultas (ex: `LoginService`, `UserService`).
-  - **Portas de Saída**: Interfaces que comunicam com serviços externos (ex: `UserRepository`, `NotificationService`).
-- **Adaptadores**: Implementações das portas que conectam o domínio a diferentes tecnologias.
-  - **Adaptadores de Entrada**: Controladores HTTP, CLI, etc.
-  - **Adaptadores de Saída**: Implementações de repositórios, serviços de terceiros, etc.
+A solução proposta visa migrar a aplicação `loginproject` para uma arquitetura hexagonal, atendendo à HU-01. Essa mudança permitirá uma maior capacidade de teste e redução do acoplamento, conforme solicitado. A migração será realizada sem a implementação de novas funcionalidades (HU-02) e com notificações sobre o progresso (HU-03).
 
-### Integrações
-- **Banco de Dados**: Acesso via adaptador de saída utilizando um repositório.
-- **Serviços Externos**: Integrações com APIs externas através de adaptadores de saída.
+## Arquitetura
 
-### Fluxos
-1. O usuário interage com a aplicação através de um adaptador de entrada (ex: API REST).
-2. O adaptador de entrada chama a porta de entrada correspondente.
-3. A lógica de negócio no domínio processa a solicitação.
-4. O domínio pode interagir com adaptadores de saída para persistir dados ou chamar serviços externos.
-5. A resposta é retornada ao usuário através do adaptador de entrada.
+A arquitetura hexagonal será implementada com os seguintes componentes:
 
-## Decisões de Arquitetura (ADR)
+- **Módulo de Domínio**: Contém as regras de negócio e entidades, como `Usuario` e `Credencial`.
+- **Módulo de Aplicação**: Responsável pela lógica de aplicação e orquestração de casos de uso, incluindo `ServicoAutenticacao`.
+- **Módulo de Interface**: Inclui controladores e endpoints da API, como `ControladorLogin`.
+- **Módulo de Infraestrutura**: Gerencia a persistência de dados e integrações externas, incluindo `RepositorioUsuarios`.
 
-1. **Decisão**: Migrar a aplicação `loginproject` para uma arquitetura hexagonal.
-   - **Motivo**: Melhorar a testabilidade e reduzir o acoplamento.
-   - **Consequência**: A aplicação seguirá um padrão que facilita a manutenção e a evolução.
+Fluxo principal da migração:
 
-2. **Decisão**: Não implementar novas funcionalidades durante a migração.
-   - **Motivo**: Focar na adaptação da arquitetura sem introduzir complexidade adicional.
-   - **Consequência**: A migração será mais controlada e menos propensa a erros.
+```mermaid
+flowchart TD
+    A[Usuário] -->|Solicita Login| B[Controlador de Login]
+    B -->|Chama Caso de Uso| C[Serviço de Autenticação]
+    C -->|Valida Credenciais| D[Repositório de Usuários]
+    D -->|Retorna Usuário| C
+    C -->|Retorna Resultado| B
+    B -->|Retorna Resposta| A
+```
+
+## Integrações
+
+(suposição)
+
+## Decisões (ADR)
+
+### ADR-01: Decisão sobre a arquitetura hexagonal
+- **Contexto**: A aplicação atual utiliza arquitetura MVC, que apresenta alto acoplamento e baixa capacidade de teste.
+- **Decisão**: Migrar para uma arquitetura hexagonal para melhorar a testabilidade e reduzir o acoplamento.
+- **Alternativas**: Manter a arquitetura atual ou adotar outra arquitetura (ex: microserviços).
+- **Consequências**: A migração permitirá uma estrutura mais modular e testável, mas requer um esforço significativo de reestruturação. Relaciona-se com HU-01, CA-01.1 e RN-1.
+
+## Requisitos não funcionais
+
+### RNF-01: Latência
+- **Meta**: A latência das requisições não deve exceder 200ms após a migração.
+
+### RNF-02: Disponibilidade
+- **Meta**: A aplicação deve ter uma disponibilidade de 99,9% após a migração.
+
+### RNF-03: Segurança
+- **Meta**: A aplicação deve estar em conformidade com a LGPD, garantindo a proteção de dados pessoais.
 
 ## Riscos
 
-1. **Risco**: Possibilidade de falhas na migração que afetem a funcionalidade existente.
-   - **Mitigação**: Realizar testes abrangentes após a migração para garantir que a cobertura de testes seja maior que a atual.
+### R-01: Risco de atraso na migração
+- **Impacto**: Alto, pois pode comprometer a entrega do projeto.
+- **Probabilidade**: Médio, devido à complexidade da migração.
+- **Mitigação**: Estabelecer um cronograma rigoroso e realizar reuniões diárias de acompanhamento.
+- **Papel responsável**: Líder de projeto.
 
-2. **Risco**: Dependências externas que podem não ser compatíveis com a nova arquitetura.
-   - **Mitigação**: Revisar e adaptar as integrações com serviços externos durante a migração.
+### R-02: Risco de acoplamento residual
+- **Impacto**: Médio, pois pode afetar a testabilidade da aplicação.
+- **Probabilidade**: Médio, se partes da arquitetura atual não forem adequadamente isoladas.
+- **Mitigação**: Revisar e refatorar o código existente para garantir que as dependências sejam minimizadas.
+- **Papel responsável**: Desenvolvedor responsável pela migração.
 
-3. **Risco**: Falta de alinhamento com stakeholders sobre o impacto da migração.
-   - **Mitigação**: Comunicar claramente o escopo da migração e seus benefícios para todos os envolvidos.
+### R-03: Risco de não conformidade com a LGPD
+- **Impacto**: Alto, pois pode resultar em penalidades legais.
+- **Probabilidade**: Baixo, se as práticas de segurança forem seguidas.
+- **Mitigação**: Realizar uma auditoria de conformidade com a LGPD antes e após a migração.
+- **Papel responsável**: Especialista em segurança da informação.
