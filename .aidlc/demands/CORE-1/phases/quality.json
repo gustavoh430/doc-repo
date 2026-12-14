@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-quality",
-  "status": "ready",
+  "status": "locked",
   "artifacts": [
     {
       "id": "1a5707ca-70b4-444e-a2ba-e97fcb802f72",
