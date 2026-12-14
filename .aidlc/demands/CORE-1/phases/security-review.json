@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-security",
-  "status": "locked",
+  "status": "ready",
   "artifacts": [
     {
       "id": "74a015ad-e0f5-4ee1-be81-74f07733a8ba",
