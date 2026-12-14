@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "approved",
+  "status": "ready",
   "artifacts": [
     {
       "id": "5956a69e-f926-4edc-bfa5-8516a2ed3b0c",
@@ -8,7 +8,7 @@
       "fileName": "01-discovery.md",
       "content": "# Discovery · CORE-1\n\n## Contexto\nA aplicação `loginproject`, atualmente estruturada em uma arquitetura MVC, precisa ser adaptada para uma arquitetura hexagonal, seguindo padrões de mercado. O time core é o principal afetado por essa migração, que visa reduzir o acoplamento e melhorar a divisão de responsabilidades.\n\n## História de Usuário\nComo **desenvolvedor do time core**, quero **migrar a aplicação `loginproject` para uma arquitetura hexagonal**, para **adequar ao padrão atual de arquitetura e melhorar a capacidade de teste**.\n\n## Critérios de Aceite\n- **Dado** que a aplicação está em arquitetura MVC,  \n  **Quando** a migração para arquitetura hexagonal for concluída,  \n  **Então** a aplicação deve seguir as normas definidas e apresentar menor acoplamento.\n\n- **Dado** que a migração foi realizada,  \n  **Quando** o time core realizar testes,  \n  **Então** a cobertura de testes deve ser maior que a atual.\n\n## Regras de Negócio\n- A migração deve seguir estritamente o padrão de arquitetura hexagonal.\n- Nenhuma nova funcionalidade deve ser implementada durante a migração.\n- Não serão realizados ajustes de infraestrutura.\n\n## Fora de Escopo\n- Implementação de novas funcionalidades.\n- Troca de tecnologias.\n- Ajustes de infraestrutura.\n\n## Riscos\n- Nenhum risco técnico conhecido que possa impedir a conclusão da migração até amanhã.\n\n## Perguntas em Aberto\n- Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto?",
       "createdAt": "2026-12-13T20:08:46.471Z",
-      "state": "approved",
+      "state": "returned",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "discovery",
@@ -23,13 +23,13 @@
       },
       "decision": {
         "by": "Gustavo",
-        "at": "2026-12-13T20:09:11.790Z",
-        "note": ""
+        "at": "2026-12-14T09:53:19.666Z",
+        "note": "sfer"
       }
     }
   ],
   "conversation": {
-    "status": "complete",
+    "status": "open",
     "messages": [
       {
         "id": "dcb60774-daa1-4be5-9f5b-aa6619b9fa70",
@@ -131,44 +131,5 @@
       }
     ],
     "completedAt": "2026-12-13T20:08:30.013Z"
-  },
-  "run": {
-    "startedAt": "2026-12-13T20:08:36.091Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-discovery-analyst",
-        "name": "Discovery Analyst",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-mapear-problema",
-        "name": "Mapear problema",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-entrevistar-stakeholders",
-        "name": "Entrevistar stakeholders",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-analisar-contexto",
-        "name": "Analisar contexto",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-13T20:08:46.470Z"
   }
 }
