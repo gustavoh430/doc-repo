@@ -1,6 +1,6 @@
 {
   "phaseId": "0b2db251-c0a3-4341-aa29-34d7a5ebe9a1",
-  "status": "review",
+  "status": "ready",
   "artifacts": [
     {
       "id": "5c44fc08-2d1b-4c8b-879f-373c6434e964",
@@ -72,7 +72,7 @@
       "fileName": "fase-9.md",
       "content": "# Fase 9 · CORE-1\n\n## Código Alterado\n\n### 1. Análise do Código Existente\n- A estrutura atual da aplicação `loginproject` foi revisada. Os componentes principais identificados para adaptação incluem:\n  - Controladores de autenticação\n  - Serviços de usuário\n  - Repositórios de dados\n\n### 2. Definição das Portas\n- Interfaces criadas para as portas de entrada:\n  ```csharp\n  public interface ILoginService {\n      void Authenticate(string username, string password);\n  }\n\n  public interface IUserService {\n      User GetUserById(int id);\n  }\n  ```\n\n- Interfaces criadas para as portas de saída:\n  ```csharp\n  public interface IUserRepository {\n      User FindByUsername(string username);\n  }\n\n  public interface INotificationService {\n      void SendNotification(string message);\n  }\n  ```\n\n### 3. Implementação dos Adaptadores de Entrada\n- Controlador HTTP implementado para `LoginService`:\n  ```csharp\n  [ApiController]\n  [Route(\"api/login\")]\n  public class LoginController : ControllerBase {\n      private readonly ILoginService _loginService;\n\n      public LoginController(ILoginService loginService) {\n          _loginService = loginService;\n      }\n\n      [HttpPost]\n      public IActionResult Authenticate([FromBody] LoginRequest request) {\n          _loginService.Authenticate(request.Username, request.Password);\n          return Ok();\n      }\n  }\n  ```\n\n### 4. Implementação dos Adaptadores de Saída\n- Implementação do repositório de usuários:\n  ```csharp\n  public class UserRepository : IUserRepository {\n      public User FindByUsername(string username) {\n          // Lógica para buscar usuário no banco de dados\n      }\n  }\n  ```\n\n### 5. Refatoração da Lógica de Negócio\n- A lógica de negócio foi adaptada para interagir com as novas portas, mantendo a funcionalidade existente. (suposição)\n\n### 6. Testes\n- Testes unitários criados para as novas interfaces e adaptadores. Exemplos:\n  ```csharp\n  [Fact]\n  public void TestAuthenticate() {\n      // Teste para o método Authenticate\n  }\n  ```\n\n- Testes de integração realizados para garantir que a aplicação funcione como esperado. (suposição)\n\n### 7. Documentação\n- A documentação da aplicação foi atualizada para refletir a nova arquitetura. (suposição)\n\n## Perguntas em Aberto\n- Existem requisitos adicionais que precisam ser considerados na lógica de negócio?\n- Há alguma funcionalidade específica que deve ser testada mais detalhadamente?",
       "createdAt": "2026-12-14T09:36:40.256Z",
-      "state": "draft",
+      "state": "rejected",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "implementacao",
@@ -95,30 +95,12 @@
             "ms": 3509
           }
         ]
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-14T09:37:28.051Z",
+        "note": "1teee"
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T09:36:32.668Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "c672bb01-d30b-4863-8437-49063dd54a07",
-        "name": "aplicar codigo",
-        "version": "0.1.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
-        "name": "dev",
-        "version": "0.1.2",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T09:36:40.256Z"
-  }
+  ]
 }
