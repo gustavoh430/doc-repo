@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-solution",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "e0be5502-884c-4a8b-ab7e-8ac2b06f5e09",
@@ -81,6 +81,96 @@
         "at": "2026-12-14T09:58:54.869Z",
         "note": ""
       }
+    },
+    {
+      "id": "37aaf3e8-9d30-4a9f-80b9-26d227e05735",
+      "version": 3,
+      "fileName": "03-solution-design.md",
+      "content": "# Solution Design · CORE-1\n\n## Visão geral\n\nA solução separará `loginproject` em domínio e casos de uso independentes de Spring MVC, Spring Security e JPA, mantendo os endpoints, contratos HTTP, autenticação JWT, persistência MySQL e comportamentos existentes. Esta mudança atende diretamente à HU-01, HU-02 e HU-03, preservando RN-1 e RN-2 e mantendo ajustes de infraestrutura fora do escopo conforme RN-3.\n\n## Arquitetura\n\n### Componentes reais existentes que serão reorganizados\n\n- `LoginprojectApplication`: ponto de inicialização Spring Boot; permanece como composição da aplicação.\n- `UsersResource`: adaptador HTTP de entrada dos endpoints existentes. Permanece responsável por receber DTOs e produzir `ResponseEntity`, sem conter regras de negócio.\n- `UsersService`: caso de uso existente. Será movido ou separado de `@Service` e de dependências Spring/JPA, passando a depender apenas de portas.\n- `LoginDto`, `SetAuthoritiesDTO` e `AuthResponseDTO`: DTOs da camada HTTP; permanecem fora do núcleo.\n- `UsersRepository` e `RolesRepository`: adaptadores de persistência JPA existentes. Adaptarão os métodos atuais às portas do núcleo.\n- `ImpUserDetailsService`, `JWTAuthenticationFilter`, `JWTGenerator`, `WebSecurityConfig` e `JwtAuthEntryPoint`: permanecem na camada de segurança, sem integrarem regras de negócio.\n- `Users` e `Role`: serão transformados em modelos de domínio puros ou substituídos por modelos persistentes internos aos adaptadores JPA. O núcleo não poderá depender das anotações JPA nem de `UserDetails`, `GrantedAuthority`, Jackson ou Spring Security.\n- `config.java`: mantém a inicialização dos perfis `ADMIN` e `USER` por meio dos adaptadores JPA existentes.\n\n### Novos componentes internos *(suposição)*\n\n- `com.project.loginproject.domain.Users` e `com.project.loginproject.domain.Role`: entidades de domínio sem frameworks.\n- `com.project.loginproject.application.UsersService`: orquestra cadastro, consulta e alteração de perfis.\n- `UserRepositoryPort`: operações `findByEmail`, `findByPassword`, `existsByEmail` e `save`.\n- `RoleRepositoryPort`: operações `findByName` e `save`.\n- `PasswordEncoderPort`: abstração da codificação utilizada no cadastro.\n- Adaptadores JPA de `Users` e `Role`: realizam conversão entre modelos JPA e modelos de domínio, mantendo `tb_user`, `tb_role` e `usuarios_roles`.\n\nO núcleo não poderá conter imports de `org.springframework.web`, `org.springframework.security`, `jakarta.persistence`, `UsersResource`, `LoginDto`, `SetAuthoritiesDTO` ou DTOs HTTP.\n\n### Fluxo principal\n\n```mermaid\nsequenceDiagram\n    actor Cliente\n    participant UsersResource\n    participant UsersService\n    participant PasswordEncoderPort\n    participant UserRepositoryPort\n    participant RoleRepositoryPort\n    participant JPA\n    participant MySQL\n    participant Security\n\n    alt POST /login/signup\n        Cliente->>UsersResource: POST Users\n        UsersResource->>UsersService: validar campos e executar cadastro\n        UsersService->>UserRepositoryPort: existsByEmail\n        UserRepositoryPort->>JPA: consultar por email\n        JPA->>MySQL: SELECT tb_user\n        UsersService->>PasswordEncoderPort: encode password\n        UsersService->>RoleRepositoryPort: findByName(\"USER\")\n        RoleRepositoryPort->>JPA: consultar perfil\n        JPA->>MySQL: SELECT tb_role\n        UsersService->>UserRepositoryPort: save\n        UserRepositoryPort->>JPA: persistir usuário e perfis\n        JPA->>MySQL: INSERT\n        UsersService-->>UsersResource: usuário persistido\n        UsersResource-->>Cliente: 200 \"User registered successfully\"\n    else POST /login/signin\n        Cliente->>UsersResource: POST LoginDto\n        UsersResource->>Security: AuthenticationManager.authenticate\n        Security->>ImpUserDetailsService: loadUserByUsername(email)\n        ImpUserDetailsService->>UserRepositoryPort: localizar usuário\n        UserRepositoryPort->>JPA: consultar usuário e perfis\n        JPA->>MySQL: SELECT\n        Security->>JWTGenerator: generateToken\n        JWTGenerator-->>UsersResource: token JWT\n        UsersResource-->>Cliente: 200 AuthResponseDTO\n    else GET /login/{email}\n        Cliente->>JWTAuthenticationFilter: Authorization Bearer\n        JWTAuthenticationFilter->>JWTGenerator: validar e decodificar token\n        JWTAuthenticationFilter->>ImpUserDetailsService: carregar usuário\n        ImpUserDetailsService->>UserRepositoryPort: localizar usuário\n        UserRepositoryPort->>JPA: consultar usuário\n        JPA->>MySQL: SELECT\n        UsersResource->>UsersService: findByEmail\n        UsersService->>UserRepositoryPort: consultar usuário\n        UsersResource-->>Cliente: 200 Users\n    else POST /login/authorities\n        Cliente->>UsersResource: POST SetAuthoritiesDTO\n        UsersResource->>UsersService: SetAuthoritiesService\n        UsersService->>RoleRepositoryPort: findByName(role)\n        UsersService->>UserRepositoryPort: findByEmail(email)\n        UsersService->>UserRepositoryPort: save\n        UserRepositoryPort->>JPA: atualizar perfis\n        JPA->>MySQL: UPDATE usuarios_roles\n        UsersResource-->>Cliente: 200 \"Authority has been changed successfully\"\n    end\n```\n\n### Limites arquiteturais\n\n- `domain` e `application`: somente regras, modelos de domínio e portas.\n- `resources`, `dto` e `security`: adaptadores Spring MVC e Spring Security.\n- `repositories` e `entities`: adaptação JPA e persistência.\n- `config.java`: composição e inicialização dos perfis existentes.\n\n## Integrações\n\n| Origem | Destino | Protocolo | Dados | Autenticação |\n|---|---|---|---|---|\n| Cliente HTTP | `UsersResource` | HTTP/JSON | `Users`, `LoginDto`, `SetAuthoritiesDTO`, `AuthResponseDTO` | `/login/signup`, `/login/signin` e `/login/authorities` seguem `permitAll`; `/login/{email}` requer autenticação e autoridade `ADMIN`, conforme `WebSecurityConfig` |\n| `JWTAuthenticationFilter` | `JWTGenerator` | Chamada Java | Cabeçalho `Authorization`, token Bearer e subject do JWT | Validação com o mecanismo existente |\n| `ImpUserDetailsService` | `UserRepositoryPort` | Chamada Java | Email e senha persistida | Credenciais validadas pelo Spring Security existente |\n| `UsersRepository` | MySQL | JDBC/JPA | `tb_user` e `usuarios_roles` | Credenciais de `application.properties` |\n| `RolesRepository` | MySQL | JDBC/JPA | `tb_role` e `usuarios_roles` | Credenciais de `application.properties` |\n| `PasswordEncoderPort` | Implementação BCrypt | Chamada Java | Senha em texto e hash BCrypt | BCrypt existente |\n| `config.java` | `RolesRepository` | Inicialização Spring/JPA | Perfis `ADMIN` e `USER` | Nenhuma |\n\n## Decisões (ADR)\n\n### ADR-01: Separar casos de uso e domínio dos adaptadores técnicos\n\n- **Contexto:** `UsersService` depende diretamente de `UsersRepository`, `RolesRepository`, Spring Security e entidades JPA, enquanto `UsersResource` mistura transporte HTTP com orquestração de regras. Isso viola a separação exigida por RN-1 e impede que o núcleo seja avaliado sem dependências MVC.\n- **Decisão:** criar um núcleo independente em `com.project.loginproject.domain` e `com.project.loginproject.application` *(suposição)*. `UsersResource`, `ImpUserDetailsService`, `JWTAuthenticationFilter`, `JWTGenerator`, `WebSecurityConfig` e os repositórios JPA permanecerão fora do núcleo como adaptadores.\n- **Alternativas consideradas:**\n  1. Apenas reorganizar os pacotes, mantendo imports de Spring MVC, JPA ou Security no núcleo — rejeitada por não atender a CA-01.2.\n  2. Reescrever a aplicação em outro framework — rejeitada por alterar tecnologias existentes e exceder RN-2 e RN-3.\n- **Consequências:** o núcleo poderá ser testado sem Spring ou banco de dados. `UsersService` precisará de injeção por portas, e a composição será centralizada em `LoginprojectApplication` ou em classes de configuração existentes.\n- **Histórias/requisitos:** HU-01; CA-01.1; CA-01.2; CA-01.3; RN-1.\n\n### ADR-02: Separar modelos de domínio das entidades JPA e tipos de segurança\n\n- **Contexto:** `Users` implementa `UserDetails` e possui anotações JPA, enquanto `Role` implementa `GrantedAuthority` e também possui anotações JPA. Essas implementações acoplam diretamente o modelo de domínio à persistência e à Spring Security.\n- **Decisão:** manter classes persistentes específicas no pacote `entities` ou criar classes de persistência equivalentes *(suposição)* e criar modelos de domínio puros para usuários e perfis no núcleo. Adaptadores realizarão a conversão entre esses modelos.\n- **Alternativas consideradas:**\n  1. Manter `Users` e `Role` como entidades JPA no núcleo — rejeitada por violar RN-1 e a ausência de dependências JPA exigida por CA-01.2.\n  2. Fazer `Users` e `Role` continuar implementando `UserDetails` e `GrantedAuthority` — rejeitada por manter dependências de Spring Security no domínio.\n- **Consequências:** serão necessários adaptadores de conversão entre domínio e persistência. Os contratos HTTP existentes poderão continuar utilizando DTOs sem expor classes de domínio.\n- **Histórias/requisitos:** HU-01; HU-02; CA-01.1; CA-02.1; RN-1; RN-2.\n\n### ADR-03: Introduzir portas para persistência e codificação de senha\n\n- **Contexto:** `UsersService` usa diretamente `UsersRepository`, `RolesRepository` e `BCryptPasswordEncoder`. Essa dependência impede que os casos de uso sejam isolados de JPA e Spring Security.\n- **Decisão:** `UsersService` dependerá de portas independentes de persistência e codificação *(suposição)*. `UsersRepository` e `RolesRepository` implementaram adaptações JPA dessas operações, e `WebSecurityConfig` fornecerá a implementação existente de codificação BCrypt.\n- **Alternativas consideradas:**\n  1. Injetar `UsersRepository` e `RolesRepository` diretamente no núcleo — rejeitada por manter dependências JPA no núcleo.\n  2. Reescrever a autenticação fora do Spring Security — rejeitada por alterar o comportamento atual e ampliar o prazo.\n- **Consequências:** os casos de uso poderão ser exercitados sem banco ou Spring. Os adaptadores precisarão preservar os métodos `findByEmail`, `findByPassword`, `existsByEmail`, `findByName` e `save`.\n- **Histórias/requisitos:** HU-01; HU-02; CA-01.1; CA-02.1; RN-1; RN-2.\n\n### ADR-04: Manter `UsersResource` como adaptador HTTP sem alterar contratos\n\n- **Contexto:** `UsersResource` expõe os contratos existentes em `/login/signup`, `/login/signin`, `/login/{email}` e `/login/authorities`, além de aceitar entidades JPA como payload em cadastro e consulta.\n- **Decisão:** manter os métodos, caminhos, DTOs, respostas e handlers existentes em `UsersResource`; converter DTOs e entidades HTTP em tipos do núcleo apenas nos limites do adaptador.\n- **Alternativas consideradas:**\n  1. Alterar contratos ou formatos de resposta durante a migração — rejeitada por violar RN-2 e CA-02.1.\n  2. Criar uma nova API independente — rejeitada por adicionar funcionalidade e ampliar desnecessariamente o escopo.\n- **Consequências:** a migração não adicionará endpoints ou campos. A validação deverá comparar os quatro contratos documentados no `README.md` antes e depois da reorganização.\n- **Histórias/requisitos:** HU-02; CA-02.1; CA-02.2; CA-02.3; RN-2.\n\n### ADR-05: Manter autenticação, JWT e persistência existentes fora do núcleo\n\n- **Contexto:** `ImpUserDetailsService`, `JWTAuthenticationFilter`, `JWTGenerator`, `WebSecurityConfig` e os repositórios JPA implementam mecanismos técnicos que já existem e devem continuar disponíveis.\n- **Decisão:** preservar esses componentes como adaptadores técnicos, sem mover regras MVC ou Security para `domain` ou `application`. O núcleo solicitará usuários e perfis por portas, enquanto os adaptadores produzirão `UserDetails` e `GrantedAuthority` necessários ao Spring Security.\n- **Alternativas consideradas:**\n  1. Mover autenticação, JWT e regras de perfil para o núcleo — rejeitada por manter comportamentos técnicos acoplados ao domínio.\n  2. Substituir Spring Security ou JWT por outra solução — rejeitada por alterar a integração atual e não ser necessária à arquitetura hexagonal.\n- **Consequências:** os fluxos de login e autorização existentes continuarão com o mesmo mecanismo. Os adaptadores precisarão preservar o formato Bearer e os perfis `USER` e `ADMIN`.\n- **Histórias/requisitos:** HU-01; HU-02; CA-01.1; CA-02.1; RN-1; RN-2.\n\n### ADR-06: Não alterar infraestrutura ou configuração de banco\n\n- **Contexto:** `pom.xml`, `application.properties`, `UsersRepository`, `RolesRepository` e a configuração MySQL compõem a infraestrutura existente. RN-3 exclui ajustes relacionados à infraestrutura.\n- **Decisão:** não alterar banco, JDBC, credenciais, schema, `application.properties`, versão das dependências ou mapeamento JPA existente durante esta migração.\n- **Alternativas consideradas:**\n  1. Corrigir configuração de banco ou schema durante a migração — rejeitada por violar RN-3 e CA-01.4.\n  2. Trocar MySQL ou JPA por outra tecnologia — rejeitada por ampliar o escopo e o prazo.\n- **Consequências:** a migração permanecerá limitada à estrutura arquitetural e à preservação comportamental. Nenhuma mudança de infraestrutura será necessária para concluir a entrega.\n- **Histórias/requisitos:** HU-02; HU-03; CA-01.4; CA-02.1; RN-2; RN-3.\n\n## Requisitos não funcionais\n\n- **RNF-01:** após a conclusão, o núcleo identificado em `com.project.loginproject.domain` e `com.project.loginproject.application` deverá possuir exatamente 0 dependências MVC, JPA e Spring Security. A presença de 1 dependência deverá impedir a entrega.\n- **RNF-02:** os quatro endpoints existentes deverão continuar disponíveis com os mesmos métodos, caminhos, payloads e respostas documentados no `README.md`, com 0 novas funcionalidades adicionadas.\n- **RNF-03:** a conclusão arquitetural e funcional deverá ocorrer até às 23:59:59 do dia definido como amanhã; às 00:00:00 do dia seguinte, a entrega deverá ser considerada atrasada, conforme CA-03.1 e CA-03.2.\n- **RNF-04:** a migração não poderá alterar o volume ou a finalidade dos dados pessoais tratados por `Users`; não serão adicionadas novas retenções, exportações ou campos pessoais.\n- **RNF-05:** o mecanismo existente de senha BCrypt e os fluxos existentes de JWT deverão continuar produzindo os mesmos formatos de autenticação e autorização.\n- **RNF-06:** a alteração não deverá adicionar dependências externas ao Maven; apenas `pom.xml` já existente e seu conjunto atual poderão ser utilizados.\n- **RNF-07:** a resposta funcional dos casos de uso existentes deverá permanecer disponível após a migração, sem alteração dos handlers de `ResourceNotFoundException`, `EmptyFieldsException`, `ExistingEmailException` e `AuthenticationCredentialsException`.\n\n## Riscos\n\n| R-nn | Risco | Impacto | Probabilidade | Mitigação | Papel responsável |\n|---|---|---|---|---|---|\n| R-01 | Dependências MVC, JPA ou Spring Security vazarem para o núcleo durante a separação. `UsersService` e `Users` confirmam o acoplamento atual. | alto | média | Validar os imports e anotações de `domain` e `application`; rejeitar a entrega ao identificar 1 dependência proibida, conforme RN-1 e CA-01.2. | Software Engineer |\n| R-02 | Alteração dos quatro contratos existentes de `UsersResource` ou de suas respostas. | alto | média | Preservar `signup`, `signin`, `{email}` e `authorities`, além dos códigos HTTP e payloads atuais; comparar os contratos antes e depois da migração, conforme HU-02 e RN-2. | Software Engineer |\n| R-03 | Falha na adaptação de `Users`, `Role`, `ImpUserDetailsService`, `JWTAuthenticationFilter` ou `JWTGenerator` durante a separação dos modelos de domínio e segurança. | alto | média | Preservar `UserDetails`, `GrantedAuthority`, JWT Bearer e perfis `ADMIN` e `USER` nos adaptadores; não alterar o fluxo de autenticação, conforme HU-02 e RN-2. | Software Engineer |\n| R-04 | O `ImpUserDetailsService.loadUserByUsername` acessar `usuario.getRoles()` antes de tratar usuário inexistente, levando a `NullPointerException` durante alterações de integração. | alto | baixa | Manter ou restabelecer a verificação de usuário nulo antes de acessar `usuario.getRoles()`; validar o comportamento de login inexistente sem ampliar a funcionalidade. | Software Engineer |\n| R-05 | Não conclusão da migração até às 23:59:59 do dia definido como amanhã. | alto | alta | Limitar a entrega à separação arquitetural e à preservação comportamental; não incluir ajustes de infraestrutura ou novas funcionalidades, conforme HU-03, CA-03.1 e RN-3. | Implementation Planner |\n| R-06 | Falta de padrões arquiteturais adicionais ou regras explícitas de LGPD, impedindo validar a conformidade além da separação hexagonal. | médio | alta | Manter Q-2 aberto ao PO; aplicar como limite mínimo a ausência de nova coleta, retenção ou mudança em `Users`, sem ampliar o escopo da migração. | Solution Architect |\n",
+      "createdAt": "2026-12-14T10:21:44.249Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 6,
+        "phaseKey": "solution-design",
+        "agent": "Solution Architect",
+        "skills": [
+          "Desenhar arquitetura",
+          "Registrar ADR",
+          "Avaliar riscos"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "Auto",
+        "validation": {
+          "typeKey": "solution-design",
+          "typeName": "Solution Design",
+          "missing": [],
+          "checked": 5,
+          "ok": true
+        },
+        "codeReads": 70,
+        "pipeline": [
+          {
+            "name": "Solution Architect",
+            "chars": 13463,
+            "ms": 72683
+          },
+          {
+            "name": "Desenhar arquitetura",
+            "chars": 6171,
+            "ms": 37649
+          },
+          {
+            "name": "Registrar ADR",
+            "chars": 6566,
+            "ms": 38273
+          },
+          {
+            "name": "Avaliar riscos",
+            "chars": 2130,
+            "ms": 22333
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "run": {
+    "startedAt": "2026-12-14T10:18:53.147Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-solution-architect",
+        "name": "Solution Architect",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-desenhar-arquitetura",
+        "name": "Desenhar arquitetura",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-registrar-adr",
+        "name": "Registrar ADR",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-avaliar-riscos",
+        "name": "Avaliar riscos",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T10:21:44.249Z"
+  }
 }
