@@ -1,5 +1,81 @@
 {
   "phaseId": "ph-security",
-  "status": "ready",
-  "artifacts": []
+  "status": "review",
+  "artifacts": [
+    {
+      "id": "74a015ad-e0f5-4ee1-be81-74f07733a8ba",
+      "version": 1,
+      "fileName": "05b-security-review.md",
+      "content": "# Security Review · CORE-1\n\n## Ativos e fronteiras de confiança\n\n- **Ativos Sensíveis**: Dados de usuários (credenciais, informações pessoais), lógica de negócios.\n- **Fronteiras de Confiança**: Interfaces de entrada e saída, banco de dados, comunicação entre componentes.\n\n## Ameaças (STRIDE)\n\n| Componente                | Ameaça                          | Categoria STRIDE | Impacto         | Probabilidade | \n|--------------------------|---------------------------------|------------------|-----------------|---------------|\n| Adaptador de Entrada      | Injeção de Código               | Tampering         | Alto            | Médio         |\n| Camada de Aplicação       | Exposição de Dados Sensíveis     | Information Disclosure | Alto            | Médio         |\n| Adaptador de Saída        | Acesso Não Autorizado ao Banco  | Repudiation       | Alto            | Baixo         |\n| Interfaces de Portas      | Interceptação de Dados          | Spoofing          | Alto            | Médio         |\n| Banco de Dados            | Perda de Integridade dos Dados  | Tampering         | Alto            | Baixo         |\n\n## Checklist OWASP\n\n- **A1 - Injeção**: risco. Observação: A injeção de código pode ocorrer no adaptador de entrada se não houver validação adequada.\n- **A2 - Quebra de Autenticação**: risco. Observação: A autenticação deve ser revisada para evitar falhas na segurança.\n- **A3 - Exposição de Dados Sensíveis**: ok. Observação: Dados sensíveis devem ser criptografados e protegidos.\n- **A4 - XML External Entities (XXE)**: não se aplica. Observação: Não há uso de XML na aplicação.\n- **A5 - Quebra de Controle de Acesso**: risco. Observação: A implementação de controles de acesso deve ser rigorosa.\n- **A6 - Configuração Incorreta de Segurança**: risco. Observação: A configuração deve ser revisada para evitar vulnerabilidades.\n- **A7 - Cross-Site Scripting (XSS)**: risco. Observação: A validação de entrada deve prevenir XSS.\n- **A8 - Insegurança na Serialização**: não se aplica. Observação: Não há serialização de objetos sensíveis.\n- **A9 - Uso de Componentes com Vulnerabilidades Conhecidas**: risco. Observação: Dependências devem ser monitoradas e atualizadas.\n- **A10 - Insuficiência de Registro e Monitoramento**: risco. Observação: Logs devem ser implementados para monitorar acessos e atividades suspeitas.\n\n## Mitigações\n\n| Ação                                           | Responsável Sugerido | Prioridade |\n|------------------------------------------------|----------------------|------------|\n| Implementar validação de entrada no adaptador de entrada | Desenvolvedor         | Alta       |\n| Criptografar dados sensíveis no banco de dados | DBA                  | Alta       |\n| Implementar autenticação e autorização robustas | Arquiteto de Segurança | Alta       |\n| Monitorar logs de acesso ao banco de dados     | Administrador de Sistema | Média      |\n| Realizar testes de segurança após cada tarefa   | QA                   | Alta       |\n",
+      "createdAt": "2026-12-14T10:00:48.384Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 5,
+        "phaseKey": "security-review",
+        "agent": "Threat Modeler",
+        "skills": [
+          "Modelagem de ameaças",
+          "Checklist OWASP"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "GPT-4o mini",
+        "validation": {
+          "typeKey": "modelo-de-ameacas",
+          "typeName": "Modelo de ameaças",
+          "ok": true,
+          "missing": [],
+          "checked": 3
+        },
+        "pipeline": [
+          {
+            "name": "Threat Modeler",
+            "chars": 2349,
+            "ms": 3536
+          },
+          {
+            "name": "Modelagem de ameaças",
+            "chars": 1739,
+            "ms": 2471
+          },
+          {
+            "name": "Checklist OWASP",
+            "chars": 1219,
+            "ms": 2658
+          }
+        ]
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-14T10:00:39.544Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-threat-modeler",
+        "name": "Threat Modeler",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-modelagem-de-ameacas",
+        "name": "Modelagem de ameaças",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-checklist-owasp",
+        "name": "Checklist OWASP",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T10:00:48.383Z"
+  }
 }
