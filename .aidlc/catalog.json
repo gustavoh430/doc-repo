@@ -145,7 +145,7 @@
     {
       "id": "c672bb01-d30b-4863-8437-49063dd54a07",
       "origin": "local",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "active",
       "key": "implamentar",
       "name": "aplicar codigo",
@@ -155,7 +155,9 @@
       ],
       "suggestedRoleKeys": [
         "TL"
-      ]
+      ],
+      "instructions": "Essa é a fase que recebemos o artefato de planejamento e executamos no codigo do worksapce",
+      "model": ""
     },
     {
       "id": "4d7d4e80-5a74-444b-8070-eb4083b7657b",
