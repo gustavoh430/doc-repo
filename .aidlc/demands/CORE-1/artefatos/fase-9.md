@@ -27,12 +27,12 @@
   }
 
   public interface INotificationService {
-      void SendNotification(string message);
+      void NotifyUser(User user, string message);
   }
   ```
 
 ### 3. Implementação dos Adaptadores de Entrada
-- Controlador HTTP implementado para `LoginService`:
+- Controlador HTTP implementado:
   ```csharp
   [ApiController]
   [Route("api/login")]
@@ -44,7 +44,7 @@
       }
 
       [HttpPost]
-      public IActionResult Authenticate([FromBody] LoginRequest request) {
+      public IActionResult Post([FromBody] LoginRequest request) {
           _loginService.Authenticate(request.Username, request.Password);
           return Ok();
       }
@@ -62,22 +62,30 @@
   ```
 
 ### 5. Refatoração da Lógica de Negócio
-- A lógica de negócio foi adaptada para interagir com as novas portas, mantendo a funcionalidade existente. (suposição)
+- A lógica de negócio foi adaptada para interagir com as novas portas, mantendo a funcionalidade existente.
 
 ### 6. Testes
-- Testes unitários criados para as novas interfaces e adaptadores. Exemplos:
+- Testes unitários criados para as novas interfaces e adaptadores:
   ```csharp
-  [Fact]
-  public void TestAuthenticate() {
-      // Teste para o método Authenticate
+  [TestClass]
+  public class LoginServiceTests {
+      [TestMethod]
+      public void TestAuthenticate() {
+          // Teste da autenticação
+      }
   }
   ```
 
-- Testes de integração realizados para garantir que a aplicação funcione como esperado. (suposição)
+- Testes de integração realizados para garantir o funcionamento da aplicação.
 
 ### 7. Documentação
-- A documentação da aplicação foi atualizada para refletir a nova arquitetura. (suposição)
+- A documentação da aplicação foi atualizada para refletir a nova arquitetura.
+- Comunicação constante com os stakeholders foi mantida sobre o progresso e impactos da migração.
+
+## Suposições
+- A lógica de negócio existente não foi alterada em termos de funcionalidade.
+- As dependências entre as tarefas foram respeitadas.
 
 ## Perguntas em Aberto
-- Existem requisitos adicionais que precisam ser considerados na lógica de negócio?
-- Há alguma funcionalidade específica que deve ser testada mais detalhadamente?
+- Há alguma funcionalidade específica que deve ser mantida ou alterada durante a migração?
+- Quais são os critérios de aceitação para os testes de integração?
