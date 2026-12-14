@@ -529,7 +529,7 @@
     {
       "id": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
       "origin": "local",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "status": "active",
       "key": "dev",
       "name": "dev",
@@ -542,7 +542,9 @@
       ],
       "outputs": [
         "codigo alterado"
-      ]
+      ],
+      "instructions": "Essa skill deve ser gerada para buscar o artefato do plano de implementacao e, de fato, implementar no codigo do workspace",
+      "sections": []
     },
     {
       "id": "77b2e8a7-4700-42b4-ba33-3b29ef987fae",
