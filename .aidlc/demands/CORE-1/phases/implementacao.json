@@ -109,10 +109,18 @@
     "finishedAt": "2026-12-14T10:30:53.543Z"
   },
   "pr": {
-    "status": "pending",
+    "status": "open",
     "artifactId": "886290fe-0cf5-4ad5-9572-19a1aa692cd8",
     "artifactVersion": 1,
     "requestedBy": "Gustavo",
-    "requestedAt": "2026-12-14T10:31:10.065Z"
+    "requestedAt": "2026-12-14T10:31:10.065Z",
+    "url": "https://github.com/gustavoh430/loginproject/pull/2",
+    "number": 2,
+    "branch": "aidlc/core-1-adaptacao-aplicacao-para-hexagonal",
+    "base": "main",
+    "repo": "gustavoh430/loginproject",
+    "draft": true,
+    "files": 19,
+    "at": "2026-12-14T10:31:23.069Z"
   }
 }
