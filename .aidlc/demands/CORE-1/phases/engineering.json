@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-engineering",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "51b2426c-6450-4fa9-b912-cdeeb34e4ba4",
@@ -125,6 +125,95 @@
         "at": "2026-12-14T09:15:13.379Z",
         "note": ""
       }
+    },
+    {
+      "id": "ea284213-768d-4be7-bfac-8d6cd428d649",
+      "version": 6,
+      "fileName": "04-engineering.md",
+      "content": "# Engineering · CORE-1\n\n## Tarefas\n\n### Tarefa 1: Análise do Código Atual\n- **Descrição**: Revisar o código atual da aplicação `loginproject` para identificar componentes e dependências.\n- **Critérios de Pronto**: Código analisado e documentação atualizada.\n- **Dependências**: Nenhuma.\n- **Estimativa**: P.\n\n### Tarefa 2: Definição das Portas\n- **Descrição**: Definir as interfaces das portas que serão utilizadas na nova arquitetura hexagonal.\n- **Critérios de Pronto**: Portas definidas e documentadas.\n- **Dependências**: Tarefa 1.\n- **Estimativa**: P.\n\n### Tarefa 3: Implementação do Adaptador de Entrada\n- **Descrição**: Criar o adaptador de entrada que receberá as solicitações da interface do usuário.\n- **Critérios de Pronto**: Adaptador de entrada implementado e testado.\n- **Dependências**: Tarefa 2.\n- **Estimativa**: M.\n\n### Tarefa 4: Implementação da Camada de Aplicação\n- **Descrição**: Implementar a lógica de negócios na camada de aplicação.\n- **Critérios de Pronto**: Lógica de negócios implementada e testada.\n- **Dependências**: Tarefa 3.\n- **Estimativa**: G.\n\n### Tarefa 5: Implementação do Adaptador de Saída\n- **Descrição**: Criar o adaptador de saída que interage com o banco de dados.\n- **Critérios de Pronto**: Adaptador de saída implementado e testado.\n- **Dependências**: Tarefa 4.\n- **Estimativa**: M.\n\n### Tarefa 6: Testes de Integração\n- **Descrição**: Realizar testes de integração para garantir que todos os componentes funcionem corretamente.\n- **Critérios de Pronto**: Todos os testes de integração executados com sucesso.\n- **Dependências**: Tarefa 5.\n- **Estimativa**: M.\n\n### Tarefa 7: Revisão de Segurança\n- **Descrição**: Revisar o código para garantir que não haja vulnerabilidades introduzidas pela migração.\n- **Critérios de Pronto**: Revisão de segurança concluída e documentação atualizada.\n- **Dependências**: Tarefa 6.\n- **Estimativa**: P.\n\n### Tarefa 8: Documentação Final\n- **Descrição**: Atualizar a documentação da aplicação para refletir a nova arquitetura.\n- **Critérios de Pronto**: Documentação finalizada e revisada.\n- **Dependências**: Tarefa 7.\n- **Estimativa**: P.\n\n## Sequência e paralelismo\n\n- **Marcos**:\n  - Tarefa 1 deve ser concluída antes de Tarefa 2.\n  - Tarefa 2 deve ser concluída antes de Tarefa 3.\n  - Tarefa 3 deve ser concluída antes de Tarefa 4.\n  - Tarefa 4 deve ser concluída antes de Tarefa 5.\n  - Tarefa 5 deve ser concluída antes de Tarefa 6.\n  - Tarefa 6 deve ser concluída antes de Tarefa 7.\n  - Tarefa 7 deve ser concluída antes de Tarefa 8.\n\n- **Paralelismo**:\n  - Tarefas 1 e 2 podem ser realizadas em paralelo com a revisão de segurança (Tarefa 7) após a conclusão da Tarefa 6.\n\n## Pontos de atenção\n\n- **Migrações**: A migração para a arquitetura hexagonal deve ser feita com cuidado para evitar a introdução de bugs.\n- **Feature Flags**: Considerar a implementação de feature flags para facilitar a reversão em caso de problemas.\n- **Revisões de Segurança**: A revisão de segurança é crítica para garantir que a migração não introduza vulnerabilidades.",
+      "createdAt": "2026-12-14T09:59:17.041Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 5,
+        "phaseKey": "engineering",
+        "agent": "Implementation Planner",
+        "skills": [
+          "Quebrar tarefas",
+          "Plano de implementação",
+          "dev"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "GPT-4o mini",
+        "validation": {
+          "typeKey": "plano-de-implementacao",
+          "typeName": "Plano de implementação",
+          "ok": true,
+          "missing": [],
+          "checked": 2
+        },
+        "pipeline": [
+          {
+            "name": "Implementation Planner",
+            "chars": 3039,
+            "ms": 5543
+          },
+          {
+            "name": "Quebrar tarefas",
+            "chars": 2099,
+            "ms": 3918
+          },
+          {
+            "name": "Plano de implementação",
+            "chars": 914,
+            "ms": 2098
+          },
+          {
+            "name": "dev",
+            "chars": 3039,
+            "ms": 5372
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "run": {
+    "startedAt": "2026-12-14T09:58:59.888Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-implementation-planner",
+        "name": "Implementation Planner",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-quebrar-tarefas",
+        "name": "Quebrar tarefas",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-plano-de-implementacao",
+        "name": "Plano de implementação",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "1f03519b-72f6-48ef-ae05-bd64e65f26df",
+        "name": "dev",
+        "version": "0.1.2",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T09:59:17.041Z"
+  }
 }
