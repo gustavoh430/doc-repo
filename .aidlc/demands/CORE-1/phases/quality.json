@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-quality",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "1a5707ca-70b4-444e-a2ba-e97fcb802f72",
@@ -28,7 +28,7 @@
       "fileName": "05-quality.md",
       "content": "# Quality · CORE-1\n\n## Casos de teste\n\n### Caso de teste 1: Análise do Código Atual\n- **Pré-condição**: Código atual da aplicação `loginproject` disponível.\n- **Passos**:\n  1. Revisar o código da aplicação.\n  2. Documentar componentes e dependências.\n- **Resultado esperado**: Código analisado e documentação atualizada.\n\n### Caso de teste 2: Definição das Portas\n- **Pré-condição**: Tarefa 1 concluída.\n- **Passos**:\n  1. Definir interfaces das portas.\n  2. Documentar as portas definidas.\n- **Resultado esperado**: Portas definidas e documentadas.\n\n### Caso de teste 3: Implementação do Adaptador de Entrada\n- **Pré-condição**: Tarefa 2 concluída.\n- **Passos**:\n  1. Implementar o adaptador de entrada.\n  2. Testar o adaptador.\n- **Resultado esperado**: Adaptador de entrada implementado e testado.\n\n### Caso de teste 4: Implementação da Camada de Aplicação\n- **Pré-condição**: Tarefa 3 concluída.\n- **Passos**:\n  1. Implementar a lógica de negócios.\n  2. Testar a lógica implementada.\n- **Resultado esperado**: Lógica de negócios implementada e testada.\n\n### Caso de teste 5: Implementação do Adaptador de Saída\n- **Pré-condição**: Tarefa 4 concluída.\n- **Passos**:\n  1. Implementar o adaptador de saída.\n  2. Testar o adaptador.\n- **Resultado esperado**: Adaptador de saída implementado e testado.\n\n### Caso de teste 6: Testes de Integração\n- **Pré-condição**: Tarefa 5 concluída.\n- **Passos**:\n  1. Executar testes de integração.\n- **Resultado esperado**: Todos os testes de integração executados com sucesso.\n\n### Caso de teste 7: Revisão de Segurança\n- **Pré-condição**: Tarefa 6 concluída.\n- **Passos**:\n  1. Revisar o código para vulnerabilidades.\n- **Resultado esperado**: Revisão de segurança concluída e documentação atualizada.\n\n### Caso de teste 8: Documentação Final\n- **Pré-condição**: Tarefa 7 concluída.\n- **Passos**:\n  1. Atualizar a documentação da aplicação.\n- **Resultado esperado**: Documentação finalizada e revisada.\n\n## Cobertura dos critérios\n\n- **Critério de Pronto da Tarefa 1**: Coberto pelo Caso de teste 1.\n- **Critério de Pronto da Tarefa 2**: Coberto pelo Caso de teste 2.\n- **Critério de Pronto da Tarefa 3**: Coberto pelo Caso de teste 3.\n- **Critério de Pronto da Tarefa 4**: Coberto pelo Caso de teste 4.\n- **Critério de Pronto da Tarefa 5**: Coberto pelo Caso de teste 5.\n- **Critério de Pronto da Tarefa 6**: Coberto pelo Caso de teste 6.\n- **Critério de Pronto da Tarefa 7**: Coberto pelo Caso de teste 7.\n- **Critério de Pronto da Tarefa 8**: Coberto pelo Caso de teste 8.\n\n## Riscos de qualidade\n\n- Introdução de bugs durante a migração para a arquitetura hexagonal.\n- Possíveis vulnerabilidades de segurança não identificadas.\n- Dependências entre tarefas que podem atrasar a entrega se não forem gerenciadas adequadamente (suposição).\n\n## Recomendação\n\nSeguir com ressalvas. A migração deve ser feita com cuidado para evitar a introdução de bugs e vulnerabilidades, além de garantir que as dependências entre as tarefas sejam monitoradas de perto.\n",
       "createdAt": "2026-12-14T10:00:24.655Z",
-      "state": "approved",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "quality",
@@ -77,44 +77,5 @@
         "note": ""
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T10:00:12.521Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-qa-engineer",
-        "name": "QA Engineer",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-gerar-casos-de-teste",
-        "name": "Gerar casos de teste",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-relatorio-de-qualidade",
-        "name": "Relatório de qualidade",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-criterios-de-aceite",
-        "name": "Critérios de aceite",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T10:00:24.655Z"
-  }
+  ]
 }

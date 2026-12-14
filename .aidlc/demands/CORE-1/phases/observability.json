@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-observability",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "cbe8e05a-e30d-4190-b3c2-af8e2c44f0a6",
@@ -8,7 +8,7 @@
       "fileName": "07-observability.md",
       "content": "# Observability · CORE-1\n\n## SLIs e SLOs\n\n- **SLI**: Taxa de sucesso das requisições\n  - **Meta**: 99.9%\n  - **Janela de medição**: 30 dias\n- **SLI**: Latência média das requisições\n  - **Meta**: < 200 ms\n  - **Janela de medição**: 30 dias\n- **SLI**: Erros de aplicação\n  - **Meta**: < 1%\n  - **Janela de medição**: 30 dias\n\n## Alertas\n\n- **Condição**: Taxa de sucesso das requisições < 99.9%\n  - **Severidade**: Alta\n  - **Quem é acionado**: Equipe de desenvolvimento e SRE\n- **Condição**: Latência média das requisições > 200 ms\n  - **Severidade**: Média\n  - **Quem é acionado**: Equipe de desenvolvimento\n- **Condição**: Erros de aplicação > 1%\n  - **Severidade**: Alta\n  - **Quem é acionado**: Equipe de desenvolvimento e SRE\n\n## Painéis\n\n- **Painel de Monitoramento de SLIs**: Visualização em tempo real das taxas de sucesso, latência e erros.\n- **Painel de Logs**: Monitoramento de logs de acesso e atividades suspeitas.\n\n## Riscos operacionais\n\n- **Risco**: Falhas de segurança não detectadas\n  - **Plano de resposta**: Realizar auditorias de segurança regulares e implementar testes automatizados de segurança.\n- **Risco**: Aumento inesperado de carga\n  - **Plano de resposta**: Escalonar recursos automaticamente e monitorar a performance da aplicação em tempo real.\n",
       "createdAt": "2026-12-14T10:01:25.230Z",
-      "state": "approved",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "observability",
@@ -51,36 +51,5 @@
         "note": ""
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T10:01:19.416Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-sre-observer",
-        "name": "SRE Observer",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-definir-slos",
-        "name": "Definir SLOs",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-relatorio-de-observabilidade",
-        "name": "Relatório de observabilidade",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T10:01:25.230Z"
-  }
+  ]
 }

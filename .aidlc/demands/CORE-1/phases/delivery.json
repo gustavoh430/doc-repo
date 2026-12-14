@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-delivery",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "de03770f-1c8c-4cfc-9622-8509cbe4daa0",
@@ -8,7 +8,7 @@
       "fileName": "06-delivery.md",
       "content": "# Delivery · CORE-1\n\n## Passos de deploy\n\n1. **Revisão do Código Atual**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Código analisado e documentação atualizada.\n   \n2. **Definição das Portas**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Portas definidas e documentadas.\n\n3. **Implementação do Adaptador de Entrada**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Adaptador de entrada implementado e testado.\n\n4. **Implementação da Camada de Aplicação**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Lógica de negócios implementada e testada.\n\n5. **Implementação do Adaptador de Saída**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Adaptador de saída implementado e testado.\n\n6. **Testes de Integração**\n   - **Responsável**: QA\n   - **Verificação**: Todos os testes de integração executados com sucesso.\n\n7. **Revisão de Segurança**\n   - **Responsável**: QA\n   - **Verificação**: Revisão de segurança concluída e documentação atualizada.\n\n8. **Documentação Final**\n   - **Responsável**: Desenvolvedor\n   - **Verificação**: Documentação finalizada e revisada.\n\n## Go/no-go\n\n- Todos os casos de teste devem ser aprovados.\n- Revisão de segurança deve ser concluída sem vulnerabilidades críticas.\n- Documentação deve estar atualizada e revisada.\n\n## Rollback\n\n- **Gatilhos**: Identificação de bugs críticos ou falhas de segurança após o deploy.\n- **Passos**:\n  1. Reverter para a versão anterior do código.\n  2. Restaurar banco de dados a partir do backup.\n  3. Validar que a versão anterior está funcionando corretamente.\n- **Tempo estimado**: 1-2 horas.\n- **Validação**: Testes de integração devem ser executados na versão revertida.\n\n## Verificações pós-deploy\n\n- Monitorar logs de acesso e atividades suspeitas.\n- Realizar testes de funcionalidade para garantir que todas as partes da aplicação estão operando como esperado.\n- Confirmar que não há vulnerabilidades de segurança remanescentes.\n\n## Comunicação\n\n- **Quem avisar**: Equipe de desenvolvimento, QA e stakeholders.\n- **Quando**: Após a conclusão do deploy e verificações pós-deploy.\n- **Por onde**: Canal de comunicação interna (ex: Slack, e-mail).\n",
       "createdAt": "2026-12-14T10:01:09.385Z",
-      "state": "approved",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "delivery",
@@ -51,36 +51,5 @@
         "note": ""
       }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T10:01:01.538Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-release-coordinator",
-        "name": "Release Coordinator",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-plano-de-deploy",
-        "name": "Plano de deploy",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-plano-de-rollback",
-        "name": "Plano de rollback",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T10:01:09.385Z"
-  }
+  ]
 }
