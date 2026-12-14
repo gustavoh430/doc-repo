@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-inception",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "95c5a099-3b56-45a1-9108-7051bc819143",
@@ -26,6 +26,95 @@
         "at": "2026-12-13T20:09:46.979Z",
         "note": ""
       }
+    },
+    {
+      "id": "3254ea18-99b4-4220-948f-4ca48913b5ac",
+      "version": 2,
+      "fileName": "02-inception.md",
+      "content": "# Inception · CORE-1\n\n## Histórias de usuário\n\n- **HU-01**: Como membro do time core, quero migrar o `loginproject` para uma arquitetura hexagonal, para melhorar a capacidade de teste e reduzir o acoplamento. Origem: (RN-1)\n\n- **HU-02**: Como membro do time core, quero garantir que nenhuma nova funcionalidade seja implementada durante a migração, para evitar complicações e manter o foco na adaptação. Origem: (RN-2)\n\n- **HU-03**: Como membro do time core, quero ser notificado caso a migração não seja concluída até o prazo definido, para que possamos tomar ações corretivas. Origem: (RN-2)\n\n## Critérios de aceite\n\n- **CA-01.1**: Dado que a aplicação está em arquitetura MVC, quando a migração para arquitetura hexagonal for concluída, então a aplicação deve ter uma estrutura que permita maior capacidade de teste e menor acoplamento. (RN-1)\n\n- **CA-01.2**: Dado que o prazo para a conclusão da migração é até amanhã, quando a migração não for concluída até o prazo, então a equipe deve ser notificada sobre o atraso. (RN-2)\n\n- **CA-02.1**: Dado que a migração está em andamento, quando uma nova funcionalidade for proposta, então a proposta deve ser rejeitada para manter o foco na adaptação. (RN-2)\n\n- **CA-03.1**: Dado que a migração não foi concluída até o prazo, quando a equipe for notificada, então a equipe deve ter um plano de ação para resolver o atraso. (RN-2)\n\n## Regras de negócio\n\n- **RN-1**: A migração deve seguir o padrão de arquitetura hexagonal.\n- **RN-2**: Nenhuma nova funcionalidade deve ser implementada durante a migração.\n\n## Priorização\n\n- **HU-01**: Valor: Alto, Risco: Médio. Justificativa: A migração para a arquitetura hexagonal é essencial para melhorar a capacidade de teste e reduzir o acoplamento, impactando diretamente a manutenção do sistema.\n\n- **HU-02**: Valor: Alto, Risco: Baixo. Justificativa: Garantir que nenhuma nova funcionalidade seja implementada durante a migração é crucial para manter o foco e evitar complicações.\n\n- **HU-03**: Valor: Médio, Risco: Baixo. Justificativa: Notificações sobre o atraso na migração são importantes para que a equipe possa tomar ações corretivas, mas não são críticas para a conclusão da migração em si.\n\n## Perguntas em aberto\n\n- **Q-1**: Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração? (PO)\n- **Q-2**: Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos? (PO)\n",
+      "createdAt": "2026-12-14T09:54:59.562Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 6,
+        "phaseKey": "inception",
+        "agent": "Requirements Writer",
+        "skills": [
+          "Escrever histórias",
+          "Critérios de aceite",
+          "Priorizar backlog"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "GPT-4o mini",
+        "validation": {
+          "typeKey": "historias",
+          "typeName": "Histórias e critérios",
+          "missing": [],
+          "checked": 3,
+          "ok": true
+        },
+        "pipeline": [
+          {
+            "name": "Requirements Writer",
+            "chars": 1070,
+            "ms": 2248
+          },
+          {
+            "name": "Escrever histórias",
+            "chars": 570,
+            "ms": 1344
+          },
+          {
+            "name": "Critérios de aceite",
+            "chars": 781,
+            "ms": 1644
+          },
+          {
+            "name": "Priorizar backlog",
+            "chars": 635,
+            "ms": 1430
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "run": {
+    "startedAt": "2026-12-14T09:54:52.718Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-requirements-writer",
+        "name": "Requirements Writer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-escrever-historias",
+        "name": "Escrever histórias",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-criterios-de-aceite",
+        "name": "Critérios de aceite",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-priorizar-backlog",
+        "name": "Priorizar backlog",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T09:54:59.562Z"
+  }
 }

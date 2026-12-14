@@ -1,41 +1,37 @@
 # Inception · CORE-1
 
-## Histórias de Usuário
+## Histórias de usuário
 
-### História 1
-Como **desenvolvedor do time core**, quero **migrar a aplicação `loginproject` para uma arquitetura hexagonal**, para **adequar ao padrão atual de arquitetura e melhorar a capacidade de teste**.
+- **HU-01**: Como membro do time core, quero migrar o `loginproject` para uma arquitetura hexagonal, para melhorar a capacidade de teste e reduzir o acoplamento. Origem: (RN-1)
 
-### História 2
-Como **membro do time core**, quero **realizar testes na aplicação após a migração**, para **garantir que a cobertura de testes seja maior que a atual**.
+- **HU-02**: Como membro do time core, quero garantir que nenhuma nova funcionalidade seja implementada durante a migração, para evitar complicações e manter o foco na adaptação. Origem: (RN-2)
 
-## Critérios de Aceite
+- **HU-03**: Como membro do time core, quero ser notificado caso a migração não seja concluída até o prazo definido, para que possamos tomar ações corretivas. Origem: (RN-2)
 
-### Critério 1
-- **Dado** que a aplicação está em arquitetura MVC,  
-  **Quando** a migração para arquitetura hexagonal for concluída,  
-  **Então** a aplicação deve seguir as normas definidas e apresentar menor acoplamento.
+## Critérios de aceite
 
-### Critério 2
-- **Dado** que a migração foi realizada,  
-  **Quando** o time core realizar testes,  
-  **Então** a cobertura de testes deve ser maior que a atual.
+- **CA-01.1**: Dado que a aplicação está em arquitetura MVC, quando a migração para arquitetura hexagonal for concluída, então a aplicação deve ter uma estrutura que permita maior capacidade de teste e menor acoplamento. (RN-1)
 
-## Prioridade do Backlog
-1. História 1: Migração para arquitetura hexagonal (alto valor, baixo risco).
-2. História 2: Testes pós-migração (médio valor, baixo risco).
+- **CA-01.2**: Dado que o prazo para a conclusão da migração é até amanhã, quando a migração não for concluída até o prazo, então a equipe deve ser notificada sobre o atraso. (RN-2)
 
-## Regras de Negócio
-- A migração deve seguir estritamente o padrão de arquitetura hexagonal.
-- Nenhuma nova funcionalidade deve ser implementada durante a migração.
-- Não serão realizados ajustes de infraestrutura.
+- **CA-02.1**: Dado que a migração está em andamento, quando uma nova funcionalidade for proposta, então a proposta deve ser rejeitada para manter o foco na adaptação. (RN-2)
 
-## Fora de Escopo
-- Implementação de novas funcionalidades.
-- Troca de tecnologias.
-- Ajustes de infraestrutura.
+- **CA-03.1**: Dado que a migração não foi concluída até o prazo, quando a equipe for notificada, então a equipe deve ter um plano de ação para resolver o atraso. (RN-2)
 
-## Riscos
-- Nenhum risco técnico conhecido que possa impedir a conclusão da migração até amanhã.
+## Regras de negócio
 
-## Perguntas em Aberto
-- Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto?
+- **RN-1**: A migração deve seguir o padrão de arquitetura hexagonal.
+- **RN-2**: Nenhuma nova funcionalidade deve ser implementada durante a migração.
+
+## Priorização
+
+- **HU-01**: Valor: Alto, Risco: Médio. Justificativa: A migração para a arquitetura hexagonal é essencial para melhorar a capacidade de teste e reduzir o acoplamento, impactando diretamente a manutenção do sistema.
+
+- **HU-02**: Valor: Alto, Risco: Baixo. Justificativa: Garantir que nenhuma nova funcionalidade seja implementada durante a migração é crucial para manter o foco e evitar complicações.
+
+- **HU-03**: Valor: Médio, Risco: Baixo. Justificativa: Notificações sobre o atraso na migração são importantes para que a equipe possa tomar ações corretivas, mas não são críticas para a conclusão da migração em si.
+
+## Perguntas em aberto
+
+- **Q-1**: Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração? (PO)
+- **Q-2**: Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos? (PO)
