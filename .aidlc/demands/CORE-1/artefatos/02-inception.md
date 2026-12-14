@@ -2,36 +2,47 @@
 
 ## Histórias de usuário
 
-- **HU-01**: Como membro do time core, quero migrar o `loginproject` para uma arquitetura hexagonal, para melhorar a capacidade de teste e reduzir o acoplamento. Origem: (RN-1)
+Como **desenvolvedor do time core**, quero **migrar a aplicação `loginproject` para uma arquitetura hexagonal**, para **adequar ao padrão atual de arquitetura**.
 
-- **HU-02**: Como membro do time core, quero garantir que nenhuma nova funcionalidade seja implementada durante a migração, para evitar complicações e manter o foco na adaptação. Origem: (RN-2)
+Como **desenvolvedor do time core**, quero **garantir que a aplicação siga as normas definidas após a migração**, para **reduzir o acoplamento**.
 
-- **HU-03**: Como membro do time core, quero ser notificado caso a migração não seja concluída até o prazo definido, para que possamos tomar ações corretivas. Origem: (RN-2)
+Como **desenvolvedor do time core**, quero **realizar testes na aplicação após a migração**, para **aumentar a cobertura de testes em relação à versão atual**.
 
 ## Critérios de aceite
 
-- **CA-01.1**: Dado que a aplicação está em arquitetura MVC, quando a migração para arquitetura hexagonal for concluída, então a aplicação deve ter uma estrutura que permita maior capacidade de teste e menor acoplamento. (RN-1)
+- **Dado** que a aplicação está em arquitetura MVC,  
+  **Quando** a migração para arquitetura hexagonal for concluída,  
+  **Então** a aplicação deve seguir as normas definidas e apresentar menor acoplamento.
 
-- **CA-01.2**: Dado que o prazo para a conclusão da migração é até amanhã, quando a migração não for concluída até o prazo, então a equipe deve ser notificada sobre o atraso. (RN-2)
+- **Dado** que a migração foi realizada,  
+  **Quando** o time core realizar testes,  
+  **Então** a cobertura de testes deve ser maior que a atual.
 
-- **CA-02.1**: Dado que a migração está em andamento, quando uma nova funcionalidade for proposta, então a proposta deve ser rejeitada para manter o foco na adaptação. (RN-2)
+- **Dado** que a migração foi concluída,  
+  **Quando** um desenvolvedor revisar a aplicação,  
+  **Então** todas as partes da aplicação devem estar de acordo com as normas da arquitetura hexagonal.
 
-- **CA-03.1**: Dado que a migração não foi concluída até o prazo, quando a equipe for notificada, então a equipe deve ter um plano de ação para resolver o atraso. (RN-2)
+- **Dado** que a migração foi realizada,  
+  **Quando** um usuário final acessar a aplicação,  
+  **Então** não deve haver mudanças visíveis na funcionalidade do produto.
 
 ## Regras de negócio
 
-- **RN-1**: A migração deve seguir o padrão de arquitetura hexagonal.
-- **RN-2**: Nenhuma nova funcionalidade deve ser implementada durante a migração.
+- RN-1: A migração deve seguir estritamente o padrão de arquitetura hexagonal.
+- RN-2: Nenhuma nova funcionalidade deve ser implementada durante a migração.
+- RN-3: Não serão realizados ajustes de infraestrutura.
 
 ## Priorização
 
-- **HU-01**: Valor: Alto, Risco: Médio. Justificativa: A migração para a arquitetura hexagonal é essencial para melhorar a capacidade de teste e reduzir o acoplamento, impactando diretamente a manutenção do sistema.
+1. **Como desenvolvedor do time core, quero migrar a aplicação `loginproject` para uma arquitetura hexagonal, para adequar ao padrão atual de arquitetura.**  
+   Justificativa: Esta história é a mais crítica, pois a migração é o objetivo principal do projeto e impacta diretamente a estrutura da aplicação.
 
-- **HU-02**: Valor: Alto, Risco: Baixo. Justificativa: Garantir que nenhuma nova funcionalidade seja implementada durante a migração é crucial para manter o foco e evitar complicações.
+2. **Como desenvolvedor do time core, quero garantir que a aplicação siga as normas definidas após a migração, para reduzir o acoplamento.**  
+   Justificativa: Garantir a conformidade com as normas é essencial para o sucesso da migração e para a manutenção da qualidade do código.
 
-- **HU-03**: Valor: Médio, Risco: Baixo. Justificativa: Notificações sobre o atraso na migração são importantes para que a equipe possa tomar ações corretivas, mas não são críticas para a conclusão da migração em si.
+3. **Como desenvolvedor do time core, quero realizar testes na aplicação após a migração, para aumentar a cobertura de testes em relação à versão atual.**  
+   Justificativa: Aumentar a cobertura de testes é importante, mas depende da conclusão da migração e da conformidade com as normas.
 
 ## Perguntas em aberto
 
-- **Q-1**: Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração? (PO)
-- **Q-2**: Quais normas ou padrões de arquitetura, além da separação em hexagonal, devem ser seguidos? (PO)
+- Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto? (suposição)

@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-inception",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "95c5a099-3b56-45a1-9108-7051bc819143",
@@ -26,6 +26,95 @@
         "at": "2026-12-14T09:58:04.462Z",
         "note": "sdd"
       }
+    },
+    {
+      "id": "dbe7ec14-b034-4eae-bbcd-2876c2b40513",
+      "version": 2,
+      "fileName": "02-inception.md",
+      "content": "# Inception · CORE-1\n\n## Histórias de usuário\n\nComo **desenvolvedor do time core**, quero **migrar a aplicação `loginproject` para uma arquitetura hexagonal**, para **adequar ao padrão atual de arquitetura**.\n\nComo **desenvolvedor do time core**, quero **garantir que a aplicação siga as normas definidas após a migração**, para **reduzir o acoplamento**.\n\nComo **desenvolvedor do time core**, quero **realizar testes na aplicação após a migração**, para **aumentar a cobertura de testes em relação à versão atual**.\n\n## Critérios de aceite\n\n- **Dado** que a aplicação está em arquitetura MVC,  \n  **Quando** a migração para arquitetura hexagonal for concluída,  \n  **Então** a aplicação deve seguir as normas definidas e apresentar menor acoplamento.\n\n- **Dado** que a migração foi realizada,  \n  **Quando** o time core realizar testes,  \n  **Então** a cobertura de testes deve ser maior que a atual.\n\n- **Dado** que a migração foi concluída,  \n  **Quando** um desenvolvedor revisar a aplicação,  \n  **Então** todas as partes da aplicação devem estar de acordo com as normas da arquitetura hexagonal.\n\n- **Dado** que a migração foi realizada,  \n  **Quando** um usuário final acessar a aplicação,  \n  **Então** não deve haver mudanças visíveis na funcionalidade do produto.\n\n## Regras de negócio\n\n- RN-1: A migração deve seguir estritamente o padrão de arquitetura hexagonal.\n- RN-2: Nenhuma nova funcionalidade deve ser implementada durante a migração.\n- RN-3: Não serão realizados ajustes de infraestrutura.\n\n## Priorização\n\n1. **Como desenvolvedor do time core, quero migrar a aplicação `loginproject` para uma arquitetura hexagonal, para adequar ao padrão atual de arquitetura.**  \n   Justificativa: Esta história é a mais crítica, pois a migração é o objetivo principal do projeto e impacta diretamente a estrutura da aplicação.\n\n2. **Como desenvolvedor do time core, quero garantir que a aplicação siga as normas definidas após a migração, para reduzir o acoplamento.**  \n   Justificativa: Garantir a conformidade com as normas é essencial para o sucesso da migração e para a manutenção da qualidade do código.\n\n3. **Como desenvolvedor do time core, quero realizar testes na aplicação após a migração, para aumentar a cobertura de testes em relação à versão atual.**  \n   Justificativa: Aumentar a cobertura de testes é importante, mas depende da conclusão da migração e da conformidade com as normas.\n\n## Perguntas em aberto\n\n- Existem usuários finais ou outros stakeholders que devem ser considerados impactados pela migração, mesmo sem mudanças visíveis no produto? (suposição)\n",
+      "createdAt": "2026-12-14T09:58:16.268Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 5,
+        "phaseKey": "inception",
+        "agent": "Requirements Writer",
+        "skills": [
+          "Escrever histórias",
+          "Critérios de aceite",
+          "Priorizar backlog"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "GPT-4o mini",
+        "validation": {
+          "typeKey": "historias",
+          "typeName": "Histórias e critérios",
+          "ok": true,
+          "missing": [],
+          "checked": 3
+        },
+        "pipeline": [
+          {
+            "name": "Requirements Writer",
+            "chars": 1037,
+            "ms": 2150
+          },
+          {
+            "name": "Escrever histórias",
+            "chars": 877,
+            "ms": 1618
+          },
+          {
+            "name": "Critérios de aceite",
+            "chars": 991,
+            "ms": 1786
+          },
+          {
+            "name": "Priorizar backlog",
+            "chars": 896,
+            "ms": 1593
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "run": {
+    "startedAt": "2026-12-14T09:58:08.923Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-requirements-writer",
+        "name": "Requirements Writer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-escrever-historias",
+        "name": "Escrever histórias",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-criterios-de-aceite",
+        "name": "Critérios de aceite",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-priorizar-backlog",
+        "name": "Priorizar backlog",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-14T09:58:16.268Z"
+  }
 }
