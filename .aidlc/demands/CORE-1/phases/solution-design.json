@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-solution",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "e0be5502-884c-4a8b-ab7e-8ac2b06f5e09",
@@ -26,100 +26,6 @@
         "at": "2026-12-13T20:10:16.622Z",
         "note": ""
       }
-    },
-    {
-      "id": "2f8c803d-2ec2-456c-89b3-226b40231866",
-      "version": 2,
-      "fileName": "03-solution-design.md",
-      "content": "# Solution Design · CORE-1\n\n## Visão geral\n\nA solução proposta visa migrar a aplicação `loginproject` para uma arquitetura hexagonal, atendendo à HU-01. Essa mudança permitirá uma maior capacidade de teste e redução do acoplamento, conforme solicitado. A migração será realizada sem a implementação de novas funcionalidades (HU-02) e com notificações sobre o progresso (HU-03).\n\n## Arquitetura\n\nA arquitetura hexagonal será implementada com os seguintes componentes:\n\n- **Módulo de Domínio**: Contém as regras de negócio e entidades, como `Usuario` e `Credencial`.\n- **Módulo de Aplicação**: Responsável pela lógica de aplicação e orquestração de casos de uso, incluindo `ServicoAutenticacao`.\n- **Módulo de Interface**: Inclui controladores e endpoints da API, como `ControladorLogin`.\n- **Módulo de Infraestrutura**: Gerencia a persistência de dados e integrações externas, incluindo `RepositorioUsuarios`.\n\nFluxo principal da migração:\n\n```mermaid\nflowchart TD\n    A[Usuário] -->|Solicita Login| B[Controlador de Login]\n    B -->|Chama Caso de Uso| C[Serviço de Autenticação]\n    C -->|Valida Credenciais| D[Repositório de Usuários]\n    D -->|Retorna Usuário| C\n    C -->|Retorna Resultado| B\n    B -->|Retorna Resposta| A\n```\n\n## Integrações\n\n(suposição)\n\n## Decisões (ADR)\n\n### ADR-01: Decisão sobre a arquitetura hexagonal\n- **Contexto**: A aplicação atual utiliza arquitetura MVC, que apresenta alto acoplamento e baixa capacidade de teste.\n- **Decisão**: Migrar para uma arquitetura hexagonal para melhorar a testabilidade e reduzir o acoplamento.\n- **Alternativas**: Manter a arquitetura atual ou adotar outra arquitetura (ex: microserviços).\n- **Consequências**: A migração permitirá uma estrutura mais modular e testável, mas requer um esforço significativo de reestruturação. Relaciona-se com HU-01, CA-01.1 e RN-1.\n\n## Requisitos não funcionais\n\n### RNF-01: Latência\n- **Meta**: A latência das requisições não deve exceder 200ms após a migração.\n\n### RNF-02: Disponibilidade\n- **Meta**: A aplicação deve ter uma disponibilidade de 99,9% após a migração.\n\n### RNF-03: Segurança\n- **Meta**: A aplicação deve estar em conformidade com a LGPD, garantindo a proteção de dados pessoais.\n\n## Riscos\n\n### R-01: Risco de atraso na migração\n- **Impacto**: Alto, pois pode comprometer a entrega do projeto.\n- **Probabilidade**: Médio, devido à complexidade da migração.\n- **Mitigação**: Estabelecer um cronograma rigoroso e realizar reuniões diárias de acompanhamento.\n- **Papel responsável**: Líder de projeto.\n\n### R-02: Risco de acoplamento residual\n- **Impacto**: Médio, pois pode afetar a testabilidade da aplicação.\n- **Probabilidade**: Médio, se partes da arquitetura atual não forem adequadamente isoladas.\n- **Mitigação**: Revisar e refatorar o código existente para garantir que as dependências sejam minimizadas.\n- **Papel responsável**: Desenvolvedor responsável pela migração.\n\n### R-03: Risco de não conformidade com a LGPD\n- **Impacto**: Alto, pois pode resultar em penalidades legais.\n- **Probabilidade**: Baixo, se as práticas de segurança forem seguidas.\n- **Mitigação**: Realizar uma auditoria de conformidade com a LGPD antes e após a migração.\n- **Papel responsável**: Especialista em segurança da informação.\n",
-      "createdAt": "2026-12-14T09:55:52.543Z",
-      "state": "approved",
-      "provenance": {
-        "workflowVersion": 6,
-        "phaseKey": "solution-design",
-        "agent": "Solution Architect",
-        "skills": [
-          "Desenhar arquitetura",
-          "Registrar ADR",
-          "Avaliar riscos"
-        ],
-        "simulated": false,
-        "model": "copilot",
-        "modelName": "GPT-4o mini",
-        "validation": {
-          "typeKey": "solution-design",
-          "typeName": "Solution Design",
-          "missing": [],
-          "checked": 5,
-          "ok": true
-        },
-        "pipeline": [
-          {
-            "name": "Solution Architect",
-            "chars": 2385,
-            "ms": 4163
-          },
-          {
-            "name": "Desenhar arquitetura",
-            "chars": 877,
-            "ms": 2006
-          },
-          {
-            "name": "Registrar ADR",
-            "chars": 567,
-            "ms": 2019
-          },
-          {
-            "name": "Avaliar riscos",
-            "chars": 1037,
-            "ms": 2075
-          }
-        ]
-      },
-      "decision": {
-        "by": "Gustavo",
-        "at": "2026-12-14T09:56:09.562Z",
-        "note": ""
-      }
     }
-  ],
-  "run": {
-    "startedAt": "2026-12-14T09:55:42.175Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-solution-architect",
-        "name": "Solution Architect",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-desenhar-arquitetura",
-        "name": "Desenhar arquitetura",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-registrar-adr",
-        "name": "Registrar ADR",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-avaliar-riscos",
-        "name": "Avaliar riscos",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-14T09:55:52.543Z"
-  }
+  ]
 }
