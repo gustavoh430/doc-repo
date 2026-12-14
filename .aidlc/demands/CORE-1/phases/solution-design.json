@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-solution",
-  "status": "review",
+  "status": "approved",
   "artifacts": [
     {
       "id": "e0be5502-884c-4a8b-ab7e-8ac2b06f5e09",
@@ -33,7 +33,7 @@
       "fileName": "03-solution-design.md",
       "content": "# Solution Design · CORE-1\n\n## Visão geral\n\nA solução proposta visa migrar a aplicação `loginproject` para uma arquitetura hexagonal, garantindo a conformidade com as normas estabelecidas e reduzindo o acoplamento. A migração será realizada sem a implementação de novas funcionalidades e sem ajustes de infraestrutura, focando na manutenção da funcionalidade existente.\n\n## Arquitetura\n\n```mermaid\ngraph TD;\n    A[Interface do Usuário] -->|Chamadas| B[Adaptador de Entrada]\n    B -->|Processa| C[Aplicação]\n    C -->|Interage com| D[Portas]\n    D -->|Comunica com| E[Adaptador de Saída]\n    E -->|Acesso a| F[Banco de Dados]\n    C -->|Retorna| B\n    B -->|Atualiza| A\n```\n\n### Componentes e Responsabilidades\n- **Interface do Usuário**: Responsável pela interação com o usuário final.\n- **Adaptador de Entrada**: Recebe as solicitações da interface do usuário e as encaminha para a camada de aplicação.\n- **Aplicação**: Contém a lógica de negócios e orquestra as interações entre as portas e adaptadores.\n- **Portas**: Definem as interfaces que os adaptadores devem implementar.\n- **Adaptador de Saída**: Implementa as portas e interage com sistemas externos, como bancos de dados.\n- **Banco de Dados**: Armazena os dados da aplicação.\n\n## Integrações\n\n- **Origem**: Interface do Usuário\n- **Destino**: Adaptador de Entrada\n- **Protocolo**: HTTP/REST\n- **Dados**: JSON\n\n## Decisões (ADR)\n\n- **Contexto**: A migração da aplicação para arquitetura hexagonal é necessária para atender aos padrões atuais e reduzir o acoplamento.\n- **Decisão**: Migrar a aplicação `loginproject` para uma arquitetura hexagonal, mantendo a funcionalidade existente.\n- **Alternativas**: \n  - Manter a arquitetura atual (não recomendado devido ao acoplamento).\n  - Implementar novas funcionalidades durante a migração (não permitido pelas regras de negócio).\n- **Consequências**: A aplicação será mais modular e fácil de manter, mas não haverá novas funcionalidades até que a migração esteja completa.\n\n- **Contexto**: A conformidade com as normas da arquitetura hexagonal é essencial para o sucesso da migração.\n- **Decisão**: Garantir que todas as partes da aplicação estejam de acordo com as normas da arquitetura hexagonal após a migração.\n- **Alternativas**: \n  - Ignorar algumas normas para acelerar a migração (não recomendado).\n  - Realizar a migração em etapas (pode aumentar a complexidade).\n- **Consequências**: A aplicação terá menor acoplamento e será mais fácil de manter, mas exigirá um esforço adicional para garantir a conformidade.\n\n- **Contexto**: Aumentar a cobertura de testes é importante após a migração para garantir a qualidade do código.\n- **Decisão**: Realizar testes abrangentes na aplicação após a migração.\n- **Alternativas**: \n  - Não realizar testes (não recomendado, pois comprometeria a qualidade).\n  - Realizar testes apenas em partes críticas (pode deixar áreas não testadas).\n- **Consequências**: A cobertura de testes aumentará, garantindo maior confiança na funcionalidade da aplicação, mas exigirá tempo e recursos adicionais.\n\n## Requisitos não funcionais\n\n- **Segurança**: Garantir que a migração não introduza vulnerabilidades; manter práticas de segurança existentes.\n- **Desempenho**: A aplicação deve manter o desempenho atual, sem degradação após a migração.\n- **Observabilidade**: Implementar logs e monitoramento para garantir a visibilidade do funcionamento da aplicação.\n- **Dados pessoais**: Proteger dados pessoais conforme as regulamentações aplicáveis, sem mudanças na forma como são tratados.\n\n## Riscos\n\n- **Risco**: A migração pode introduzir bugs na aplicação.\n  - **Impacto**: Alto, pois pode afetar a funcionalidade existente.\n  - **Probabilidade**: Média, dado que a migração é complexa.\n  - **Mitigação**: Realizar testes abrangentes após a migração e antes do lançamento.\n\n- **Risco**: A equipe pode não seguir as normas da arquitetura hexagonal.\n  - **Impacto**: Alto, pois pode resultar em acoplamento elevado.\n  - **Probabilidade**: Média, dependendo da experiência da equipe.\n  - **Mitigação**: Revisões de código e treinamentos sobre arquitetura hexagonal.\n\n- **Risco**: A migração pode impactar usuários finais (suposição).\n  - **Impacto**: Médio, se houver mudanças inesperadas na experiência do usuário.\n  - **Probabilidade**: Baixa, pois não há mudanças visíveis planejadas.\n  - **Mitigação**: Comunicação clara com stakeholders e testes de aceitação.\n",
       "createdAt": "2026-12-14T09:58:44.910Z",
-      "state": "draft",
+      "state": "approved",
       "provenance": {
         "workflowVersion": 5,
         "phaseKey": "solution-design",
@@ -75,6 +75,11 @@
             "ms": 2061
           }
         ]
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-14T09:58:54.869Z",
+        "note": ""
       }
     }
   ],
