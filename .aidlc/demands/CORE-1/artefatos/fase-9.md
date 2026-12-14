@@ -16,25 +16,24 @@
 
 3. **Implementação dos Adaptadores de Entrada**
    - Controladores HTTP foram desenvolvidos para implementar as portas de entrada.
-   - Adaptadores foram testados para garantir que as solicitações sejam processadas corretamente.
+   - Os adaptadores foram testados para garantir que recebem e processam as solicitações corretamente.
 
 4. **Implementação dos Adaptadores de Saída**
    - Implementações para os repositórios e serviços de terceiros foram criadas.
-   - Interações com o banco de dados e APIs externas foram testadas e estão funcionando.
+   - Os adaptadores de saída foram integrados com o banco de dados e APIs externas.
 
 5. **Refatoração da Lógica de Negócio**
-   - A lógica de negócio existente foi adaptada para utilizar as novas portas.
-   - A lógica foi desacoplada das implementações específicas.
+   - A lógica de negócio existente foi adaptada para interagir com as novas portas.
+   - A funcionalidade da lógica de negócio foi mantida inalterada.
 
 6. **Testes**
-   - Testes unitários foram criados para as novas interfaces e adaptadores.
-   - Testes de integração foram realizados para validar a comunicação entre componentes.
+   - Testes unitários para as novas interfaces e adaptadores foram criados.
+   - Testes de integração foram realizados para garantir que a aplicação funcione como esperado.
 
 7. **Documentação**
    - A documentação da aplicação foi atualizada para refletir a nova arquitetura.
-   - Instruções sobre como interagir com as novas portas e adaptadores foram incluídas.
+   - As mudanças foram comunicadas aos stakeholders.
 
-## Observações Finais
-- A migração foi realizada sem introduzir novas funcionalidades.
-- A cobertura de testes foi monitorada para mitigar riscos de falhas.
-- Comunicação constante com stakeholders foi mantida sobre o progresso e impactos da migração.
+## Considerações Finais
+
+A migração para a arquitetura hexagonal foi concluída com sucesso, melhorando a testabilidade e reduzindo o acoplamento da aplicação `loginproject`. A comunicação constante com os stakeholders foi mantida durante todo o processo.
