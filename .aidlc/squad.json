@@ -6,7 +6,7 @@
   "branch": "main",
   "channel": "",
   "teamsSimulation": true,
-  "defaultWorkflowId": "wf-padrao",
+  "defaultWorkflowId": "wf-mvp1",
   "roles": [
     {
       "id": "role-po",
