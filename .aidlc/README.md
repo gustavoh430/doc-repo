@@ -3,7 +3,8 @@
 Gerenciada pela extensão AI-DLC Workbench. Cada alteração vira um commit.
 
 - `squad.json`: squad, papéis e membros
-- `catalog.json`: agentes e skills
+- `catalog.json`: metadados dos agentes e skills (nome, resumo, versão, tags) e os tipos de artefato
+- `agentes/<chave>.md` e `skills/<chave>.md`: a definição de cada agente e skill (cabeçalho, instruções e layout do artefato). É daqui que a extensão lê o que cada item faz: edite, faça commit e push. Um arquivo novo aqui vira um item do catálogo
 - `workflows/<chave>/v<N>.json`: versões publicadas (imutáveis)
 - `demands/<ID>/demand.json`: demanda e versão de workflow fixada
 - `demands/<ID>/phases/<fase>.json`: estado de cada fase, histórico de artefatos e decisões

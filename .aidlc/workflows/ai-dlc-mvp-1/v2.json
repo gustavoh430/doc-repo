@@ -1,0 +1,450 @@
+{
+  "number": 2,
+  "publishedAt": "2026-12-15T21:00:00.000Z",
+  "changelog": "architecture.md lido antes de mapear a aplicação: se existe, é o contexto e o código não é varrido; a Documentation cria ou atualiza o arquivo. A Implementation implementa todas as mudanças mapeadas no Implementation Plan.",
+  "publishedBy": {
+    "memberId": "seed",
+    "name": "Fixture da PoC"
+  },
+  "stages": [
+    {
+      "id": "st-discovery",
+      "name": "Discovery",
+      "phases": [
+        {
+          "id": "ph-discovery",
+          "key": "discovery",
+          "name": "Discovery",
+          "executorRoleId": "role-po",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-discovery-analyst",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-mapear-problema",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-analisar-contexto",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-entrevistar-po",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "01-discovery.md",
+            "title": "Discovery",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Converse com o PO: mapeie o problema, analise o contexto e registre a entrevista (RN-n, Q-n).",
+          "conversation": {
+            "enabled": true,
+            "questions": [
+              "Qual problema queremos resolver e para quem?",
+              "Como isso acontece hoje? Quais são as dores do processo atual?",
+              "Qual resultado esperamos e como saberemos que deu certo (métricas)?",
+              "Quais regras de negócio, restrições regulatórias ou prazos existem?",
+              "O que está fora do escopo desta demanda?",
+              "Quem são os usuários e stakeholders impactados?",
+              "Há dependências, riscos ou dúvidas já conhecidos?"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-inception",
+      "name": "Inception",
+      "phases": [
+        {
+          "id": "ph-inception",
+          "key": "inception",
+          "name": "Inception",
+          "executorRoleId": "role-po",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-requirements-writer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-quebrar-historias",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-escrever-historias",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-criterios-de-aceite",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "02-inception.md",
+            "title": "Inception",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Quebre em fatias, escreva as histórias HU-nn e os critérios CA-nn.m.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-solution",
+      "name": "Solution Design",
+      "phases": [
+        {
+          "id": "ph-solution",
+          "key": "solution-design",
+          "name": "Solution Design",
+          "executorRoleId": "role-tl",
+          "approverRoleId": "role-po",
+          "agent": {
+            "id": "ag-solution-architect",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-architecture-md",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-desenhar-arquitetura",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-registrar-adr",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-avaliar-riscos",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "03-solution-design.md",
+            "title": "Solution Design",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Primeiro o architecture.md: se existe, é o contexto da aplicação e não se mapeia o código; se não existe, mapeie a aplicação. Depois desenhe a arquitetura, registre ADRs e avalie riscos técnicos.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-planning",
+      "name": "Implementation Plan",
+      "phases": [
+        {
+          "id": "ph-planning",
+          "key": "planejamento",
+          "name": "Implementation Plan",
+          "executorRoleId": "role-dev",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-implementation-planner",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-plano-passo-a-passo",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-quebrar-tarefas",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-indicar-o-que-e-onde",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "04-implementation-plan.md",
+            "title": "Implementation Plan",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Mapeie todas as mudanças: plano passo a passo, tarefas T-nn e exatamente o que fazer e onde (arquivo, símbolo, mudança). Use o architecture.md como contexto, sem varrer o repositório.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-implementation",
+      "name": "Implementation",
+      "phases": [
+        {
+          "id": "ph-implementation",
+          "key": "implementacao",
+          "name": "Implementation",
+          "executorRoleId": "role-dev",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-software-engineer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-implementar-mudanca",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-atualizar-libs-vulneraveis",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-aplicar-lib-observabilidade",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-escrever-testes",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-executar-testes",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-buildar-aplicacao",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-subir-aplicacao-local",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-descrever-pr",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "05-implementation.md",
+            "title": "Implementation",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Implemente TODAS as mudanças mapeadas no Implementation Plan (cada T-nn e cada linha de \"O que fazer e onde\"), atualize libs vulneráveis, aplique a observabilidade, escreva e rode os testes, builde e suba localmente. Ao aprovar, abre o PR.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-tests",
+      "name": "Automatized tests",
+      "phases": [
+        {
+          "id": "ph-tests",
+          "key": "testes-automatizados",
+          "name": "Automatized tests",
+          "executorRoleId": "role-qa",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-test-automation-engineer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-ler-regras-de-negocio",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-planejar-testes-automatizados",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-implementar-testes-automatizados",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-executar-testes-automatizados",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "06-automatized-tests.md",
+            "title": "Automatized tests",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Testes automatizados a partir das regras de negócio, na branch da demanda. Ao aprovar, entram no mesmo PR.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-documentation",
+      "name": "Documentation",
+      "phases": [
+        {
+          "id": "ph-documentation",
+          "key": "documentacao",
+          "name": "Documentation",
+          "executorRoleId": "role-dev",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-documentation-writer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-atualizar-tech-docs",
+              "version": "1.0.0"
+            },
+            {
+              "id": "sk-atualizar-vault",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "07-documentation.md",
+            "title": "Documentation",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Tech Docs e o architecture.md (cria se não existe, atualiza se a estrutura mudou) no mesmo PR, e páginas para o Vault da Tribo.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-delivery",
+      "name": "Delivery",
+      "phases": [
+        {
+          "id": "ph-delivery",
+          "key": "delivery",
+          "name": "Delivery",
+          "executorRoleId": "role-delivery",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-change-manager",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-criar-chg-servicenow",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "08-delivery.md",
+            "title": "Delivery",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "CHG pré-preenchida para abrir no ServiceNow.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "st-observability",
+      "name": "Observability",
+      "phases": [
+        {
+          "id": "ph-observability",
+          "key": "observability",
+          "name": "Observability",
+          "executorRoleId": "role-sre",
+          "approverRoleId": "role-tl",
+          "agent": {
+            "id": "ag-observability-engineer",
+            "version": "1.0.0"
+          },
+          "skills": [
+            {
+              "id": "sk-criar-dashboard-dynatrace",
+              "version": "1.0.0"
+            }
+          ],
+          "inputs": [],
+          "artifact": {
+            "fileName": "09-observability.md",
+            "title": "Observability",
+            "template": "# {{phase}} · {{demandKey}}\n\n> Artefato de exemplo gerado pela simulação local da PoC. Nenhum agente foi executado e nenhum dado saiu da máquina.\n\n- **Demanda:** {{demandKey}} · {{demandTitle}}\n- **Workflow:** {{workflow}} v{{version}}\n- **Agente:** {{agent}}\n- **Skills (prioridade sugerida):** {{skills}}\n- **Gerado em:** {{date}}\n\n## Resumo\n\n{{guidance}}\n\n## Conteúdo de exemplo\n\n1. Ponto principal levantado nesta fase.\n2. Decisão ou recomendação, com justificativa.\n3. Riscos e dúvidas em aberto.\n\n## Próximos passos\n\n- [ ] Revisar com o aprovador ({{approver}}).\n- [ ] Repassar para a próxima fase.\n"
+          },
+          "approval": {
+            "required": true,
+            "minApprovals": 1
+          },
+          "optional": false,
+          "guidance": "Dashboard do Dynatrace da mudança, em JSON para importar.",
+          "conversation": {
+            "enabled": false,
+            "questions": []
+          }
+        }
+      ]
+    }
+  ]
+}

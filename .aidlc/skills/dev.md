@@ -1,0 +1,1 @@
+Executar uma implementacao de codigo diretamente a partir de um artefato de plano de implementacao criado anteriormente, no codigo do workspace com validacao segura e minimo desvio em relacao ao artefato

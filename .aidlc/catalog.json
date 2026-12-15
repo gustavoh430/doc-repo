@@ -156,7 +156,6 @@
       "suggestedRoleKeys": [
         "TL"
       ],
-      "instructions": "Essa é a fase que recebemos o artefato de planejamento e executamos no codigo do worksapce",
       "model": ""
     },
     {
@@ -172,8 +171,7 @@
       ],
       "suggestedRoleKeys": [
         "TL"
-      ],
-      "instructions": "aplica a alteracao gerada pelo plano na pasta do workspace"
+      ]
     },
     {
       "id": "ag-software-engineer",
@@ -621,7 +619,6 @@
       "outputs": [
         "codigo alterado"
       ],
-      "instructions": "Executar uma implementacao de codigo diretamente a partir de um artefato de plano de implementacao criado anteriormente, no codigo do workspace com validacao segura e minimo desvio em relacao ao artefato",
       "sections": []
     },
     {
@@ -1115,7 +1112,6 @@
         "rastreabilidade"
       ],
       "status": "active",
-      "instructions": "---\nferramentas: ler-codigo\nao-concluir: aplicar-no-workspace\n---\nEscreva \"Código de produção\" e \"Rastreabilidade\".\nCódigo de produção: um bloco por arquivo no formato obrigatório (### `caminho` (criar|alterar|remover) + bloco com o conteúdo COMPLETO). Implemente todas as T-nn do plano. Antes de alterar, leia o arquivo atual e preserve o que não faz parte da mudança.\nRastreabilidade: tabela T-nn | HU/CA | arquivos de produção | testes que provam.\nConfira antes de responder: os pacotes e imports existem; as assinaturas usadas batem com o código lido; nenhum arquivo ficou pela metade.\nSe o Solution Design traz um architecture.md novo ou atualizado (seção \"architecture.md\"), inclua o arquivo em \"Código de produção\" com o mesmo conteúdo.\n\n## Layout do artefato: seções que esta skill escreve\n\n### Código de produção (obrigatória)\nUm bloco por arquivo: ### `caminho` (criar|alterar|remover) e o conteúdo COMPLETO num bloco de código.\n\n### Rastreabilidade (obrigatória)\nTabela T-nn | HU/CA | arquivos de produção | testes que provam.",
       "sections": [
         "pull-request/codigo-de-producao",
         "pull-request/rastreabilidade"
@@ -1259,7 +1255,7 @@
           "key": "architecture-md",
           "title": "architecture.md",
           "required": false,
-          "guidance": "O que o architecture.md do repositório diz (ou \"não existe\") e o arquivo novo ou atualizado, completo, no formato de bloco de arquivo.",
+          "guidance": "Contexto da aplicação: o que o architecture.md diz e importa para a demanda (sem mapear o código), ou, se ele não existe, o mapa da aplicação. Sem bloco de arquivo: a Documentation cria ou atualiza o arquivo.",
           "bySkill": true
         },
         {
@@ -1639,7 +1635,7 @@
           "key": "tech-docs",
           "title": "Tech Docs",
           "required": true,
-          "guidance": "Arquivos de documentação do repositório (docs/, mkdocs.yml, README) no formato de bloco de arquivo, completos."
+          "guidance": "Arquivos de documentação do repositório (docs/, mkdocs.yml, README e o architecture.md, criado ou atualizado) no formato de bloco de arquivo, completos."
         },
         {
           "key": "paginas-do-vault",
@@ -1733,5 +1729,6 @@
         }
       ]
     }
-  ]
+  ],
+  "definitions": "arquivos-v1"
 }
