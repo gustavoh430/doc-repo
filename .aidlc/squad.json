@@ -56,6 +56,13 @@
   ],
   "canceledDemands": [
     {
+      "key": "CORE-2",
+      "title": "teste",
+      "canceledAt": "2026-12-15T09:33:32.285Z",
+      "by": "Gustavo",
+      "reason": "teste"
+    },
+    {
       "key": "CORE-1",
       "title": "Adaptacao aplicacao para Hexagonal",
       "canceledAt": "2026-12-15T09:05:04.752Z",
