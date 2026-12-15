@@ -174,6 +174,84 @@
         "TL"
       ],
       "instructions": "aplica a alteracao gerada pelo plano na pasta do workspace"
+    },
+    {
+      "id": "ag-software-engineer",
+      "key": "software-engineer",
+      "name": "Software Engineer",
+      "description": "Lê o código, implementa as tarefas com testes e entrega a mudança que vira o pull request.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "Dev"
+      ],
+      "compatibleSkillTags": [
+        "engineering"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-test-automation-engineer",
+      "key": "test-automation-engineer",
+      "name": "Test Automation Engineer",
+      "description": "Lê as regras de negócio, planeja, implementa e executa testes automatizados na branch da demanda.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "QA"
+      ],
+      "compatibleSkillTags": [
+        "quality",
+        "testing"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-documentation-writer",
+      "key": "documentation-writer",
+      "name": "Documentation Writer",
+      "description": "Atualiza as Tech Docs do repositório e escreve as páginas do Vault da Tribo.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "Dev",
+        "TL"
+      ],
+      "compatibleSkillTags": [
+        "docs"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-change-manager",
+      "key": "change-manager",
+      "name": "Change Manager",
+      "description": "Prepara a CHG do ServiceNow pré-preenchida para a entrega.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "Delivery"
+      ],
+      "compatibleSkillTags": [
+        "delivery",
+        "change"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ag-observability-engineer",
+      "key": "observability-engineer",
+      "name": "Observability Engineer",
+      "description": "Monta o dashboard do Dynatrace da mudança, em JSON para importar.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "suggestedRoleKeys": [
+        "SRE"
+      ],
+      "compatibleSkillTags": [
+        "observability"
+      ],
+      "status": "active"
     }
   ],
   "skills": [
@@ -599,12 +677,455 @@
         "plano"
       ],
       "status": "active"
+    },
+    {
+      "id": "sk-implementar-mudanca",
+      "key": "implementar-mudanca",
+      "name": "Implementar mudança",
+      "description": "Escreve os arquivos de produção completos e a rastreabilidade tarefa → código.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas",
+        "histórias"
+      ],
+      "outputs": [
+        "código",
+        "rastreabilidade"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-escrever-testes",
+      "key": "escrever-testes",
+      "name": "Escrever testes",
+      "description": "Testes automatizados no framework do projeto, um ou mais por critério de aceite.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "quality"
+      ],
+      "inputs": [
+        "critérios",
+        "código"
+      ],
+      "outputs": [
+        "testes automatizados"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-validar-build",
+      "key": "validar-build",
+      "name": "Validar build",
+      "description": "Roda o build e os testes do projeto no repositório da máquina e pausa para o Dev conferir.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "quality"
+      ],
+      "inputs": [
+        "código aplicado"
+      ],
+      "outputs": [
+        "resultado dos testes"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-descrever-pr",
+      "key": "descrever-pr",
+      "name": "Descrever PR",
+      "description": "Título, descrição, como validar e pontos de revisão do pull request.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "delivery"
+      ],
+      "inputs": [
+        "código",
+        "tarefas"
+      ],
+      "outputs": [
+        "descrição do PR"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-entrevistar-po",
+      "key": "entrevistar-po",
+      "name": "Entrevistar o PO",
+      "description": "Sintetiza a entrevista com o PO e transforma lacunas em perguntas Q-n.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "discovery"
+      ],
+      "inputs": [
+        "conversa com o PO"
+      ],
+      "outputs": [
+        "entrevista",
+        "perguntas em aberto"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-quebrar-historias",
+      "key": "quebrar-historias",
+      "name": "Quebrar histórias",
+      "description": "Quebra épicos e jornadas em fatias verticais pequenas e testáveis.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "requirements"
+      ],
+      "inputs": [
+        "discovery"
+      ],
+      "outputs": [
+        "mapa de histórias"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-architecture-md",
+      "key": "architecture-md",
+      "name": "Criar/Ler architecture.md",
+      "description": "Lê o architecture.md do repositório ou propõe o arquivo, que entra no PR da Implementação.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "architecture"
+      ],
+      "inputs": [
+        "código"
+      ],
+      "outputs": [
+        "architecture.md"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-plano-passo-a-passo",
+      "key": "plano-passo-a-passo",
+      "name": "Plano passo a passo",
+      "description": "Passos numerados de execução, com comando e verificação.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas"
+      ],
+      "outputs": [
+        "passo a passo"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-indicar-o-que-e-onde",
+      "key": "indicar-o-que-e-onde",
+      "name": "Indicar o que fazer e onde",
+      "description": "Arquivo, símbolo e mudança exata de cada tarefa.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas",
+        "código"
+      ],
+      "outputs": [
+        "o que fazer e onde"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-atualizar-libs-vulneraveis",
+      "key": "atualizar-libs-vulneraveis",
+      "name": "Atualizar libs vulneráveis",
+      "description": "Atualiza bibliotecas com vulnerabilidades conhecidas para a menor versão corrigida.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "security"
+      ],
+      "inputs": [
+        "código"
+      ],
+      "outputs": [
+        "dependências atualizadas"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-aplicar-lib-observabilidade",
+      "key": "aplicar-lib-observabilidade",
+      "name": "Aplicar lib de observabilidade",
+      "description": "Instrumenta logs, métricas e traces no código tocado pela mudança.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "observability"
+      ],
+      "inputs": [
+        "código"
+      ],
+      "outputs": [
+        "instrumentação"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-executar-testes",
+      "key": "executar-testes",
+      "name": "Executar testes",
+      "description": "Roda os testes do projeto no repositório da máquina.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering",
+        "quality"
+      ],
+      "inputs": [
+        "código aplicado"
+      ],
+      "outputs": [
+        "resultado dos testes"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-buildar-aplicacao",
+      "key": "buildar-aplicacao",
+      "name": "Buildar aplicação",
+      "description": "Gera o pacote da aplicação no repositório da máquina.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "código aplicado"
+      ],
+      "outputs": [
+        "resultado do build"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-subir-aplicacao-local",
+      "key": "subir-aplicacao-local",
+      "name": "Subir aplicação localmente",
+      "description": "Sobe a aplicação com Docker Compose e pausa para o Dev conferir.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "código aplicado"
+      ],
+      "outputs": [
+        "aplicação local"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-ler-regras-de-negocio",
+      "key": "ler-regras-de-negocio",
+      "name": "Ler regras de negócio",
+      "description": "Liga cada RN e CA ao código que a implementa.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality",
+        "testing"
+      ],
+      "inputs": [
+        "histórias",
+        "código"
+      ],
+      "outputs": [
+        "regras cobertas"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-planejar-testes-automatizados",
+      "key": "planejar-testes-automatizados",
+      "name": "Planejar testes automatizados",
+      "description": "Plano TA-nn por regra e critério, com nível e dados.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality",
+        "testing"
+      ],
+      "inputs": [
+        "regras cobertas"
+      ],
+      "outputs": [
+        "plano de testes automatizados"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-implementar-testes-automatizados",
+      "key": "implementar-testes-automatizados",
+      "name": "Implementar testes automatizados",
+      "description": "Escreve os testes e grava na branch da demanda (mesmo PR).",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality",
+        "testing"
+      ],
+      "inputs": [
+        "plano de testes automatizados"
+      ],
+      "outputs": [
+        "testes"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-executar-testes-automatizados",
+      "key": "executar-testes-automatizados",
+      "name": "Executar testes automatizados",
+      "description": "Roda os testes automatizados e pausa para o QA conferir.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "quality",
+        "testing"
+      ],
+      "inputs": [
+        "testes"
+      ],
+      "outputs": [
+        "resultado da execução"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-atualizar-tech-docs",
+      "key": "atualizar-tech-docs",
+      "name": "Atualizar Tech Docs",
+      "description": "Atualiza a documentação do repositório da aplicação no mesmo PR.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "docs"
+      ],
+      "inputs": [
+        "desenho",
+        "código"
+      ],
+      "outputs": [
+        "tech docs"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-atualizar-vault",
+      "key": "atualizar-vault",
+      "name": "Atualizar Vault",
+      "description": "Escreve as páginas do Vault da Tribo para a squad publicar.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "docs"
+      ],
+      "inputs": [
+        "desenho",
+        "histórias"
+      ],
+      "outputs": [
+        "páginas do Vault"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-criar-chg-servicenow",
+      "key": "criar-chg-servicenow",
+      "name": "Criar CHG no ServiceNow",
+      "description": "CHG pré-preenchida (campos e JSON) para abrir no ServiceNow.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "delivery",
+        "change"
+      ],
+      "inputs": [
+        "PR",
+        "testes"
+      ],
+      "outputs": [
+        "CHG"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sk-criar-dashboard-dynatrace",
+      "key": "criar-dashboard-dynatrace",
+      "name": "Criar dashboard Dynatrace",
+      "description": "JSON do dashboard da mudança para importar no Dynatrace.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "tags": [
+        "observability"
+      ],
+      "inputs": [
+        "desenho",
+        "código"
+      ],
+      "outputs": [
+        "dashboard"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "be48286a-096e-446d-96b1-15be7028564c",
+      "key": "implementar-mudanca-local",
+      "name": "Implementar mudança (local)",
+      "description": "Escreve os arquivos de produção completos e a rastreabilidade tarefa → código.",
+      "version": "0.1.0",
+      "origin": "local",
+      "tags": [
+        "engineering"
+      ],
+      "inputs": [
+        "tarefas",
+        "histórias"
+      ],
+      "outputs": [
+        "código",
+        "rastreabilidade"
+      ],
+      "status": "active",
+      "instructions": "---\nferramentas: ler-codigo\nao-concluir: aplicar-no-workspace\n---\nEscreva \"Código de produção\" e \"Rastreabilidade\".\nCódigo de produção: um bloco por arquivo no formato obrigatório (### `caminho` (criar|alterar|remover) + bloco com o conteúdo COMPLETO). Implemente todas as T-nn do plano. Antes de alterar, leia o arquivo atual e preserve o que não faz parte da mudança.\nRastreabilidade: tabela T-nn | HU/CA | arquivos de produção | testes que provam.\nConfira antes de responder: os pacotes e imports existem; as assinaturas usadas batem com o código lido; nenhum arquivo ficou pela metade.\nSe o Solution Design traz um architecture.md novo ou atualizado (seção \"architecture.md\"), inclua o arquivo em \"Código de produção\" com o mesmo conteúdo.\n\n## Layout do artefato: seções que esta skill escreve\n\n### Código de produção (obrigatória)\nUm bloco por arquivo: ### `caminho` (criar|alterar|remover) e o conteúdo COMPLETO num bloco de código.\n\n### Rastreabilidade (obrigatória)\nTabela T-nn | HU/CA | arquivos de produção | testes que provam.",
+      "sections": [
+        "pull-request/codigo-de-producao",
+        "pull-request/rastreabilidade"
+      ]
     }
   ],
   "artifactTypes": [
     {
       "id": "at-discovery",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
@@ -622,7 +1143,7 @@
           "key": "contexto",
           "title": "Contexto",
           "required": true,
-          "guidance": "Sistemas, dados, restrições regulatórias, técnicas e de prazo."
+          "guidance": "Sistemas, dados (marque dados pessoais), restrições regulatórias, técnicas e de prazo."
         },
         {
           "key": "stakeholders",
@@ -631,22 +1152,29 @@
           "guidance": "Grupos impactados e o interesse de cada um."
         },
         {
+          "key": "entrevista-com-o-po",
+          "title": "Entrevista com o PO",
+          "required": false,
+          "guidance": "Pergunta, resposta do PO (palavras dele quando decisivas) e o que ficou em aberto (Q-n).",
+          "bySkill": true
+        },
+        {
           "key": "historia-de-usuario",
           "title": "História de usuário",
           "required": true,
-          "guidance": "Como <persona>, quero <ação>, para <benefício>."
+          "guidance": "História inicial \"Como <persona>, quero <ação>, para <benefício>\" (sem ID: a Inception numera)."
         },
         {
           "key": "criterios-de-aceite",
           "title": "Critérios de aceite",
           "required": true,
-          "guidance": "Dado/Quando/Então: caminho feliz, erros e limites."
+          "guidance": "Preliminares, em Dado/Quando/Então, com valores concretos."
         },
         {
           "key": "regras-de-negocio",
           "title": "Regras de negócio",
           "required": false,
-          "guidance": "RN-1, RN-2… rastreáveis até a conversa."
+          "guidance": "RN-1, RN-2…: uma regra verificável por item, com o valor exato."
         },
         {
           "key": "fora-de-escopo",
@@ -658,235 +1186,358 @@
           "key": "riscos-e-perguntas-em-aberto",
           "title": "Riscos e perguntas em aberto",
           "required": true,
-          "guidance": "O que bloqueia as próximas fases."
+          "guidance": "Q-1, Q-2…: o que bloqueia as próximas fases e quem responde."
         }
       ]
     },
     {
       "id": "at-historias",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "historias",
       "name": "Histórias e critérios",
-      "description": "Histórias de usuário testáveis com critérios de aceite.",
+      "description": "Histórias de usuário testáveis com critérios de aceite numerados.",
       "sections": [
+        {
+          "key": "mapa-de-historias",
+          "title": "Mapa de histórias",
+          "required": false,
+          "guidance": "Épicos e etapas da jornada, cada um quebrado em fatias verticais pequenas (HU-nn), com o padrão de quebra usado.",
+          "bySkill": true
+        },
         {
           "key": "historias-de-usuario",
           "title": "Histórias de usuário",
           "required": true,
-          "guidance": "Uma intenção por história, formato Como/quero/para."
+          "guidance": "HU-01, HU-02…: Como/quero/para, uma intenção por história, com a origem (RN ou conversa)."
         },
         {
           "key": "criterios-de-aceite",
           "title": "Critérios de aceite",
           "required": true,
-          "guidance": "Dado/Quando/Então para cada história."
+          "guidance": "CA-<HU>.<n> (ex.: CA-01.2) em Dado/Quando/Então: caminho feliz, erro e limite; cite as RN."
         },
         {
           "key": "regras-de-negocio",
           "title": "Regras de negócio",
           "required": true,
-          "guidance": "Numeradas e rastreáveis."
+          "guidance": "RN-n com a mesma numeração do Discovery; novas continuam a numeração."
         },
         {
           "key": "priorizacao",
           "title": "Priorização",
           "required": false,
-          "guidance": "Ordem por valor e risco, com justificativa."
+          "guidance": "HU em ordem de valor e risco, com justificativa; marque o mínimo da primeira entrega."
         },
         {
           "key": "perguntas-em-aberto",
           "title": "Perguntas em aberto",
           "required": false,
-          "guidance": ""
+          "guidance": "Q-n que continuam abertas."
         }
       ]
     },
     {
       "id": "at-solution-design",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "solution-design",
       "name": "Solution Design",
-      "description": "Desenho da solução, decisões e riscos técnicos.",
+      "description": "Desenho da solução sobre o código existente, decisões e riscos técnicos.",
       "sections": [
         {
           "key": "visao-geral",
           "title": "Visão geral",
           "required": true,
-          "guidance": "Resumo da solução em poucas linhas."
+          "guidance": "Resumo da solução em poucas linhas, citando as HU atendidas."
+        },
+        {
+          "key": "architecture-md",
+          "title": "architecture.md",
+          "required": false,
+          "guidance": "O que o architecture.md do repositório diz (ou \"não existe\") e o arquivo novo ou atualizado, completo, no formato de bloco de arquivo.",
+          "bySkill": true
         },
         {
           "key": "arquitetura",
           "title": "Arquitetura",
           "required": true,
-          "guidance": "Componentes, responsabilidades e fluxo principal (Mermaid)."
+          "guidance": "Componentes reais (módulos, classes, endpoints), responsabilidades e fluxo principal (Mermaid)."
         },
         {
           "key": "integracoes",
           "title": "Integrações",
           "required": false,
-          "guidance": "Origem, destino, protocolo e dados."
+          "guidance": "Origem, destino, protocolo, dados e autenticação."
+        },
+        {
+          "key": "aplicacoes-impactadas",
+          "title": "Aplicações impactadas",
+          "required": false,
+          "guidance": "Tabela | Repositório | O que muda |, um repositório por linha, como `owner/repo` (ou a URL de clone); inclua o repositório aberto quando ele muda. Contratos entre as aplicações (API, eventos, versão) e a ordem de deploy."
         },
         {
           "key": "decisoes-adr",
           "title": "Decisões (ADR)",
           "required": true,
-          "guidance": "Contexto, decisão, alternativas e consequências."
+          "guidance": "ADR-01…: contexto, decisão, alternativas e consequências; cite HU/CA/RN."
         },
         {
           "key": "requisitos-nao-funcionais",
           "title": "Requisitos não funcionais",
           "required": true,
-          "guidance": "Segurança, desempenho, observabilidade, dados pessoais."
+          "guidance": "RNF-01…: meta mensurável (latência, disponibilidade, segurança, dados pessoais)."
         },
         {
           "key": "riscos",
           "title": "Riscos",
           "required": true,
-          "guidance": "Risco, impacto, probabilidade e mitigação."
+          "guidance": "R-01…: risco, impacto, probabilidade, mitigação e papel responsável."
         }
       ]
     },
     {
       "id": "at-plano-de-implementacao",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "plano-de-implementacao",
       "name": "Plano de implementação",
-      "description": "Tarefas pequenas, ordenadas por dependência.",
+      "description": "Tarefas pequenas, com os arquivos reais que cada uma toca.",
       "sections": [
         {
           "key": "tarefas",
           "title": "Tarefas",
           "required": true,
-          "guidance": "Até 1 dia cada, com critério de pronto, dependências e estimativa."
+          "guidance": "T-01…: objetivo, HU/CA, ADR, arquivos (caminhos reais), pronto quando, depende de, estimativa P/M/G."
         },
         {
           "key": "sequencia-e-paralelismo",
           "title": "Sequência e paralelismo",
           "required": true,
-          "guidance": "Ondas ou marcos; o que pode ir em paralelo."
+          "guidance": "Ondas na ordem segura; o que pode ir em paralelo (cite as T-nn)."
         },
         {
           "key": "pontos-de-atencao",
           "title": "Pontos de atenção",
           "required": false,
-          "guidance": "Migrações, feature flags, revisões de segurança."
+          "guidance": "Migrações, compatibilidade de API, feature flags, configuração, segurança."
+        },
+        {
+          "key": "passo-a-passo",
+          "title": "Passo a passo",
+          "required": false,
+          "guidance": "Passos numerados na ordem de execução: o que fazer, comando quando houver e como verificar antes do próximo.",
+          "bySkill": true
+        },
+        {
+          "key": "o-que-fazer-e-onde",
+          "title": "O que fazer e onde",
+          "required": false,
+          "guidance": "Tabela T-nn | arquivo (caminho real) | símbolo (classe, método, endpoint) | mudança exata.",
+          "bySkill": true
+        }
+      ]
+    },
+    {
+      "id": "at-pull-request",
+      "version": "1.1.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "pull-request",
+      "name": "Pull request (mudança de código)",
+      "description": "A mudança de código pronta para virar PR: descrição, rastreabilidade, arquivos completos e testes. Ao aprovar, a extensão aplica os arquivos numa branch e abre o PR.",
+      "sections": [
+        {
+          "key": "descricao-do-pr",
+          "title": "Descrição do PR",
+          "required": true,
+          "guidance": "Primeira linha \"Título: …\"; depois o quê, por quê (HU/RN) e o impacto, em até 8 linhas. Vira o corpo do PR."
+        },
+        {
+          "key": "rastreabilidade",
+          "title": "Rastreabilidade",
+          "required": true,
+          "guidance": "Tabela T-nn | HU/CA | arquivos de produção | testes que provam."
+        },
+        {
+          "key": "codigo-de-producao",
+          "title": "Código de produção",
+          "required": true,
+          "guidance": "Um bloco por arquivo: ### `caminho` (criar|alterar|remover) e o conteúdo COMPLETO num bloco de código."
+        },
+        {
+          "key": "testes-automatizados",
+          "title": "Testes automatizados",
+          "required": true,
+          "guidance": "Mesmo formato; no framework do projeto; ao menos um teste por CA, com o ID no nome."
+        },
+        {
+          "key": "como-validar",
+          "title": "Como validar",
+          "required": true,
+          "guidance": "Comandos de build e testes do projeto e roteiro manual por CA."
+        },
+        {
+          "key": "dependencias-vulneraveis",
+          "title": "Dependências vulneráveis",
+          "required": false,
+          "guidance": "Tabela biblioteca | versão atual | versão corrigida | vulnerabilidade (CVE/GHSA) | risco da troca; arquivos alterados no formato de bloco.",
+          "bySkill": true
+        },
+        {
+          "key": "observabilidade-aplicada",
+          "title": "Observabilidade aplicada",
+          "required": false,
+          "guidance": "Biblioteca de observabilidade, o que foi instrumentado (logs, métricas, traces) e onde; arquivos no formato de bloco.",
+          "bySkill": true
+        },
+        {
+          "key": "resultado-do-build-e-testes",
+          "title": "Resultado do build e testes",
+          "required": false,
+          "guidance": "Comando rodado, passou/falhou, quantos testes e as falhas com a causa provável."
+        },
+        {
+          "key": "resultado-dos-testes",
+          "title": "Resultado dos testes",
+          "required": false,
+          "guidance": "Comando de testes rodado, passou/falhou, quantos testes e as falhas com a causa provável.",
+          "bySkill": true
+        },
+        {
+          "key": "resultado-do-build",
+          "title": "Resultado do build",
+          "required": false,
+          "guidance": "Comando de build rodado, passou/falhou, artefato gerado e erros com a causa provável.",
+          "bySkill": true
+        },
+        {
+          "key": "aplicacao-local",
+          "title": "Aplicação local",
+          "required": false,
+          "guidance": "Comando usado para subir, status, URL/porta e como conferir (health check, endpoint de teste).",
+          "bySkill": true
+        },
+        {
+          "key": "riscos-e-pontos-de-revisao",
+          "title": "Riscos e pontos de revisão",
+          "required": false,
+          "guidance": "O que o revisor deve olhar, suposições e tarefas que ficaram de fora."
         }
       ]
     },
     {
       "id": "at-plano-de-testes",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "plano-de-testes",
       "name": "Plano de testes",
-      "description": "Casos de teste e avaliação de qualidade.",
+      "description": "Avaliação do PR contra os critérios e casos de teste.",
       "sections": [
         {
           "key": "casos-de-teste",
           "title": "Casos de teste",
           "required": true,
-          "guidance": "Pré-condição, passos e resultado esperado."
+          "guidance": "CT-01…: CA coberto, nível, pré-condição, passos, dados, resultado esperado e teste automatizado do PR (ou \"falta\")."
         },
         {
           "key": "cobertura-dos-criterios",
           "title": "Cobertura dos critérios",
           "required": true,
-          "guidance": "Cada critério de aceite e os casos que o cobrem."
+          "guidance": "Cada CA-nn.m e os CT/testes que o cobrem; marque os descobertos."
         },
         {
           "key": "riscos-de-qualidade",
           "title": "Riscos de qualidade",
           "required": false,
-          "guidance": ""
+          "guidance": "O que não está testado, regressões prováveis, dados de teste."
         },
         {
           "key": "recomendacao",
           "title": "Recomendação",
           "required": true,
-          "guidance": "Seguir, seguir com ressalvas ou não seguir, com motivo."
+          "guidance": "Seguir, seguir com ressalvas ou não seguir, com motivo (cite CA e CT)."
         }
       ]
     },
     {
       "id": "at-modelo-de-ameacas",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "modelo-de-ameacas",
       "name": "Modelo de ameaças",
-      "description": "Ameaças por componente e mitigações.",
+      "description": "Ameaças da mudança por componente e mitigações.",
       "sections": [
         {
           "key": "ativos-e-fronteiras-de-confianca",
           "title": "Ativos e fronteiras de confiança",
           "required": true,
-          "guidance": ""
+          "guidance": "Dados sensíveis e fronteiras tocadas pela mudança."
         },
         {
           "key": "ameacas-stride",
           "title": "Ameaças (STRIDE)",
           "required": true,
-          "guidance": "Tabela: componente, ameaça, categoria, impacto, probabilidade."
+          "guidance": "AM-01…: componente/arquivo, ameaça, categoria, impacto, probabilidade."
         },
         {
           "key": "checklist-owasp",
           "title": "Checklist OWASP",
           "required": false,
-          "guidance": "Status por item do Top 10."
+          "guidance": "Status por item do Top 10, com evidência no código."
         },
         {
           "key": "mitigacoes",
           "title": "Mitigações",
           "required": true,
-          "guidance": "Ação, responsável sugerido e prioridade."
+          "guidance": "M-01…: ameaça, ação, onde, prioridade e se já está no PR."
         }
       ]
     },
     {
       "id": "at-plano-de-entrega",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "plano-de-entrega",
       "name": "Plano de entrega",
-      "description": "Deploy, go/no-go e rollback.",
+      "description": "Deploy a partir do merge do PR, go/no-go e rollback.",
       "sections": [
         {
           "key": "passos-de-deploy",
           "title": "Passos de deploy",
           "required": true,
-          "guidance": "Numerados, com responsável e verificação."
+          "guidance": "Numerados a partir do merge do PR, com papel responsável e verificação."
         },
         {
           "key": "go-no-go",
           "title": "Go/no-go",
           "required": true,
-          "guidance": "Critérios objetivos."
+          "guidance": "Critérios objetivos ligados à recomendação do QA, mitigações M-nn e ao PR."
         },
         {
           "key": "rollback",
           "title": "Rollback",
           "required": true,
-          "guidance": "Gatilhos, passos, tempo estimado e validação."
+          "guidance": "Gatilhos, passos (revert do PR, flag, migração reversa), tempo estimado e validação."
         },
         {
           "key": "verificacoes-pos-deploy",
           "title": "Verificações pós-deploy",
           "required": true,
-          "guidance": ""
+          "guidance": "Ligadas aos CA e RNF."
         },
         {
           "key": "comunicacao",
@@ -898,37 +1549,187 @@
     },
     {
       "id": "at-observabilidade",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "builtin",
       "status": "active",
       "format": "markdown",
       "key": "observabilidade",
       "name": "Observabilidade",
-      "description": "SLOs, alertas e painéis.",
+      "description": "SLOs, alertas e painéis da mudança.",
       "sections": [
         {
           "key": "slis-e-slos",
           "title": "SLIs e SLOs",
           "required": true,
-          "guidance": "Metas numéricas e janela de medição."
+          "guidance": "SLO-01…: SLI, meta numérica, janela e a RNF atendida."
         },
         {
           "key": "alertas",
           "title": "Alertas",
           "required": true,
-          "guidance": "Condição, severidade e quem é acionado."
+          "guidance": "Condição exata (métrica, limiar, janela), severidade e papel acionado."
         },
         {
           "key": "paineis",
           "title": "Painéis",
           "required": false,
-          "guidance": ""
+          "guidance": "Métricas, logs e traces; o que o código ainda não emite."
         },
         {
           "key": "riscos-operacionais",
           "title": "Riscos operacionais",
           "required": false,
-          "guidance": ""
+          "guidance": "Risco e o primeiro passo de resposta."
+        }
+      ]
+    },
+    {
+      "id": "at-testes-automatizados",
+      "version": "1.1.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "testes-automatizados",
+      "name": "Testes automatizados",
+      "description": "Testes automatizados a partir das regras de negócio, aplicados na branch da demanda e executados.",
+      "sections": [
+        {
+          "key": "regras-de-negocio-cobertas",
+          "title": "Regras de negócio cobertas",
+          "required": true,
+          "guidance": "RN-n e CA-nn.m que os testes vão provar, com o valor exato e onde a regra está no código (arquivo, método)."
+        },
+        {
+          "key": "plano-de-testes-automatizados",
+          "title": "Plano de testes automatizados",
+          "required": true,
+          "guidance": "TA-01…: regra/CA, nível (unitário, integração, contrato, ponta a ponta), cenário, dados e resultado esperado."
+        },
+        {
+          "key": "testes-implementados",
+          "title": "Testes implementados",
+          "required": true,
+          "guidance": "Um bloco por arquivo: ### `caminho` (criar|alterar) e o conteúdo COMPLETO, no framework do projeto; TA-nn no nome do teste."
+        },
+        {
+          "key": "resultado-da-execucao",
+          "title": "Resultado da execução",
+          "required": false,
+          "guidance": "Comando rodado, passou/falhou, quantos testes e as falhas com a causa provável."
+        },
+        {
+          "key": "descricao-do-pr",
+          "title": "Descrição do PR",
+          "required": false,
+          "guidance": "Primeira linha \"Título: …\"; o que os testes cobrem. Vale só se o PR da demanda ainda não existir."
+        }
+      ]
+    },
+    {
+      "id": "at-documentacao",
+      "version": "1.1.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "documentacao",
+      "name": "Documentação",
+      "description": "Tech Docs no repositório da aplicação e páginas para o Vault da Tribo.",
+      "sections": [
+        {
+          "key": "tech-docs",
+          "title": "Tech Docs",
+          "required": true,
+          "guidance": "Arquivos de documentação do repositório (docs/, mkdocs.yml, README) no formato de bloco de arquivo, completos."
+        },
+        {
+          "key": "paginas-do-vault",
+          "title": "Páginas do Vault",
+          "required": true,
+          "guidance": "Uma página por assunto com caminho sugerido no Vault da Tribo e o conteúdo em Markdown (não é bloco de arquivo)."
+        },
+        {
+          "key": "descricao-do-pr",
+          "title": "Descrição do PR",
+          "required": false,
+          "guidance": "Primeira linha \"Título: …\"; o que a documentação muda. Vale só se o PR da demanda ainda não existir."
+        }
+      ]
+    },
+    {
+      "id": "at-chg",
+      "version": "1.1.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "chg",
+      "name": "CHG (ServiceNow)",
+      "description": "Requisição de mudança pré-preenchida para abrir no ServiceNow.",
+      "sections": [
+        {
+          "key": "dados-da-chg",
+          "title": "Dados da CHG",
+          "required": true,
+          "guidance": "Tabela campo | valor: tipo, categoria, item de configuração (CI), serviço, grupo responsável, janela, risco e impacto."
+        },
+        {
+          "key": "justificativa-e-impacto",
+          "title": "Justificativa e impacto",
+          "required": true,
+          "guidance": "Por que a mudança (HU/RN), o que muda para o usuário e o que acontece se não for feita."
+        },
+        {
+          "key": "plano-de-implantacao",
+          "title": "Plano de implantação",
+          "required": true,
+          "guidance": "Passos numerados a partir do merge do PR, com responsável e verificação."
+        },
+        {
+          "key": "plano-de-rollback",
+          "title": "Plano de rollback",
+          "required": true,
+          "guidance": "Gatilhos, passos, tempo estimado e como validar a volta."
+        },
+        {
+          "key": "testes-e-evidencias",
+          "title": "Testes e evidências",
+          "required": true,
+          "guidance": "Links do PR, resultado dos testes automatizados e do build, aprovações das fases."
+        },
+        {
+          "key": "payload-para-o-servicenow",
+          "title": "Payload para o ServiceNow",
+          "required": true,
+          "guidance": "JSON (bloco ```json) com os campos da tabela change_request, pronto para colar ou importar."
+        }
+      ]
+    },
+    {
+      "id": "at-dashboard-observabilidade",
+      "version": "1.1.0",
+      "origin": "builtin",
+      "status": "active",
+      "format": "markdown",
+      "key": "dashboard-observabilidade",
+      "name": "Dashboard de observabilidade (Dynatrace)",
+      "description": "Dashboard da mudança em JSON para importar no Dynatrace.",
+      "sections": [
+        {
+          "key": "metricas-e-consultas",
+          "title": "Métricas e consultas",
+          "required": true,
+          "guidance": "Tabela tile | métrica ou consulta (seletor de métrica/DQL) | filtro de serviço | SLO/RNF que acompanha."
+        },
+        {
+          "key": "json-do-dashboard",
+          "title": "JSON do dashboard",
+          "required": true,
+          "guidance": "O JSON completo do dashboard num bloco ```json, válido, pronto para importar."
+        },
+        {
+          "key": "como-importar",
+          "title": "Como importar",
+          "required": true,
+          "guidance": "Passo a passo para importar no Dynatrace e o que ajustar (management zone, nome do serviço)."
         }
       ]
     }
