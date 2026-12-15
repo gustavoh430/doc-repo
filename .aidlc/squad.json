@@ -53,5 +53,14 @@
       "git": "gustavoh430",
       "email": "gustavoh430@gmail.com"
     }
+  ],
+  "canceledDemands": [
+    {
+      "key": "CORE-1",
+      "title": "Adaptacao aplicacao para Hexagonal",
+      "canceledAt": "2026-12-15T09:05:04.752Z",
+      "by": "Gustavo",
+      "reason": "teste"
+    }
   ]
 }
