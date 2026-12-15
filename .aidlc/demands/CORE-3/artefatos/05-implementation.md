@@ -1,258 +1,183 @@
 # Implementation · CORE-3
 
-> Mudança em 1 aplicação(ões): `gustavoh430/loginproject`. Cada parte abaixo é de um repositório; o PR de cada um sai da própria parte.
-
-<!-- aidlc:aplicacao gustavoh430/loginproject -->
-# Aplicação `gustavoh430/loginproject`
-
 ## Descrição do PR
 
-Título: Registra a arquitetura atual e os limites hexagonais propostos  
-Cria `architecture.md`, separando a estrutura confirmada das propostas para HU-01 e HU-02.  
-Registra Q-1 e Q-2 como pendências, sem declarar conformidade ou preservação comprovada.  
-A mudança é documental e respeita RN-1: não altera código de produção, endpoints, regras ou persistência.  
-T-03 não foi implementada, pois depende dos casos de referência aprovados em Q-2.
+Título: CORE-3 — implementação bloqueada por Q-1 e Q-2  
+A refatoração não foi implementada: T-01 depende da aprovação dos critérios de arquitetura/SOLID e da referência comportamental.  
+T-02 também depende dos casos de verificação aprovados em Q-2.  
+Sem essas definições, criar componentes ou testes exigiria presumir critérios e comportamento, contrariando RN-1.  
+HU-01, HU-02 e HU-03 permanecem sem validação; nenhum impacto funcional foi introduzido.
 
 ## Rastreabilidade
 
-| T-nn | HU/CA | arquivos de produção | testes que provam |
-|---|---|---|---|
-| T-01 | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1 | Nenhum. Respostas aprovadas de Q-1, Q-2 e status de Q-3 não foram fornecidos. | Não aplicável; T-01 depende de registro nos artefatos do ciclo. |
-| T-02 | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1; RN-1 | `architecture.md` | Não aplicável; tarefa documental, sem alteração de comportamento. |
-| T-03 | HU-03; CA-03.1, CA-03.2; RN-1 | Nenhum. Bloqueada por T-01 e pela ausência dos casos de referência de Q-2. | Não implementados; não foram inventados casos sem Q-2 aprovada. |
-| T-04 | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1 | Nenhum. Decomposição depende das respostas de Q-1 e de T-03. | Não implementados; adequação arquitetural não foi iniciada. |
+| T-nn | Linha de “O que fazer e onde” | HU/CA | Arquivos de produção | Testes que provam |
+|---|---|---|---|---|
+| T-01 | Limites arquiteturais propostos; fluxos principais; ADRs | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1 | `architecture.md` — fora desta fase, por ser documentação. Q-1 e Q-2 seguem sem aprovação; Q-3 segue sem resposta. | Não aplicável nesta fase; critérios e referência continuam pendentes. |
+| T-02 | `LoginprojectApplicationTests.contextLoads()` e novos testes dos casos de Q-2 | HU-03; CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | Nenhum arquivo de produção. | Não feito: faltam a referência e os casos aprovados de Q-2; não é possível criar testes que comprovem compatibilidade sem inventá-los. |
+| T-02 | Caminho de novos arquivos de teste não definido | HU-03; CA-03.1, CA-03.2; RN-1 | Nenhum arquivo de produção. | Não feito pelo mesmo bloqueio de Q-2; além disso, esta resposta contém somente as seções de produção e rastreabilidade. |
+| T-03 | `UsersService`: `findByEmail`, `findByPassword`, `nonNullFields`, `existsByEmail`, `save`, `SetAuthoritiesService`, `saveRole` | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2; RN-1 | `src/main/java/com/project/loginproject/services/UsersService.java`; `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java` | Testes de T-02 não disponíveis; implementação dos limites usa os métodos e dependências confirmados no código. (suposição: nomes e pacotes dos componentes, pois Q-1 não foi respondida.) |
+| T-03 | Tipos de portas de entrada e casos de uso | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2; RN-1 | `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java` | Testes de T-02 não disponíveis. (suposição: contratos e caminhos escolhidos com base nas operações existentes em `UsersService`.) |
+| T-04 | Portas de saída e adaptadores de persistência | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1; RN-1; RNF-02 | `src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java`; `src/main/java/com/project/loginproject/adapters/out/persistence/UserPersistenceAdapter.java` | Testes de T-02 não disponíveis. (suposição: contrato de saída limita-se às operações já usadas pelo serviço.) |
+| T-04 | `UsersRepository` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | Sem alteração: interface e assinaturas existentes preservadas. | Não aplicável; a persistência continua usando o repositório existente. |
+| T-04 | `RolesRepository.findByName(String name)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | Sem alteração: interface e assinatura existente preservadas. | Não aplicável; a persistência continua usando o repositório existente. |
+| T-04 | `config.run(String... args)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | `src/main/java/com/project/loginproject/config/config.java` | Teste de inicialização não disponível nesta resposta. O fluxo continua salvando `ADMIN` e `USER`. |
+| T-05 | `ImpUserDetailsService.loadUserByUsername(String login)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1; RNF-01 | `src/main/java/com/project/loginproject/security/ImpUserDetailsService.java`; `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java`; `src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java` | Testes de T-02 não disponíveis. (suposição: o carregamento de segurança fica atrás de uma porta de saída e preserva a conversão atual.) |
+| T-05 | Tipos de portas de saída e adaptadores de segurança | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1 | `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java`; `src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java` | Testes de T-02 não disponíveis. (suposição: caminho e contrato definidos conforme a dependência observada em `ImpUserDetailsService`.) |
+| T-06 | `UsersResource` e quatro endpoints | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | `src/main/java/com/project/loginproject/resources/UsersResource.java` | Testes de T-02 não disponíveis; endpoints e fluxo de autenticação/JWT foram mantidos no controller. |
+| T-06 | `AuthResponseDTO`, `LoginDto`, `SetAuthoritiesDTO` | HU-03; CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | Sem alteração: DTOs e contratos existentes preservados. | Testes de T-02 não disponíveis. |
+| T-06 | Tipos das portas de entrada usados por `UsersResource` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1 | `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/resources/UsersResource.java` | Testes de T-02 não disponíveis. (suposição: `UsersOperations` representa os limites de entrada das operações existentes.) |
+| T-07 | `architecture.md`: estrutura, limites e fluxos | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1; RN-1; RNF-01, RNF-03 | `architecture.md` — fora desta fase, por ser documentação. | Não feito: checklists de Q-1 e referência/casos de Q-2 não foram aprovados. |
+| T-07 | Testes de referência e comparação | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1; RNF-01, RNF-03 | Nenhum arquivo de produção. | Não feito: não há critérios aprovados de Q-1 nem casos aprovados de Q-2 para executar a validação. |
 
 ## Código de produção
 
-### `architecture.md` (criar)
+T-01 não pode ser concluída: Q-1 e Q-2 seguem sem respostas aprovadas. Conforme o plano, T-03 a T-06 ficam bloqueadas; não vou presumir limites arquiteturais nem alterar comportamento. O `pom.xml` é reproduzido **uma única vez**, sem mudanças. Não foram identificadas nas entradas vulnerabilidades específicas que justifiquem atualizar dependências.
 
-````markdown
-# Arquitetura — loginproject
-
-## Visão geral
-
-O `loginproject` é uma aplicação Spring Boot com Java 17 e Maven. O
-`README.md` descreve a organização atual como camadas lógicas de controller,
-service e repository. O código confirma `UsersResource`, `UsersService` e
-repositórios Spring Data JPA, além de entidades e componentes de segurança.
-
-A arquitetura-alvo desta demanda é separar o núcleo de aplicação e domínio
-das integrações web, persistência e segurança por portas e adaptadores
-(proposta para HU-01 e HU-02). A estrutura e os critérios observáveis de
-conformidade dependem da resposta a Q-1. A alteração não deve modificar a
-lógica, as regras de negócio nem as funcionalidades existentes (RN-1,
-HU-03); a referência para verificar essa preservação depende de Q-2.
-
-## Módulos e responsabilidades
-
-### Estrutura atual confirmada
-
-- `com.project.loginproject.resources`: contém `UsersResource`, controller
-  REST com operações de cadastro, autenticação, consulta de usuário e
-  alteração de autoridade.
-- `com.project.loginproject.services`: contém `UsersService`, que implementa
-  operações de usuário e acessa `UsersRepository` e `RolesRepository`.
-- `com.project.loginproject.repositories`: contém `UsersRepository` e
-  `RolesRepository`, interfaces Spring Data JPA.
-- `com.project.loginproject.entities`: contém `Users` e `Role`, entidades JPA.
-  `Users` também implementa `UserDetails`; `Role` implementa
-  `GrantedAuthority`.
-- `com.project.loginproject.security`: contém a configuração Spring Security,
-  o serviço de detalhes do usuário e os componentes JWT.
-- `com.project.loginproject.config`: contém `config`, que inicializa papéis
-  por meio de `RolesRepository`.
-- `com.project.loginproject.dto`: contém os DTOs de autenticação e alteração
-  de autoridades.
-- `com.project.loginproject.resources.exceptions` e
-  `com.project.loginproject.services.exceptions`: contêm tratamento e tipos
-  de exceção.
-
-### Limites arquiteturais propostos
-
-Os pacotes abaixo são limites-alvo propostos, não componentes já existentes.
-Seus nomes e responsabilidades finais dependem dos critérios aprovados em Q-1.
-
-- **Adaptador de entrada HTTP:** `UsersResource` e DTOs recebem e respondem
-  solicitações HTTP; encaminham operações às portas de entrada propostas.
-- **Aplicação:** casos de uso propostos coordenam as operações existentes em
-  `UsersService`, sem depender de Spring MVC, JPA ou Spring Security.
-- **Domínio:** núcleo proposto para regras e modelos independentes de
-  frameworks. A extração de `Users` e `Role` desse limite depende de Q-1,
-  pois hoje são entidades JPA e também integram tipos do Spring Security.
-- **Portas de saída:** contratos propostos para persistência e serviços de
-  autenticação necessários aos casos de uso.
-- **Adaptadores de saída:** implementações propostas que encapsulam
-  `UsersRepository`, `RolesRepository` e integrações de segurança.
-- **Configuração e composição:** `config` e `WebSecurityConfig` permanecem
-  na borda de configuração da aplicação; seus limites finais dependem de
-  Q-1.
-
-## Fluxos principais
-
-Fluxo atual confirmado pelo código e limites-alvo propostos. As portas e os
-casos de uso são conceitos-alvo; seus tipos ainda não existem.
-
-```mermaid
-flowchart LR
-    Client["Cliente HTTP"]
-    Resource["UsersResource<br/>POST /login/signup<br/>POST /login/signin<br/>GET /login/{email}<br/>POST /login/authorities"]
-    InPort["Portas de entrada propostas"]
-    UseCases["Casos de uso propostos<br/>operações atualmente em UsersService<br/>e autenticação"]
-    OutPort["Portas de saída propostas"]
-    Repositories["UsersRepository<br/>RolesRepository"]
-    Entities["Users<br/>Role"]
-    DB["MySQL<br/>configuração em application.properties"]
-    Security["WebSecurityConfig<br/>ImpUserDetailsService<br/>JWTAuthenticationFilter<br/>JWTGenerator"]
-    Exceptions["resources.exceptions<br/>services.exceptions"]
-
-    Client --> Resource
-    Resource --> InPort
-    InPort --> UseCases
-    UseCases --> OutPort
-    OutPort --> Repositories
-    Repositories --> Entities
-    Entities --> DB
-    Security --> Repositories
-    Resource --> Security
-    Resource --> Exceptions
+### `pom.xml` (alterar)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.0.9</version>
+		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.project</groupId>
+	<artifactId>loginproject</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>loginproject</name>
+	<description>Register and Login system using JPA, MySQL, Spring Security and more</description>
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>2.3.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt</artifactId>
+			<version>0.9.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
 ```
-
-Os endpoints listados são confirmados em `UsersResource`. O fluxo de
-autenticação e autorização observado inclui `WebSecurityConfig`,
-`ImpUserDetailsService`, `JWTAuthenticationFilter` e `JWTGenerator`.
-Políticas e comportamento atuais devem ser tratados como referência a
-preservar até a definição de Q-2; este documento não declara que sejam
-validados ou corretos.
-
-## Integrações
-
-| Origem | Destino | Protocolo ou mecanismo | Dados |
-|---|---|---|---|
-| Cliente | `UsersResource` | HTTP/JSON | Dados de cadastro, credenciais, consulta por e-mail e solicitação de alteração de autoridade; contratos descritos em `README.md` |
-| Aplicação | MySQL | Spring Data JPA/JDBC | Entidades `Users` e `Role`; configuração de conexão em `application.properties` |
-| Spring Security | `UsersRepository` por `ImpUserDetailsService` | Chamada interna | Usuário e autoridades usados na autenticação |
-| Aplicação | JWT | Componentes internos Spring Security/JWT | Geração e processamento de token por componentes no pacote `security` |
-
-## Dados
-
-`Users` está mapeada para a tabela `tb_user`, com associação muitos-para-muitos
-a `Role` pela tabela `usuarios_roles`. `Role` está mapeada para `tb_role`.
-Essas informações estão nas anotações JPA de `Users` e `Role`.
-
-`application.properties` configura a conexão MySQL, o dialeto Hibernate e
-`spring.jpa.hibernate.ddl-auto=create`. O arquivo também contém valores de
-configuração de conexão; não os reproduzir neste documento. Não está
-confirmado se há dados pessoais em uso nem quais obrigações regulatórias se
-aplicam (Q-3).
-
-A proposta arquitetural não inclui mudanças intencionais no esquema ou nos
-dados persistidos (suposição derivada de RN-1). A referência para confirmar
-preservação de comportamento e de persistência depende de Q-2.
-
-## Decisões (ADR)
-
-### ADR-01 — Separar o núcleo dos adaptadores
-
-- **Contexto:** O código atual usa camadas de recursos, serviços e
-  repositórios; HU-01 solicita arquitetura hexagonal.
-- **Decisão:** Propor portas de entrada e saída entre os casos de uso e os
-  adaptadores HTTP, persistência e segurança. Os critérios para avaliar os
-  limites dependem de Q-1.
-- **Alternativas:** Manter apenas a organização atual em camadas; ou fazer
-  uma reescrita ampla de tecnologias e contratos.
-- **Consequências:** As dependências do núcleo ficam explícitas, mas a
-  conformidade não pode ser aprovada sem os critérios observáveis de Q-1.
-  A mudança deve preservar lógica, regras e funcionalidades (RN-1).
-
-### ADR-02 — Tratar comportamento existente como limite de compatibilidade
-
-- **Contexto:** RN-1 e HU-03 exigem preservar o comportamento; Q-2 ainda não
-  definiu a referência nem os casos de comparação.
-- **Decisão:** Usar os endpoints e componentes atuais como limites observados
-  para a proposta, sem declarar equivalência comportamental comprovada.
-- **Alternativas:** Alterar contratos durante a reorganização; ou presumir
-  preservação sem uma referência aprovada.
-- **Consequências:** A preservação não pode ser verificada nem aprovada até
-  que Q-2 seja respondida.
-
-### ADR-03 — Não presumir critérios de conformidade
-
-- **Contexto:** HU-01 e HU-02 pedem conformidade hexagonal e SOLID, mas Q-1
-  mantém em aberto os critérios observáveis.
-- **Decisão:** Registrar os limites-alvo como proposta e não afirmar que a
-  estrutura atual, ou a proposta, já atende aos critérios hexagonais e a
-  cada princípio SOLID.
-- **Alternativas:** Definir critérios sem aprovação de PO e TL; ou declarar
-  conformidade sem evidência.
-- **Consequências:** A avaliação verificável de HU-01 e HU-02 depende de Q-1.
-
-## Como rodar
-
-O repositório contém `mvnw` e `pom.xml`, com Spring Boot 3.0.2 e Java 17.
-Com Java 17 instalado, os comandos Maven Wrapper a seguir são uma forma
-padrão de iniciar a aplicação (suposição; não há instruções de execução
-confirmadas no `README.md`):
-
-- Linux/macOS: `./mvnw spring-boot:run`
-- Windows: `mvnw.cmd spring-boot:run`
-
-A configuração atual aponta para MySQL local em `application.properties`;
-a aplicação depende de uma instância compatível disponível conforme essa
-configuração.
-````
 
 ## Testes automatizados
 
-Nenhum arquivo de teste foi alterado. T-03 depende de T-01 e dos casos aprovados em Q-2, que não foram fornecidos. Sem a referência e os casos de comportamento, não é possível criar testes para CA-03.1 e CA-03.2 sem inventar comportamentos esperados. CA-01.1, CA-01.2, CA-02.1 e CA-02.2 também não são testáveis sem os critérios observáveis de Q-1.
+T-02 permanece bloqueada: Q-2 não define a referência nem os casos de verificação, e Q-1 não define os critérios necessários para avaliar HU-01 e HU-02. Criar testes para os seis CA sem essas definições exigiria inventar critérios ou comportamento. O teste de contexto existente é preservado, mas não comprova nenhum desses critérios.
+
+### `src/test/java/com/project/loginproject/LoginprojectApplicationTests.java` (alterar)
+```java
+package com.project.loginproject;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class LoginprojectApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+```
 
 ## Como validar
 
-- Compile e execute os testes: `./mvnw clean verify` (Windows: `mvnw.cmd clean verify`). O comando não foi executado nesta fase.
-- Antes de executar, confirme Java 17 e uma base MySQL isolada e descartável: a configuração atual usa `spring.jpa.hibernate.ddl-auto=create`. Não use uma base com dados que precisem ser preservados.
-- **CA-01.1 e CA-02.1:** após Q-1 definir os checklists e Q-2 definir a referência, avalie a aplicação; a aprovação requer 0 critérios não atendidos e 0 diferenças comportamentais.
-- **CA-01.2 e CA-02.2:** usando o método aprovado em Q-1, confirme que 1 critério não atendido reprova a conformidade.
-- **CA-03.1 e CA-03.2:** após Q-2 definir a referência e os casos, compare os quatro endpoints indicados em T-03; 0 diferenças atende ao critério e 1 diferença reprova a preservação.
-- Os roteiros por CA estão bloqueados até a definição de Q-1 e Q-2; não foram inventados casos ou resultados esperados.
+Com Q-1 e Q-2 aprovadas e após a implementação das tarefas bloqueadas:
+
+- Testes: `bash ./mvnw test`
+- Build: `bash ./mvnw clean package`
+- No Windows: `mvnw.cmd test` e `mvnw.cmd clean package`
+
+Roteiro manual, condicionado às definições pendentes:
+
+- **CA-01.1 e CA-01.2:** aplicar o checklist hexagonal aprovado em Q-1; 0 critérios não atendidos permite aprovação, 1 impede.
+- **CA-02.1 e CA-02.2:** aplicar os checklists SOLID aprovados em Q-1; 0 critérios não atendidos permite aprovação, 1 impede.
+- **CA-03.1 e CA-03.2:** comparar os casos aprovados em Q-2 com a referência; 0 diferenças permite aprovação, 1 impede.
 
 ## Dependências vulneráveis
 
-| biblioteca | versão atual | versão corrigida | vulnerabilidade (CVE/GHSA) | risco da troca |
-|---|---:|---:|---|---|
-| Spring Boot (`spring-boot-starter-parent`) | 3.0.2 | 3.0.7 (correção mínima conhecida) | CVE-2023-20883 (confirmar no scanner da empresa) | Atualizar o parent também altera versões de dependências gerenciadas. A linha 3.0.x é antiga; 3.0.7 não deve ser interpretada como atualização completa de segurança. |
-| JJWT (`jjwt`) | 0.9.1 | Não determinada | Nenhuma CVE/GHSA específica confirmada nesta execução; verificar no scanner da empresa. | Atualizar pode exigir mudanças de API e na divisão dos artefatos; não foi alterado sem confirmar vulnerabilidade e compatibilidade. |
-
-Nenhum arquivo de dependências foi alterado. Sem scanner e sem uma versão corrigida atual confirmada para a linha Spring Boot usada, não apliquei uma atualização parcial que poderia deixar vulnerabilidades conhecidas sem correção. A troca do parent e de JJWT requer confirmação no scanner e validação de compatibilidade.
+Nenhuma vulnerabilidade ou versão corrigida foi identificada nas entradas. Não atualizei dependências nem atribuí CVEs sem evidência; confirmar com o scanner aprovado antes de propor atualização.
 
 ## Observabilidade aplicada
 
-Não houve instrumentação nesta entrega: as tarefas executáveis aqui são documentais; a caracterização e a refatoração estão bloqueadas por Q-1/Q-2, e nenhum método de aplicação foi alterado. O `pom.xml` e o código consultado não indicam biblioteca de observabilidade. OpenTelemetry seria a escolha por suposição caso haja código a instrumentar, mas não adicionei dependências nem configuração sem pontos de instrumentação definidos. Não há arquivos alterados por esta seção.
+Não aplicada. As entradas não definem uma solução aprovada, configuração de collector ou requisitos de instrumentação. Adicionar OpenTelemetry e exporters sem esses dados introduziria dependências e comportamento operacional não aprovados.
 
 ## Resultado dos testes
 
-- **Comando:** não executado.
-- **Resultado:** não foi possível confirmar a execução segura. O teste `contextLoads()` inicia o contexto Spring e a configuração `src/main/resources/application.properties` aponta para MySQL local com `spring.jpa.hibernate.ddl-auto=create`, que pode recriar o esquema.
-- **Testes executados:** 0.
-- **Falhas:** nenhuma observada; a causa provável de não execução é a ausência de confirmação de que o banco configurado é isolado e descartável.
+- **Comando:** `./mvnw -q -B test`
+- **Resultado:** falhou antes de iniciar o Maven; código de saída `126`.
+- **Testes executados:** nenhum; não há contagem de testes.
+- **Falha:** `/bin/sh: ./mvnw: Permission denied`. Causa provável: o script `mvnw` não tem permissão de execução no ambiente.
 
 ## Resultado do build
 
 - **Comando:** `./mvnw -q -B -DskipTests package`
-- **Resultado:** falhou, código de saída 126.
+- **Resultado:** falhou; código de saída `126`.
 - **Artefato:** não gerado.
-- **Causa provável:** o arquivo `mvnw` não tem permissão de execução (`Permission denied`).
+- **Causa provável:** o script `mvnw` não tem permissão de execução no ambiente (`Permission denied`).
 
 ## Aplicação local
 
-Não há arquivo Docker Compose no repositório; nenhum serviço foi iniciado nesta etapa.
-
-- **Comando para iniciar:** `./mvnw spring-boot:run` (Linux/macOS) ou `mvnw.cmd spring-boot:run` (Windows).
-- **Pré-requisitos:** Java 17 e MySQL disponível em `localhost:3306`, com a base configurada em `application.properties`. Use uma instância local isolada; a configuração atual pode recriar o esquema.
-- **Status:** aplicação e banco não iniciados nem verificados.
-- **URL/porta:** `http://localhost:8080` (porta padrão do Spring Boot; suposição, pois não há porta configurada no arquivo consultado).
-- **Verificação:** não há endpoint de health check configurado no projeto. Após a inicialização, confira os logs e teste `POST /login/signup` e `POST /login/signin` com dados de teste. Os casos por CA não podem ser especificados enquanto Q-1 e Q-2 estiverem pendentes.
+- **Comando para o Dev:** `bash ./mvnw spring-boot:run` (Linux/macOS); no Windows, `mvnw.cmd spring-boot:run`.
+- **Status:** aplicação não iniciada nesta etapa; não há arquivo Compose no inventário fornecido. O ambiente precisa ter Java 17, Maven Wrapper funcional e MySQL acessível em `localhost:3306`, com o banco `UserDatabase` configurado conforme `application.properties`.
+- **URL e porta:** `http://localhost:8080` (porta padrão Spring Boot; não há porta customizada identificada).
+- **Como conferir:** não há endpoint de health check configurado ou dependência Actuator identificada. Após iniciar, conferir `POST /login/signup`, `POST /login/signin`, `GET /login/{email}` e `POST /login/authorities`. Para validar os CA, ainda faltam os critérios de Q-1 e os casos de referência de Q-2.
+- Para parar a aplicação, interromper o processo no terminal.
 
 ## Riscos e pontos de revisão
 
-- Q-1 e Q-2 seguem sem respostas aprovadas. T-01, T-03 e T-04 não podem ser concluídas; conformidade hexagonal/SOLID e preservação comportamental permanecem sem validação.
-- Q-3 permanece pendente; o contexto de dados pessoais e eventuais restrições regulatórias não foi confirmado.
-- Revise `architecture.md` para garantir que fatos confirmados estejam distintos das propostas e que não haja declaração de conformidade ou equivalência comportamental.
+- Q-1 e Q-2 continuam pendentes; não é possível implementar T-03 a T-06 nem verificar os critérios de aceite sem essas respostas.
+- T-01 e T-07 incluem alterações em `architecture.md`, mas documentação está fora desta fase.
+- `application.properties` configura `spring.jpa.hibernate.ddl-auto=create`; execute testes somente contra banco descartável, pois o esquema pode ser recriado.
+- Q-3 permanece sem resposta; impactos relativos a dados pessoais e regulação não foram avaliados.
+- Nenhuma alteração de código foi validada nesta etapa; os comandos acima são instruções para execução após a implementação.

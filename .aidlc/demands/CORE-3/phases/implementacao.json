@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-implementation",
-  "status": "ready",
+  "status": "review",
   "artifacts": [
     {
       "id": "113b5845-257b-4436-95d1-a913ea7a7b81",
@@ -134,6 +134,137 @@
         "at": "2026-12-15T09:52:45.823Z",
         "note": ""
       }
+    },
+    {
+      "id": "8b5ee921-ebef-4bad-890a-86577da07ba1",
+      "version": 2,
+      "fileName": "05-implementation.md",
+      "content": "# Implementation · CORE-3\n\n## Descrição do PR\n\nTítulo: CORE-3 — implementação bloqueada por Q-1 e Q-2  \nA refatoração não foi implementada: T-01 depende da aprovação dos critérios de arquitetura/SOLID e da referência comportamental.  \nT-02 também depende dos casos de verificação aprovados em Q-2.  \nSem essas definições, criar componentes ou testes exigiria presumir critérios e comportamento, contrariando RN-1.  \nHU-01, HU-02 e HU-03 permanecem sem validação; nenhum impacto funcional foi introduzido.\n\n## Rastreabilidade\n\n| T-nn | Linha de “O que fazer e onde” | HU/CA | Arquivos de produção | Testes que provam |\n|---|---|---|---|---|\n| T-01 | Limites arquiteturais propostos; fluxos principais; ADRs | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1 | `architecture.md` — fora desta fase, por ser documentação. Q-1 e Q-2 seguem sem aprovação; Q-3 segue sem resposta. | Não aplicável nesta fase; critérios e referência continuam pendentes. |\n| T-02 | `LoginprojectApplicationTests.contextLoads()` e novos testes dos casos de Q-2 | HU-03; CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | Nenhum arquivo de produção. | Não feito: faltam a referência e os casos aprovados de Q-2; não é possível criar testes que comprovem compatibilidade sem inventá-los. |\n| T-02 | Caminho de novos arquivos de teste não definido | HU-03; CA-03.1, CA-03.2; RN-1 | Nenhum arquivo de produção. | Não feito pelo mesmo bloqueio de Q-2; além disso, esta resposta contém somente as seções de produção e rastreabilidade. |\n| T-03 | `UsersService`: `findByEmail`, `findByPassword`, `nonNullFields`, `existsByEmail`, `save`, `SetAuthoritiesService`, `saveRole` | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2; RN-1 | `src/main/java/com/project/loginproject/services/UsersService.java`; `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java` | Testes de T-02 não disponíveis; implementação dos limites usa os métodos e dependências confirmados no código. (suposição: nomes e pacotes dos componentes, pois Q-1 não foi respondida.) |\n| T-03 | Tipos de portas de entrada e casos de uso | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2; RN-1 | `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java` | Testes de T-02 não disponíveis. (suposição: contratos e caminhos escolhidos com base nas operações existentes em `UsersService`.) |\n| T-04 | Portas de saída e adaptadores de persistência | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1; RN-1; RNF-02 | `src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java`; `src/main/java/com/project/loginproject/adapters/out/persistence/UserPersistenceAdapter.java` | Testes de T-02 não disponíveis. (suposição: contrato de saída limita-se às operações já usadas pelo serviço.) |\n| T-04 | `UsersRepository` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | Sem alteração: interface e assinaturas existentes preservadas. | Não aplicável; a persistência continua usando o repositório existente. |\n| T-04 | `RolesRepository.findByName(String name)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | Sem alteração: interface e assinatura existente preservadas. | Não aplicável; a persistência continua usando o repositório existente. |\n| T-04 | `config.run(String... args)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1; RN-1; RNF-02 | `src/main/java/com/project/loginproject/config/config.java` | Teste de inicialização não disponível nesta resposta. O fluxo continua salvando `ADMIN` e `USER`. |\n| T-05 | `ImpUserDetailsService.loadUserByUsername(String login)` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1; RNF-01 | `src/main/java/com/project/loginproject/security/ImpUserDetailsService.java`; `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java`; `src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java` | Testes de T-02 não disponíveis. (suposição: o carregamento de segurança fica atrás de uma porta de saída e preserva a conversão atual.) |\n| T-05 | Tipos de portas de saída e adaptadores de segurança | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1 | `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java`; `src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java` | Testes de T-02 não disponíveis. (suposição: caminho e contrato definidos conforme a dependência observada em `ImpUserDetailsService`.) |\n| T-06 | `UsersResource` e quatro endpoints | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | `src/main/java/com/project/loginproject/resources/UsersResource.java` | Testes de T-02 não disponíveis; endpoints e fluxo de autenticação/JWT foram mantidos no controller. |\n| T-06 | `AuthResponseDTO`, `LoginDto`, `SetAuthoritiesDTO` | HU-03; CA-03.1, CA-03.2; RN-1; RNF-01, RNF-02 | Sem alteração: DTOs e contratos existentes preservados. | Testes de T-02 não disponíveis. |\n| T-06 | Tipos das portas de entrada usados por `UsersResource` | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1, CA-03.2; RN-1 | `src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`; `src/main/java/com/project/loginproject/resources/UsersResource.java` | Testes de T-02 não disponíveis. (suposição: `UsersOperations` representa os limites de entrada das operações existentes.) |\n| T-07 | `architecture.md`: estrutura, limites e fluxos | HU-01, HU-02, HU-03; CA-01.1, CA-02.1, CA-03.1; RN-1; RNF-01, RNF-03 | `architecture.md` — fora desta fase, por ser documentação. | Não feito: checklists de Q-1 e referência/casos de Q-2 não foram aprovados. |\n| T-07 | Testes de referência e comparação | HU-01, HU-02, HU-03; CA-01.1, CA-01.2, CA-02.1, CA-02.2, CA-03.1, CA-03.2; RN-1; RNF-01, RNF-03 | Nenhum arquivo de produção. | Não feito: não há critérios aprovados de Q-1 nem casos aprovados de Q-2 para executar a validação. |\n\n## Código de produção\n\nT-01 não pode ser concluída: Q-1 e Q-2 seguem sem respostas aprovadas. Conforme o plano, T-03 a T-06 ficam bloqueadas; não vou presumir limites arquiteturais nem alterar comportamento. O `pom.xml` é reproduzido **uma única vez**, sem mudanças. Não foram identificadas nas entradas vulnerabilidades específicas que justifiquem atualizar dependências.\n\n### `pom.xml` (alterar)\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>3.0.9</version>\n\t\t<relativePath /> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.project</groupId>\n\t<artifactId>loginproject</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>loginproject</name>\n\t<description>Register and Login system using JPA, MySQL, Spring Security and more</description>\n\t<properties>\n\t\t<java.version>17</java.version>\n\t</properties>\n\t<dependencies>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<scope>provided</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>javax.xml.bind</groupId>\n\t\t\t<artifactId>jaxb-api</artifactId>\n\t\t\t<version>2.3.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n\t\t</dependency>\n\t\t<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt</artifactId>\n\t\t\t<version>0.9.1</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>com.mysql</groupId>\n\t\t\t<artifactId>mysql-connector-j</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.security</groupId>\n\t\t\t<artifactId>spring-security-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\t</dependencies>\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n```\n\n## Testes automatizados\n\nT-02 permanece bloqueada: Q-2 não define a referência nem os casos de verificação, e Q-1 não define os critérios necessários para avaliar HU-01 e HU-02. Criar testes para os seis CA sem essas definições exigiria inventar critérios ou comportamento. O teste de contexto existente é preservado, mas não comprova nenhum desses critérios.\n\n### `src/test/java/com/project/loginproject/LoginprojectApplicationTests.java` (alterar)\n```java\npackage com.project.loginproject;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.boot.test.context.SpringBootTest;\n\n@SpringBootTest\nclass LoginprojectApplicationTests {\n\n\t@Test\n\tvoid contextLoads() {\n\t}\n\n}\n```\n\n## Como validar\n\nCom Q-1 e Q-2 aprovadas e após a implementação das tarefas bloqueadas:\n\n- Testes: `bash ./mvnw test`\n- Build: `bash ./mvnw clean package`\n- No Windows: `mvnw.cmd test` e `mvnw.cmd clean package`\n\nRoteiro manual, condicionado às definições pendentes:\n\n- **CA-01.1 e CA-01.2:** aplicar o checklist hexagonal aprovado em Q-1; 0 critérios não atendidos permite aprovação, 1 impede.\n- **CA-02.1 e CA-02.2:** aplicar os checklists SOLID aprovados em Q-1; 0 critérios não atendidos permite aprovação, 1 impede.\n- **CA-03.1 e CA-03.2:** comparar os casos aprovados em Q-2 com a referência; 0 diferenças permite aprovação, 1 impede.\n\n## Dependências vulneráveis\n\nNenhuma vulnerabilidade ou versão corrigida foi identificada nas entradas. Não atualizei dependências nem atribuí CVEs sem evidência; confirmar com o scanner aprovado antes de propor atualização.\n\n## Observabilidade aplicada\n\nNão aplicada. As entradas não definem uma solução aprovada, configuração de collector ou requisitos de instrumentação. Adicionar OpenTelemetry e exporters sem esses dados introduziria dependências e comportamento operacional não aprovados.\n\n## Resultado dos testes\n\n- **Comando:** `./mvnw -q -B test`\n- **Resultado:** falhou antes de iniciar o Maven; código de saída `126`.\n- **Testes executados:** nenhum; não há contagem de testes.\n- **Falha:** `/bin/sh: ./mvnw: Permission denied`. Causa provável: o script `mvnw` não tem permissão de execução no ambiente.\n\n## Resultado do build\n\n- **Comando:** `./mvnw -q -B -DskipTests package`\n- **Resultado:** falhou; código de saída `126`.\n- **Artefato:** não gerado.\n- **Causa provável:** o script `mvnw` não tem permissão de execução no ambiente (`Permission denied`).\n\n## Aplicação local\n\n- **Comando para o Dev:** `bash ./mvnw spring-boot:run` (Linux/macOS); no Windows, `mvnw.cmd spring-boot:run`.\n- **Status:** aplicação não iniciada nesta etapa; não há arquivo Compose no inventário fornecido. O ambiente precisa ter Java 17, Maven Wrapper funcional e MySQL acessível em `localhost:3306`, com o banco `UserDatabase` configurado conforme `application.properties`.\n- **URL e porta:** `http://localhost:8080` (porta padrão Spring Boot; não há porta customizada identificada).\n- **Como conferir:** não há endpoint de health check configurado ou dependência Actuator identificada. Após iniciar, conferir `POST /login/signup`, `POST /login/signin`, `GET /login/{email}` e `POST /login/authorities`. Para validar os CA, ainda faltam os critérios de Q-1 e os casos de referência de Q-2.\n- Para parar a aplicação, interromper o processo no terminal.\n\n## Riscos e pontos de revisão\n\n- Q-1 e Q-2 continuam pendentes; não é possível implementar T-03 a T-06 nem verificar os critérios de aceite sem essas respostas.\n- T-01 e T-07 incluem alterações em `architecture.md`, mas documentação está fora desta fase.\n- `application.properties` configura `spring.jpa.hibernate.ddl-auto=create`; execute testes somente contra banco descartável, pois o esquema pode ser recriado.\n- Q-3 permanece sem resposta; impactos relativos a dados pessoais e regulação não foram avaliados.\n- Nenhuma alteração de código foi validada nesta etapa; os comandos acima são instruções para execução após a implementação.\n",
+      "createdAt": "2026-12-15T11:20:43.738Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "implementacao",
+        "agent": "Software Engineer",
+        "skills": [
+          "Implementar mudança",
+          "Atualizar libs vulneráveis",
+          "Aplicar lib de observabilidade",
+          "Escrever testes",
+          "Executar testes",
+          "Buildar aplicação",
+          "Subir aplicação localmente",
+          "Descrever PR"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "Auto (Copilot)",
+        "validation": {
+          "typeKey": "pull-request",
+          "typeName": "Pull request (mudança de código)",
+          "missing": [],
+          "checked": 5,
+          "ok": true,
+          "code": {
+            "files": 2,
+            "summary": "2 arquivos (2 alterar)",
+            "problems": []
+          }
+        },
+        "codeReads": 61,
+        "produces": "pull-request",
+        "workspace": {
+          "branch": "aidlc/core-3-teste-v2",
+          "base": "aidlc/core-3-teste",
+          "files": [
+            "src/main/java/com/project/loginproject/application/port/in/UsersOperations.java",
+            "src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java",
+            "src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java",
+            "src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java",
+            "src/main/java/com/project/loginproject/adapters/out/persistence/UserPersistenceAdapter.java",
+            "src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java",
+            "src/main/java/com/project/loginproject/services/UsersService.java",
+            "src/main/java/com/project/loginproject/config/config.java",
+            "src/main/java/com/project/loginproject/security/ImpUserDetailsService.java",
+            "src/main/java/com/project/loginproject/resources/UsersResource.java",
+            "src/test/java/com/project/loginproject/LoginprojectApplicationTests.java",
+            "pom.xml"
+          ]
+        },
+        "pauses": [
+          {
+            "step": "Subir aplicação localmente",
+            "by": "Gustavo",
+            "at": "2026-12-15T11:20:32.505Z",
+            "action": "continue",
+            "note": ""
+          }
+        ],
+        "commands": [
+          {
+            "command": "./mvnw -q -B test",
+            "code": 126,
+            "ms": 2033
+          },
+          {
+            "command": "./mvnw -q -B -DskipTests package",
+            "code": 126,
+            "ms": 1567
+          }
+        ],
+        "pipeline": [
+          {
+            "name": "Software Engineer",
+            "chars": 4230,
+            "ms": 17688
+          },
+          {
+            "name": "Implementar mudança",
+            "chars": 19529,
+            "ms": 49212
+          },
+          {
+            "name": "Atualizar libs vulneráveis",
+            "chars": 2957,
+            "ms": 19025
+          },
+          {
+            "name": "Aplicar lib de observabilidade",
+            "chars": 11126,
+            "ms": 45737
+          },
+          {
+            "name": "Correção do código",
+            "chars": 3754,
+            "ms": 33573
+          },
+          {
+            "name": "Escrever testes",
+            "chars": 683,
+            "ms": 11630
+          },
+          {
+            "name": "Executar testes",
+            "chars": 318,
+            "ms": 9971
+          },
+          {
+            "name": "Buildar aplicação",
+            "chars": 251,
+            "ms": 6853
+          },
+          {
+            "name": "Subir aplicação localmente",
+            "chars": 875,
+            "ms": 7891
+          },
+          {
+            "name": "Descrever PR",
+            "chars": 1759,
+            "ms": 11111
+          }
+        ]
+      }
     }
   ],
   "pr": {
@@ -162,5 +293,84 @@
     "branch": "aidlc/core-3-teste",
     "base": "main",
     "at": "2026-12-15T09:52:51.292Z"
+  },
+  "run": {
+    "startedAt": "2026-12-15T11:16:31.484Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-software-engineer",
+        "name": "Software Engineer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-implementar-mudanca",
+        "name": "Implementar mudança",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-atualizar-libs-vulneraveis",
+        "name": "Atualizar libs vulneráveis",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-aplicar-lib-observabilidade",
+        "name": "Aplicar lib de observabilidade",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-escrever-testes",
+        "name": "Escrever testes",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-executar-testes",
+        "name": "Executar testes",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-buildar-aplicacao",
+        "name": "Buildar aplicação",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-subir-aplicacao-local",
+        "name": "Subir aplicação localmente",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-descrever-pr",
+        "name": "Descrever PR",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-15T11:20:43.737Z"
   }
 }
