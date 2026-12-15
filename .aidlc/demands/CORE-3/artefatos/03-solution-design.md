@@ -2,128 +2,126 @@
 
 ## Visão geral
 
-A proposta separa as operações hoje concentradas em `UsersService` em limites explícitos de aplicação, domínio e integração, preservando `UsersResource`, os endpoints, a persistência e o comportamento observável. Atende HU-01 e HU-02; HU-03 e RN-1 limitam a mudança à refatoração estrutural, sem alterar lógica, regras ou funcionalidades. A aprovação verificável depende de Q-1 e Q-2.
+Para atender HU-01 e HU-02, a solução consolida a estrutura hexagonal já iniciada: mantém `UsersResource` como adaptador HTTP, `UsersUseCase` como caso de uso e introduz adaptadores explícitos para persistência e codificação de senha. O fluxo e os contratos existentes devem ser preservados conforme RN-1 e HU-03; a referência verificável para essa preservação segue a proposta para Q-2.
 
 ## architecture.md
 
-O `architecture.md` descreve o `loginproject` como aplicação Spring Boot com Java 17 e Maven, organizada atualmente em recursos, serviços e repositórios. Identifica `UsersResource`, `UsersService`, `UsersRepository`, `RolesRepository`, as entidades `Users` e `Role`, e componentes de segurança e JWT. As entidades combinam responsabilidades JPA e Spring Security.
+O `architecture.md` descreve o `loginproject` como uma aplicação Spring Boot com Java 17, organizada atualmente em recursos, serviços e repositórios, com persistência MySQL via Spring Data JPA e autenticação por Spring Security/JWT. Propõe separar aplicação e domínio das bordas HTTP, persistência e segurança por portas e adaptadores, preservando a lógica, as regras e as funcionalidades (HU-01, HU-02, HU-03, RN-1).
 
-O arquivo propõe separar aplicação e domínio das integrações HTTP, persistência e segurança por portas e adaptadores. Esse desenho segue os limites-alvo registrados no arquivo; não os apresenta como componentes já existentes. A proposta mantém endpoints, integrações e comportamento como limites de compatibilidade, conforme RN-1 e HU-03. A conformidade com arquitetura hexagonal e SOLID depende dos critérios ainda em aberto em Q-1; a validação da preservação depende de Q-2. O contexto de dados pessoais e regulação permanece pendente em Q-3.
+O desenho segue essa direção, mas o código consultado revela divergências que o documento deve refletir: `UsersOperations`, `UsersUseCase`, `UserPersistencePort` e `UserDetailsLookupPort` já existem. Porém, os contratos ainda expõem `Users`, `Role` e `SetAuthoritiesDTO`; `UsersUseCase` depende de Spring Security e implementa codificação BCrypt; e `UsersService` também implementa `UsersOperations`, delegando para esse port. `UsersResource` usa `UsersOperations` e mantém as rotas HTTP descritas no documento. Além disso, o `pom.xml` confirma Spring Boot 3.0.9, enquanto `architecture.md` informa 3.0.2.
 
-Para refletir a solução após a definição dos limites, o `architecture.md` deverá ser atualizado com os nomes e responsabilidades reais das portas, casos de uso e adaptadores; o fluxo principal; e a relação entre esses componentes e `UsersResource`, `UsersService`, repositórios, entidades e segurança. Também deverá registrar os critérios aprovados em Q-1 e a referência de compatibilidade definida em Q-2. A aplicação de eventuais requisitos relativos a dados pessoais ou regulação depende de Q-3.
+A atualização do documento deve distinguir os componentes existentes dos limites ainda propostos, registrar esses acoplamentos e divergências de versão, e descrever a direção de refatoração sem afirmar conformidade já alcançada. A proposta deve preservar os contratos e o comportamento observados (HU-03, RN-1); a referência de comparação segue a resposta proposta para Q-2. Os critérios arquiteturais usados como base seguem a proposta para Q-1.
 
 ## Arquitetura
 
-A proposta mantém os contratos HTTP e desloca gradualmente a coordenação das operações de `UsersService` para casos de uso isolados por portas. Portas, casos de uso e adaptadores são **componentes propostos, ainda sem classes ou nomes definidos**; seus limites finais dependem de Q-1. A preservação do comportamento depende da referência ainda pendente em Q-2 (HU-03, RN-1).
+A proposta para HU-01 e HU-02 completa os limites hexagonais já iniciados, mantendo os endpoints e a persistência observados. O código confirma `UsersOperations`, `UsersUseCase`, `UsersResource` e `ImpUserDetailsService`. Há, porém, uma divergência importante: `UsersUseCase` e `ImpUserDetailsService` importam `UserPersistencePort` e `UserDetailsLookupPort`, mas esses tipos não aparecem no repositório listado nem foram encontrados no código. Portanto, são tratados abaixo como componentes novos. A mudança deve preservar o comportamento existente conforme HU-03 e RN-1.
 
-Componentes existentes envolvidos:
-
-- `resources.UsersResource`: adaptador HTTP atual, mapeado em `/login/`; expõe `POST /login/signup`, `POST /login/signin`, `GET /login/{email}` e `POST /login/authorities`. Encaminha cadastro, consulta e alteração de autoridades a `UsersService`; autentica e emite JWT no fluxo de login.
-- `services.UsersService`: coordena operações de usuário e acessa diretamente `UsersRepository` e `RolesRepository`. É o ponto de partida para separar casos de uso e dependências por portas, sem alterar a lógica existente.
-- `repositories.UsersRepository` e `repositories.RolesRepository`: repositórios Spring Data JPA; ficam atrás de uma porta de saída proposta e de seu adaptador de persistência.
-- `entities.Users` e `entities.Role`: entidades JPA; `Users` também implementa `UserDetails` e `Role`, `GrantedAuthority`. A separação de modelos de domínio não está definida e depende de Q-1.
-- `security.WebSecurityConfig`, `security.ImpUserDetailsService`, `security.JWTAuthenticationFilter` e `security.JWTGenerator`: configuração e componentes de autenticação/JWT. Permanecem na borda; mudanças de responsabilidade devem preservar o comportamento de referência a definir em Q-2.
-- `config.config`: inicializa papéis por meio de `RolesRepository`; sua composição final depende dos limites aprovados em Q-1.
-
-O diagrama mostra a estrutura-alvo proposta, não classes já existentes. O login atualmente passa por `AuthenticationManager` e `JWTGenerator` em `UsersResource`; `JWTAuthenticationFilter` usa `ImpUserDetailsService` para carregar usuários nas requisições com token.
+- **Adaptador HTTP — `UsersResource`** (`src/main/java/com/project/loginproject/resources/UsersResource.java`): mantém `POST /login/signup`, `POST /login/signin`, `GET /login/{email}` e `POST /login/authorities`. Encaminha operações para `UsersOperations`; o fluxo de `signin` continua usando `AuthenticationManager` e `JWTGenerator`.
+- **Porta de entrada — `UsersOperations`** (`src/main/java/com/project/loginproject/application/port/in/UsersOperations.java`): contrato atual das operações de usuário. Deve deixar de expor `Users`, `Role` e `SetAuthoritiesDTO`; suas assinaturas passam a usar modelos e comandos da aplicação (suposição).
+- **Caso de uso — `UsersUseCase`** (`src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`): coordena os casos de uso. Deve depender apenas de portas da aplicação, sem imports de Spring Security ou entidades JPA. A codificação BCrypt deve ser delegada à porta de senha.
+- **Modelos propostos:** `UserAccount` (`com.project.loginproject.domain.model`; `src/main/java/com/project/loginproject/domain/model/UserAccount.java`) e `UserRole` (`com.project.loginproject.domain.model`; `src/main/java/com/project/loginproject/domain/model/UserRole.java`) representam usuário e papel sem dependências de framework.
+- **Portas de saída propostas:** `UserPersistencePort` (`com.project.loginproject.application.port.out`; `src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java`) encapsula operações de persistência; `UserDetailsLookupPort` (`com.project.loginproject.application.port.out`; `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java`) atende à busca usada na autenticação; `PasswordHashPort` (`com.project.loginproject.application.port.out`; `src/main/java/com/project/loginproject/application/port/out/PasswordHashPort.java`) encapsula a codificação de senha.
+- **Adaptadores propostos:** `JpaUserPersistenceAdapter` (`com.project.loginproject.adapters.out.persistence`; `src/main/java/com/project/loginproject/adapters/out/persistence/JpaUserPersistenceAdapter.java`) implementa as portas de persistência e busca, usando `UsersRepository` e `RolesRepository` e convertendo entre modelos e entidades; `SpringPasswordHashAdapter` (`com.project.loginproject.adapters.out.security`; `src/main/java/com/project/loginproject/adapters/out/security/SpringPasswordHashAdapter.java`) implementa `PasswordHashPort` com o codificador Spring Security.
+- **Persistência atual:** `UsersRepository` e `RolesRepository` permanecem como interfaces Spring Data JPA; `Users` e `Role` permanecem entidades da borda de persistência. `Users` mapeia `tb_user` e a associação `usuarios_roles`; `Role` mapeia `tb_role`.
+- **Segurança:** `ImpUserDetailsService` continua implementando `UserDetailsService`, consultando `UserDetailsLookupPort` e convertendo o resultado para tipos Spring Security. `WebSecurityConfig`, `JWTAuthenticationFilter` e `JWTGenerator` permanecem na borda. A configuração de inicialização `config` também deverá chamar a porta de entrada para persistir os papéis, sem acesso direto a repositórios.
+- **`UsersService`:** atualmente implementa `UsersOperations` e delega as chamadas a outra implementação desse contrato. A proposta remove-o do fluxo e mantém `UsersUseCase` como implementação única, evitando dois beans candidatos para a mesma porta (suposição).
 
 ```mermaid
-sequenceDiagram
-    participant Cliente as Cliente HTTP
-    participant Resource as UsersResource (existente)
-    participant Entrada as Porta de entrada (proposta)
-    participant CasoUso as Caso de uso (proposto; operações de UsersService)
-    participant Saida as Porta de saída (proposta)
-    participant Adaptador as Adaptador de persistência (proposto)
-    participant Repo as UsersRepository / RolesRepository (existentes)
-    participant DB as MySQL
-    participant Security as Spring Security / JWT (existentes)
+flowchart LR
+    Client["Cliente HTTP"]
+    Resource["UsersResource<br/>POST /login/signup<br/>POST /login/signin<br/>GET /login/{email}<br/>POST /login/authorities"]
+    InPort["UsersOperations"]
+    UseCase["UsersUseCase"]
+    Domain["UserAccount / UserRole"]
+    PersistencePort["UserPersistencePort"]
+    LookupPort["UserDetailsLookupPort"]
+    HashPort["PasswordHashPort"]
+    JpaAdapter["JpaUserPersistenceAdapter"]
+    HashAdapter["SpringPasswordHashAdapter"]
+    Repositories["UsersRepository<br/>RolesRepository"]
+    Entities["Users / Role"]
+    DB["MySQL"]
+    Auth["AuthenticationManager<br/>ImpUserDetailsService<br/>WebSecurityConfig"]
+    JWT["JWTGenerator<br/>JWTAuthenticationFilter"]
 
-    Cliente->>Resource: Requisição aos endpoints atuais
-    Resource->>Entrada: Encaminha operação
-    Entrada->>CasoUso: Invoca caso de uso
-    CasoUso->>Saida: Solicita acesso a dados
-    Saida->>Adaptador: Chamada interna
-    Adaptador->>Repo: Operação Spring Data JPA
-    Repo->>DB: Consulta ou gravação
-    DB-->>CasoUso: Resultado pela cadeia de persistência
-    CasoUso-->>Resource: Resultado da operação
-    Resource-->>Cliente: Resposta HTTP atual
-
-    Cliente->>Resource: POST /login/signin
-    Resource->>Security: Autenticação via AuthenticationManager
-    Security-->>Resource: Resultado da autenticação
-    Resource->>Security: JWTGenerator gera token
-    Resource-->>Cliente: AuthResponseDTO atual
-
-    Security->>Security: JWTAuthenticationFilter processa token
-    Security->>Security: ImpUserDetailsService carrega usuário
-    Security->>Repo: Consulta usuário e autoridades
+    Client --> Resource
+    Resource --> InPort --> UseCase
+    UseCase --> Domain
+    UseCase --> PersistencePort --> JpaAdapter
+    UseCase --> HashPort --> HashAdapter
+    JpaAdapter --> Repositories --> Entities --> DB
+    Resource --> Auth
+    Auth --> LookupPort --> JpaAdapter
+    Auth --> JWT
+    Resource --> JWT
 ```
 
 ## Integrações
 
 | Origem | Destino | Protocolo | Dados | Autenticação |
 |---|---|---|---|---|
-| Cliente HTTP | `UsersResource` | HTTP/JSON | Cadastro, credenciais, consulta por e-mail e solicitação de alteração de autoridade; endpoints atuais | `POST /login/signup`, `POST /login/signin` e `POST /login/authorities` estão configurados como permitidos; `GET /login/{email}` exige autenticação conforme `WebSecurityConfig` |
-| Aplicação, via `UsersRepository` e `RolesRepository` | MySQL | Spring Data JPA | Entidades `Users` e `Role`; configuração em `application.properties` | Configuração de conexão no ambiente; credenciais não reproduzidas |
-| `ImpUserDetailsService` | `UsersRepository` | Chamada interna | Usuário e autoridades para autenticação | Contexto interno de Spring Security |
-| `UsersResource` e componentes `security` | Spring Security e `JWTGenerator` | Chamadas internas | Autenticação, emissão e validação de JWT | Credenciais do login e token bearer conforme o fluxo existente |
+| Cliente HTTP | `UsersResource` | HTTP/JSON | Cadastro, credenciais, consulta por e-mail e solicitação de alteração de autoridade; quatro rotas listadas na seção Arquitetura | `signin` autentica via `AuthenticationManager` e retorna token JWT; acesso às demais rotas segue a configuração de `WebSecurityConfig` |
+| `JpaUserPersistenceAdapter` | `UsersRepository` e `RolesRepository` | Chamada interna Spring Data JPA | Usuários e papéis mapeados para entidades JPA e persistidos no MySQL | Não se aplica à chamada interna |
+| `ImpUserDetailsService` | `UserDetailsLookupPort` | Chamada interna | Usuário e autoridades para autenticação | Integração interna com Spring Security |
+| `UsersUseCase` | `PasswordHashPort` | Chamada interna | Senha a codificar no fluxo de cadastro | Implementação proposta com codificador Spring Security |
 
 ## Aplicações impactadas
 
 | Repositório | O que muda |
 |---|---|
-| `loginproject` (repositório aberto; owner e URL de clone não informados) | Refatoração interna proposta em torno de `UsersResource`, `UsersService`, repositórios e segurança. Os endpoints e contratos externos devem permanecer compatíveis (HU-03, RN-1). |
+| `loginproject` (repositório aberto; URL de clone não informada) | Refatoração interna dos ports, caso de uso e adaptadores HTTP, persistência e segurança. Os contratos HTTP, o fluxo JWT e o esquema persistido são mantidos como limites de compatibilidade (suposição; HU-03, RN-1). |
 
-Não há outra aplicação identificada nas entradas. O contrato entre componentes é interno; não há alteração de API prevista (suposição). Como há somente um repositório impactado, a publicação é única (suposição).
+Não há outra aplicação identificada nas entradas. Não há contrato entre repositórios nem ordem de deploy entre aplicações.
 
 ## Decisões (ADR)
 
-### ADR-01 — Separar o núcleo dos adaptadores por portas
+### ADR-01 — Completar os limites hexagonais
 
-- **Contexto:** `UsersService` acessa diretamente `UsersRepository` e `RolesRepository`. HU-01 solicita arquitetura hexagonal, mas os critérios observáveis dependem de Q-1 (CA-01.1 e CA-01.2).
-- **Decisão:** Propor portas entre os casos de uso e os adaptadores HTTP, persistência e segurança. Os nomes e limites definitivos dependem dos critérios aprovados em Q-1.
-- **Alternativas consideradas:** Manter as dependências diretas atuais; ou reescrever amplamente tecnologias e contratos.
-- **Consequências:** As dependências do núcleo ficam explícitas na proposta, mas não se declara conformidade sem os critérios de Q-1. A mudança permanece limitada por RN-1.
+- **Contexto:** HU-01 solicita separação hexagonal. `UsersOperations` existe, mas expõe `Users`, `Role` e `SetAuthoritiesDTO`; `UsersUseCase` depende de tipos Spring Security e de entidades da aplicação. A implementação de `UserPersistencePort` é referenciada por `UsersUseCase`, mas não consta na lista de arquivos fornecida.
+- **Decisão:** Manter `UsersResource` e `UsersOperations` como adaptador e porta de entrada, respectivamente, e completar a separação com modelos próprios da aplicação/domínio e portas de saída para persistência e codificação de senha. As dependências de JPA e Spring Security ficam nos adaptadores de saída (suposição).
+- **Alternativas consideradas:** Manter o acoplamento atual; ou substituir amplamente as tecnologias e os contratos.
+- **Consequências:** Os limites ficam explícitos, com custo adicional de conversão entre modelos e entidades. A refatoração não altera intencionalmente lógica, regras ou funcionalidades, conforme HU-03, critério de aceite de preservação e RN-1. Os critérios de conformidade seguem a proposta de ADR-03 (suposição).
 
-### ADR-02 — Tratar o comportamento atual como limite de compatibilidade
+### ADR-02 — Preservar os contratos observáveis
 
-- **Contexto:** HU-03 e RN-1 exigem preservar lógica, regras e funcionalidades. Q-2 ainda não define a referência nem os casos de comparação (CA-03.1 e CA-03.2).
-- **Decisão:** Manter endpoints e integrações existentes como limites de compatibilidade da proposta, sem afirmar equivalência comportamental comprovada.
-- **Alternativas consideradas:** Alterar contratos durante a reorganização; ou presumir preservação sem referência aprovada.
-- **Consequências:** A preservação não pode ser verificada nem aprovada até Q-2 ser respondida.
+- **Contexto:** HU-03 e RN-1 exigem preservar comportamento. `UsersResource` confirma as rotas `POST /login/signup`, `POST /login/signin`, `GET /login/{email}` e `POST /login/authorities`. Q-2 ainda não estabelece uma referência aprovada para comparação.
+- **Decisão:** Tratar as rotas, seus contratos HTTP, o fluxo JWT e o esquema de persistência descrito em `architecture.md` como limites de compatibilidade. Como resposta proposta a Q-2 (suposição), usar o comportamento observável atual como baseline, incluindo respostas, erros, efeitos de persistência e autenticação.
+- **Alternativas consideradas:** Alterar contratos ou regras durante a refatoração; ou presumir equivalência sem uma baseline.
+- **Consequências:** A proposta limita mudanças intencionais, mas não afirma equivalência já comprovada. Se PO e TL escolherem outra referência para Q-2, essa referência substitui a baseline proposta sem ampliar o escopo de RN-1 (HU-03 e critério de aceite de preservação).
 
-### ADR-03 — Não presumir critérios de conformidade hexagonal ou SOLID
+### ADR-03 — Adotar critérios observáveis provisórios para Q-1
 
-- **Contexto:** HU-01 e HU-02 pedem conformidade, mas Q-1 mantém em aberto os critérios e a forma de validação (CA-01.1, CA-01.2, CA-02.1 e CA-02.2).
-- **Decisão:** Tratar portas, casos de uso e adaptadores como limites-alvo propostos; não declarar conformidade atual ou futura sem critérios observáveis aprovados.
-- **Alternativas consideradas:** Definir critérios sem aprovação do PO e do TL; ou declarar conformidade sem evidência.
-- **Consequências:** A avaliação verificável de HU-01 e HU-02 depende de Q-1.
+- **Contexto:** HU-01 e HU-02 solicitam conformidade hexagonal e SOLID, mas Q-1 não define critérios observáveis.
+- **Decisão:** Prosseguir com os critérios abaixo como resposta proposta a Q-1 (suposição):
+  - **Hexagonal e inversão de dependência:** `domain` e `application` não importam Spring Web, Spring Data JPA, Jakarta Persistence ou Spring Security; chamadas de persistência e codificação de senha passam por portas implementadas por adaptadores.
+  - **Responsabilidade única:** `UsersResource` trata HTTP; `UsersUseCase` coordena casos de uso; o adaptador JPA trata persistência e conversão; o adaptador de senha trata codificação.
+  - **Aberto/fechado:** uma implementação alternativa de persistência ou codificação pode ser conectada pela respectiva porta sem adicionar dependências de framework ao caso de uso.
+  - **Substituição de Liskov:** cada adaptador respeita os contratos da porta, sem alterar resultados ou erros observáveis.
+  - **Segregação de interfaces:** cada porta contém somente operações necessárias à capacidade que representa; consumidores não dependem de operações não utilizadas.
+- **Alternativas consideradas:** Adotar estes critérios provisórios; ou afirmar conformidade sem critérios verificáveis.
+- **Consequências:** HU-01 e HU-02 podem ser avaliadas contra limites concretos. Se PO e TL responderem Q-1 com critérios diferentes, ajustar os limites e a avaliação antes de declarar conformidade, mantendo HU-01, HU-02 e RN-1.
 
-### ADR-04 — Manter inicialmente as integrações existentes na borda
+### ADR-04 — Manter uma única implementação da porta de entrada
 
-- **Contexto:** `Users` e `Role` combinam responsabilidades JPA e Spring Security; `UsersResource` participa do fluxo de autenticação. Separações que alterem o comportamento contrariam RN-1 e HU-03.
-- **Decisão:** Manter inicialmente as integrações existentes encapsuladas pelos limites propostos. A eventual separação dos modelos de domínio depende dos critérios de Q-1 e da referência de comportamento de Q-2.
-- **Alternativas consideradas:** Extrair imediatamente entidades e fluxos de segurança; ou deixar essas integrações diretamente acessíveis a todos os casos de uso.
-- **Consequências:** Reduz o risco de mudança funcional, mas pode limitar o isolamento do domínio até a definição de Q-1. Não há mudança intencional de esquema ou dados persistidos (suposição derivada de RN-1).
+- **Contexto:** `UsersUseCase` e `UsersService` são anotados com `@Service` e implementam `UsersOperations`; `UsersService` recebe `UsersOperations` no construtor e delega suas operações a ela.
+- **Decisão:** Manter `UsersUseCase` como implementação de `UsersOperations` e retirar `UsersService` desse fluxo (suposição), evitando a camada de delegação redundante.
+- **Alternativas consideradas:** Manter as duas implementações e resolver a composição por configuração; ou manter `UsersService` como fachada e remover a implementação direta de `UsersUseCase`.
+- **Consequências:** A composição da porta fica explícita e evita ambiguidade ou ciclo de dependências na injeção. A remoção é interna e deve preservar o comportamento exigido por HU-03 e RN-1, sem alterar HU-01 e HU-02.
 
 ## Requisitos não funcionais
 
-- **RNF-01 — Compatibilidade comportamental:** meta de **0 diferenças** nos casos de verificação aprovados em Q-2, conforme HU-03, CA-03.1 e RN-1. A meta não pode ser validada até Q-2 ser respondida.
-- **RNF-02 — Compatibilidade HTTP e persistência:** **0 endpoints removidos ou alterados** e **0 mudanças intencionais** no esquema ou nos dados persistidos (suposição derivada de RN-1). Os contratos e o esquema de referência precisam ser confirmados para verificação.
-- **RNF-03 — Conformidade arquitetural:** **0 critérios não atendidos** no checklist de arquitetura hexagonal e de cada princípio SOLID aprovado em Q-1, conforme CA-01.1 e CA-02.1. Critérios ainda não definidos.
-- **RNF-04 — Desempenho e disponibilidade:** manter latência e disponibilidade observadas antes da mudança, sem regressão mensurável. Não há baseline, metas numéricas nem método de medição nas entradas; valores objetivos dependem de definição do time (suposição).
-- **RNF-05 — Dados pessoais e regulação:** não introduzir novos dados armazenados nem alterar retenção (suposição derivada de RN-1). Tratamento de dados pessoais e obrigações regulatórias não foram confirmados; dependem de Q-3.
+- **RNF-01 — Isolamento arquitetural:** zero dependências de Spring Web, Spring Data JPA, Jakarta Persistence ou Spring Security nos pacotes `domain` e `application`; 100% das chamadas do núcleo a persistência e codificação de senha devem atravessar ports (HU-01, HU-02; critérios propostos em Q-1).
+- **RNF-02 — Compatibilidade externa:** zero alterações intencionais nos caminhos dos quatro endpoints, nos payloads HTTP e nas tabelas/associações existentes; equivalência observável conforme a baseline proposta em Q-2 (HU-03, RN-1).
+- **RNF-03 — Dados e privacidade:** zero novos campos persistidos ou novas categorias de dados introduzidas por esta refatoração. Dados pessoais e obrigações regulatórias não estão confirmados; aplicar a resposta proposta para Q-3 sem inferir conformidade regulatória.
+- **RNF-04 — Desempenho e disponibilidade:** não há metas aprovadas de latência ou disponibilidade nas entradas. A arquitetura não deve introduzir chamadas de rede adicionais; a disponibilidade e a latência atuais são mantidas como referência, sem meta numérica inventada.
 
 ## Riscos
 
 | ID | Risco | Impacto | Probabilidade | Mitigação | Papel responsável |
 |---|---|---|---|---|---|
-| R-01 | Sem critérios observáveis aprovados em Q-1, não é possível avaliar a conformidade hexagonal e SOLID nem aprovar HU-01 e HU-02 (CA-01.1/02.1). | Alto | Alta | PO e TL definem e aprovam os critérios e a forma de validação antes de declarar conformidade. | PO e TL |
-| R-02 | Sem referência e casos definidos em Q-2, não é possível verificar a preservação exigida por RN-1 e HU-03 (CA-03.1/03.2). | Alto | Alta | PO e TL aprovam a referência de comportamento e os casos de comparação antes da avaliação. | PO e TL |
-| R-03 | `Users` e `Role` combinam responsabilidades JPA e Spring Security; separá-las pode alterar autenticação, autorização ou persistência, contrariando RN-1. | Alto | Média | Manter inicialmente essas integrações encapsuladas; considerar separação somente com critérios de Q-1 e referência de Q-2 definidos. | Software Engineer |
-| R-04 | Dados pessoais e obrigações regulatórias não foram confirmados em Q-3; controles aplicáveis podem não ser considerados. | Alto | Indeterminada | Confirmar dados, regras e obrigações aplicáveis antes de decisões que possam afetá-los. | PO |
-| R-05 | A introdução de limites e chamadas internas pode afetar latência ou disponibilidade; não há baseline informado para comparação (RNF-04). | Médio | Indeterminada | Definir baseline e comparar latência e disponibilidade antes e depois da mudança. | SRE |
-| R-06 | `config.config` inicializa papéis por meio de `RolesRepository`; mover persistência sem preservar essa integração pode afetar a inicialização da aplicação. | Alto | Média | Manter explícito o fluxo de inicialização e incluir `config.config` na definição dos limites e da composição final, conforme Q-1. | Software Engineer |
-| R-07 | `UsersResource` participa da autenticação e da emissão de JWT; transferir essas responsabilidades durante a refatoração pode alterar o fluxo ou as respostas observáveis, contrariando RN-1. | Alto | Média | Tratar os endpoints e o fluxo de autenticação atuais como limites de compatibilidade; validar contra a referência a definir em Q-2. | Software Engineer |
+| R-01 | Os critérios provisórios de Q-1 podem divergir do que PO e TL consideram conformidade para HU-01 e HU-02. | Médio | Média | Registrar os critérios propostos em ADR-03 e ajustar os limites caso a resposta a Q-1 seja diferente, antes de declarar conformidade. | PO e TL |
+| R-02 | O mapeamento entre modelos da aplicação e entidades JPA pode alterar resultados, erros ou dados, contrariando HU-03 e RN-1. | Alto | Média | Usar a baseline proposta para Q-2 e comparar respostas, erros e efeitos de persistência observáveis antes e depois da refatoração. | Software Engineer |
+| R-03 | O acoplamento atual de `UsersUseCase`, `Users` e `Role` a Spring Security pode fazer dependências de framework vazarem para o núcleo durante a refatoração. | Médio | Média | Manter codificação de senha e conversão de tipos de segurança nos adaptadores propostos; verificar os limites definidos em ADR-03. | Software Engineer |
+| R-04 | Os tipos `UserPersistencePort` e `UserDetailsLookupPort` são referenciados no desenho, mas não constam na lista de arquivos fornecida; a composição pode ficar incompleta ou falhar na compilação. | Alto | Média | Confirmar as referências no código e criar os contratos e implementações nos caminhos previstos no desenho, garantindo que os beans sejam conectados pelas portas. | Software Engineer |
+| R-05 | `UsersService` e `UsersUseCase` implementam `UsersOperations`, com risco de ambiguidade ou ciclo na injeção de dependências. | Médio | Média | Aplicar a decisão de ADR-04: manter `UsersUseCase` como implementação da porta e retirar `UsersService` desse fluxo, preservando HU-03 e RN-1. | Software Engineer |
+| R-06 | Dados pessoais ou obrigações regulatórias não foram confirmados em Q-3; a refatoração pode deixar controles relevantes fora da análise. | Médio | Baixa (suposição) | Usar a resposta proposta para Q-3 e não introduzir novos dados ou categorias de dados nesta mudança. | PO e responsável por privacidade/compliance |
