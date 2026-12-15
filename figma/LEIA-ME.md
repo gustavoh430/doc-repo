@@ -1,5 +1,17 @@
 # Figma: o que falta aplicar
 
+## 0.14.3 (planejamento 3.13) · 15/12/2026
+
+O plugin agora se chama **"AI-DLC Workbench — MVP 1 (3.13)"** (cópia em Downloads → aidlc-figma-plugin-mvp1 atualizada). Entra uma quarta linha, "PoC 0.14.3", para corrigir a fase que falhou sem voltar fases (RN-135):
+
+| Tela | O que mostra | Regra |
+|---|---|---|
+| M5b · Lifecycle | Fase "Falhou" com a skill exata na faixa, **Retomar de \<skill\>**, **Executar do início**, **Com orientação…** e **Ver o log completo**; no detalhamento, anteriores "Concluído", a skill "Falhou" e as seguintes "Não rodou" | RN-135 |
+| M5c · Diálogo e chat | Campo de orientação sem limite, seletor "Retomar de… / Do início" e o atalho do chat `/executar CORE-3 implementacao -- …` | RN-135 |
+| M5d · Editor | Documento "Log da falha" não salvo: onde, causa, retomar, todos os problemas, comandos, diagnóstico, orientação e o log da execução | RN-135 |
+
+No FigJam entra o fluxo **7.14 · Corrigir a fase que falhou sem voltar fases**, e o 7.11 passa a apontar para ele. Testado só no simulador da API do Figma (730 nós, 7 fluxos).
+
 ## 0.14.1 (planejamento 3.11) · 15/12/2026
 
 O plugin agora se chama **"AI-DLC Workbench — MVP 1 (3.11)"** (cópia em Downloads → aidlc-figma-plugin-mvp1 atualizada). Na terceira linha entra a **M7d · Correções do tour (0.14.1)**: as duas faixas da sidebar dentro do mesmo destaque, o aviso "Tour em andamento no painel de configuração" com só **Mostrar o painel**, e o balão embaixo de **Adicionar membro** sem cobrir as linhas novas (RN-134). Na M6b, o lembrete compacto troca os botões Sair/Voltar/Próximo por **Mostrar o painel**. No FigJam, o fluxo 7.13 ganha os ramos "passo na outra tela" e "elemento desce". Testado só no simulador da API do Figma (628 nós).

@@ -1,4 +1,4 @@
-// AI-DLC Workbench — plugin local (desenvolvimento) para o Figma desktop. Planejamento 3.11 / PoC 0.14.1 · MVP 1.
+// AI-DLC Workbench — plugin local (desenvolvimento) para o Figma desktop. Planejamento 3.13 / PoC 0.14.3 · MVP 1.
 // Acrescenta, sem mexer no que já existe (rodar de novo substitui só o que este plugin criou, marcado com pluginData):
 //   - Figma Design (arquivo "AI-DLC Workbench v2 — Telas"):
 //       página 00: componente "Aviso Teams" (mensagem pessoal "PIX-201 está com você", RN-121);
@@ -6,10 +6,11 @@
 //       repositório (RN-120), M3 Cancelar demanda (RN-118) e M4 Botão em gravação (RN-119);
 //       segunda linha com M5 Fase "Falhou" e advertência (RN-122..124) e M6 Tour guiado com modo demo (RN-125..128);
 //       terceira linha com M7 Tours por funcionalidade e Ajuda (RN-129..132), M7c Tour de configuração (RN-133)
-//       e M7d Correções do tour na 0.14.1 (faixas juntas, aviso na outra tela, balão que não cobre a linha nova).
+//       e M7d Correções do tour na 0.14.1 (faixas juntas, aviso na outra tela, balão que não cobre a linha nova);
+//       quarta linha com M5b Corrigir a fase que falhou (0.14.3, RN-135): skill exata, Retomar, orientação e log completo.
 //   - FigJam ("AI-DLC Workbench v2 — Fluxos"): fluxos 7.8 (aviso no Teams), 7.9 (definições do repositório)
 //       7.10 (cancelar demanda), 7.11 (falha, atenção e volta), 7.12 (tour com modo demo) e 7.13 (tours por
-//       funcionalidade e Ajuda), com o texto do planejamento.
+//       funcionalidade e Ajuda) e 7.14 (corrigir a fase que falhou sem voltar fases), com o texto do planejamento.
 
 const TAG = 'aidlc-v36';
 
@@ -78,11 +79,30 @@ const FLOWS = [
   S --> O{"Fase marcada 'Pode seguir mesmo se falhar'?"}
   O -- "sim" --> P["Falhou (marcada); o estágio fecha"]
   O -- "não" --> Q{"Causa código e falha-volta-para?"}
-  Q -- "não" --> X["Fase 'Falhou'; próximo estágio bloqueado; Executar de novo leva o log"]
+  Q -- "não" --> X["Fase 'Falhou'; próximo estágio bloqueado; Retomar ou Executar de novo leva o log (7.14)"]
   Q -- "sim" --> L{"Já voltou 3 vezes por este item?"}
   L -- "sim" --> X
   L -- "não" --> V["Volta para a fase indicada; seguintes bloqueadas; 'Falha a corrigir'"]
   V --> T["Aviso no Teams para quem executa (RN-121)"]`,
+  },
+  {
+    title: '7.14 · Corrigir a fase que falhou sem voltar fases (RN-135)',
+    src: `flowchart LR
+  A["Passo falha: sinal, comando ou erro ao aplicar"] --> B["Tela mostra o agente ou a skill exata; anteriores Concluído, seguintes Não rodou"]
+  B --> C{"Erro antes do 1º passo, volta para outra fase, por aplicação ou rascunho > 250 KB?"}
+  C -- "não" --> D["Guarda ponto de retomada: rascunho antes do passo, arquivos gravados, sinais e pausas"]
+  C -- "sim" --> E["Sem ponto: a próxima execução começa do início"]
+  D --> F{"Quem executa escolhe (sidebar, aviso ou chat /executar)"}
+  E --> F
+  F -- "Retomar de <passo>" --> G["Roda só dali em diante"]
+  F -- "Executar do início" --> H["Descarta o ponto; agente e todas as skills"]
+  F -- "Com orientação… (sem limite)" --> I["Texto inteiro no prompt: 'Orientação de quem executou de novo'"]
+  I --> G
+  I --> H
+  G --> J["Relatório da falha com todos os problemas vai junto"]
+  H --> J
+  J --> K["Em revisão (a orientação e o passo retomado ficam na proveniência)"]
+  B --> L["Ver o log completo: motivo, problemas, comandos, diagnóstico, orientação e log da execução"]`,
   },
   {
     title: '7.12 · Tour guiado com modo demo (RN-125 a RN-128)',
@@ -665,6 +685,57 @@ async function buildMvp1() {
     caption('M7d · 0.14.1 — faixas juntas no destaque; na outra tela só "Mostrar o painel"; a tela rola e o balão segue embaixo (no passo Equipe, fica acima)', x, Y3, 400);
     made.push(f);
   }
+  // ---- quarta linha: 0.14.3 (corrigir a fase que falhou sem voltar fases)
+  const Y4 = bottomOf(page) + 240;
+  const header4 = tag(T('PoC 0.14.3 (planejamento 3.13) — M5b corrigir a fase que falhou sem voltar fases', { size: 20, w: 'SemiBold', c: 'fgMuted' }));
+  page.appendChild(header4); header4.x = 0; header4.y = Y4 - 120;
+  { // M5b · Falhou numa skill, com Retomar
+    const f = frame('M5b Lifecycle — Retomar do passo que falhou (0.14.3)', 0, Y4, 380);
+    put(f, T('CORE-3 · Observabilidade no serviço de pagamentos', { size: 14, w: 'SemiBold' }), true);
+    const im = card({ gap: 8, name: 'Fase · Implementação (Falhou numa skill)' }); put(f, im, true);
+    status(im, 'Implementação|⊗ Falhou', RED);
+    const band = card({ gap: 0, pad: 8, name: 'Faixa da falha (com a skill exata)' }); tone(band, RED_SOFT, RED); put(im, band, true);
+    say(band, 'Falhou (skill Aplicar lib de observabilidade): não pôde aplicar as mudanças no repositório: 4 problemas. O próximo estágio só é liberado depois que ela passar. Dá para retomar de Aplicar lib de observabilidade: os passos anteriores ficam como estavam.', { size: 11, hex: RED });
+    await actions(im, [['Retomar de Aplicar lib de observabilidade', 'Primary'], ['Executar do início', 'Secondary']]);
+    await actions(im, [['Com orientação…', 'Ghost'], ['Ver o log completo', 'Ghost'], ['Agente da fase', 'Ghost']]);
+    const steps = card({ gap: 2, pad: 8, fill: 'bg', name: 'Detalhamento da execução' }); put(im, steps, true);
+    for (const [n, st, c] of [['Software Engineer · agente', 'Concluído 100%', null], ['Implementar mudança', 'Concluído 100%', null], ['Aplicar lib de observabilidade', 'Falhou', RED], ['Escrever testes', 'Não rodou', '#94A3B8'], ['Validar build', 'Não rodou', '#94A3B8']]) {
+      const r = hrow(steps, 8); put(r, T(n, { size: 11, mono: true, c: 'fgMuted' }), true); r.appendChild(c ? TX(st, { size: 11, w: 'Medium', hex: c }) : T(st, { size: 11, c: 'accent' }));
+    }
+    say(steps, 'Parou em 42s: o passo marcado "Falhou" é onde a execução parou; os seguintes não rodaram.', { size: 11, hex: '#94A3B8' });
+    caption('M5b · Sidebar → Lifecycle — a skill exata, Retomar (só dali em diante), Executar do início, Com orientação e Ver o log completo (RN-135)', 0, Y4, 380);
+    made.push(f);
+  }
+  { // M5c · Diálogo Com orientação
+    const x = 460;
+    const f = frame('M5c Diálogo — Executar de novo com orientação', x, Y4, 380);
+    const dlg = card({ gap: 8, stroke: 'borderStrong', r: 8, name: 'Diálogo · Executar Implementação de novo' }); put(f, dlg, true);
+    put(dlg, T('Executar Implementação de novo', { size: 14, w: 'SemiBold' }), true);
+    put(dlg, T('Orientação para o agente', { size: 12, w: 'Medium' }), true);
+    const ta = card({ gap: 2, pad: 8, fill: 'bg', stroke: 'border', name: 'Campo · sem limite de tamanho' }); put(dlg, ta, true);
+    for (const t of ['Use o pacote io.micrometer já declarado no pom;', 'não crie OtelConfig.java de novo, ele já existe;', 'rode ./mvnw -q -B test antes de terminar.'])
+      put(ta, T(t, { size: 11 }), true);
+    put(dlg, T('Escreva como num pedido ao agente: o que corrigir, o que evitar, qual comando usar. O texto vai inteiro, junto com o log da falha.', { size: 11, c: 'fgMuted' }), true);
+    put(dlg, T('Por onde começar', { size: 12, w: 'Medium' }), true);
+    const sel = card({ gap: 0, pad: 8, fill: 'bg', stroke: 'border', name: 'Seletor' }); put(dlg, sel, true);
+    put(sel, T('Retomar de Aplicar lib de observabilidade  ▾', { size: 11 }), true);
+    await actions(dlg, [['Cancelar', 'Secondary'], ['Executar', 'Primary']]);
+    const chat = card({ gap: 4, name: 'No chat' }); put(f, chat, true);
+    put(chat, T('No chat @aidlc', { size: 12, w: 'SemiBold' }), true);
+    put(chat, T('/executar CORE-3 implementacao -- use o pacote io.micrometer…', { size: 11, mono: true, c: 'fgMuted' }), true);
+    put(chat, T('A fase que falhou é aceita; retoma se houver ponto de retomada ("do início" recomeça).', { size: 11, c: 'fgMuted' }), true);
+    caption('M5c · Sidebar e chat — orientação sem limite que vai inteira para o modelo (RN-135)', x, Y4, 380);
+    made.push(f);
+  }
+  { // M5d · Log completo
+    const x = 920;
+    const f = frame('M5d Editor — Log da falha (documento não salvo)', x, Y4, 460);
+    put(f, T('# Log da falha · CORE-3 · Implementação', { size: 13, w: 'SemiBold', mono: true }), true);
+    for (const t of ['- Quando: 15/12/2026, 10:42', '- Onde: skill Aplicar lib de observabilidade', '- Causa: execução', '- Retomar: disponível a partir de Aplicar lib de observabilidade (passo 3)', '', '## O que falhou', '"Aplicar lib de observabilidade" não pôde aplicar as mudanças…', '', '## Problemas encontrados', '- src/main/…/OtelConfig.java: marcado como remover, mas não existe', '- … (todos, não só os 3 primeiros)', '', '## Comandos · ## Diagnóstico do passo · ## Orientação usada', '', '## Log da execução', '[10:41:58] CORE-3 · Implementação · passo 3: Aplicar lib… → modelo…', '[10:42:31] falhou (skill Aplicar lib de observabilidade): …'])
+      put(f, T(t || ' ', { size: 11, mono: true, c: t.startsWith('#') ? 'fg' : 'fgMuted' }), true);
+    caption('M5d · Ver o log completo — abre no editor; até 100 KB do log da execução (RN-135)', x, Y4, 460);
+    made.push(f);
+  }
   return { made: made.concat([c]) };
 }
 
@@ -679,7 +750,7 @@ if (typeof figma !== 'undefined' && typeof module === 'undefined') {
       else {
         const r = await buildMvp1();
         figma.viewport.scrollAndZoomIntoView(r.made);
-        msg = 'Componente "Aviso Teams" na página 00 e telas M1–M7 na página de telas.';
+        msg = 'Componente "Aviso Teams" na página 00 e telas M1–M7 e M5b–M5d na página de telas.';
       }
       figma.closePlugin(msg);
     } catch (err) {
