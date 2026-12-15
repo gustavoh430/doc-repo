@@ -2,11 +2,11 @@
 
 ## Descrição do PR
 
-Título: Completa os limites hexagonais do loginproject  
-Implementa modelos de núcleo, portas de entrada e saída e adaptadores para persistência e codificação de senha (HU-01, HU-02; ADR-01, ADR-03).  
-Adapta o caso de uso, os endpoints, a autenticação e a inicialização de papéis para usar esses contratos, buscando preservar o comportamento existente (HU-03, RN-1; ADR-02).  
-Remove a implementação delegadora redundante (ADR-04).  
-Os testes unitários não dependem de MySQL; não foi possível confirmar equivalência com uma baseline executada.
+Título: Completa a separação hexagonal e a observabilidade do loginproject  
+Implementa modelos, portas e adaptadores para separar aplicação e domínio das bordas de persistência, segurança e HTTP (HU-01, HU-02; ADR-01, ADR-03).  
+Adapta os fluxos existentes e remove a implementação delegadora redundante, buscando preservar contratos e comportamento (HU-03, RN-1; ADR-02, ADR-04).  
+Inclui testes de compatibilidade e limites arquiteturais, além de instrumentação de operações com logs, métricas, traces e ID de correlação.  
+A equivalência com uma baseline anterior não foi comprovada.
 
 ## Rastreabilidade
 
@@ -1499,10 +1499,22 @@ class LoginprojectApplicationTests {
 
 ## Como validar
 
-- Build: `./mvnw -DskipTests compile`
-- Testes: `./mvnw -q -B test`
-- Testes direcionados: `./mvnw -Dtest=UserAccountTests,UserRoleTests,UsersUseCaseCompatibilityTests,UsersResourceCompatibilityTests,JpaUserPersistenceAdapterTests,SpringPasswordHashAdapterTests,ImpUserDetailsServiceTests,ConfigTests,ArchitectureBoundaryTests,LoginprojectApplicationTests test`
-- Roteiro por T: execute os testes acima; confira os nomes T-02 a T-11 nos `@DisplayName`. T-01 exige comparação com uma baseline executada antes da refatoração, ainda indisponível. A validação manual HTTP e do banco requer MySQL de teste acessível e uma aplicação iniciada localmente; não foi executada.
+Com Java 17 e acesso ao Maven Wrapper:
+
+```bash
+sh ./mvnw -DskipTests compile
+sh ./mvnw -q -B test
+sh ./mvnw -q -B -DskipTests package
+```
+
+O uso de `sh` contorna a falta de permissão de execução reportada para `mvnw`. A configuração atual também requer MySQL acessível para iniciar a aplicação.
+
+Não foram fornecidos critérios de aceite (CA) aprovados. Roteiro manual, como verificação provisória dos fluxos descritos em ADR-02:
+1. Iniciar a aplicação com um MySQL de teste e conferir `POST /login/signup`, incluindo resposta de sucesso e e-mail já cadastrado.
+2. Conferir `POST /login/signin` após o cadastro e verificar a resposta com token JWT.
+3. Conferir `GET /login/{email}` e a resposta do usuário.
+4. Conferir `POST /login/authorities` e a alteração de autoridade.
+5. Verificar o cabeçalho `X-Correlation-ID` e os logs de operação; a exportação de métricas e traces depende de agente ou SDK configurado.
 
 ## Dependências vulneráveis
 
@@ -2165,18 +2177,32 @@ public class UsersResource {
 
 ## Resultado dos testes
 
-- `./mvnw -q -B test`: não executou; o sistema negou permissão ao arquivo `mvnw` (código 126). Nenhum teste foi iniciado.
-- `mvn -q -B test`: não executou; `mvn` não está disponível no ambiente (código 127). Nenhum teste foi iniciado.
-- **Resultado:** não foi possível determinar a quantidade de testes nem avaliar falhas de código.
+- Comando: `./mvnw -q -B test`
+- Resultado: passou (código de saída 0).
+- Quantidade de testes: não informada pelo log em modo quieto.
+- Falhas: nenhuma reportada. O log exibiu mensagens de observabilidade e avisos do Java/Maven, sem falha de teste.
+
+## Resultado do build
+
+- **Comando:** `./mvnw -q -B -DskipTests package`
+- **Resultado:** passou (código de saída 0). Os testes não foram executados.
+- **Artefato:** `target/loginproject-0.0.1-SNAPSHOT.jar`
+- **Erros:** nenhum. O log exibiu avisos do Java/Maven sobre métodos restritos e `sun.misc.Unsafe`.
+
+## Aplicação local
+
+- **Comando:** não executado. O repositório não contém `docker-compose.yml` nem `compose.yaml`.
+- **Para iniciar:** `sh ./mvnw spring-boot:run` (ou `mvnw.cmd spring-boot:run` no Windows). O uso de `sh` contorna a falta de permissão de execução reportada para `mvnw`; o wrapper ainda pode depender de acesso à rede para resolver o Maven.
+- **Status:** aplicação não iniciada; serviços não verificados. É necessário ter MySQL acessível em `localhost:3306`, com o banco `UserDatabase`, conforme `application.properties`.
+- **URL/porta:** `http://localhost:8080` (porta padrão Spring Boot; suposição). Não há endpoint de health check configurado confirmado no código consultado.
+- **Roteiro:** com a aplicação e o MySQL disponíveis, conferir `POST /login/signup` com dados fictícios e verificar a resposta; validar também `POST /login/signin` após o cadastro. Não foi possível confirmar a aplicação localmente nesta etapa.
 
 ## Riscos e pontos de revisão
 
-- **Corrige falha de passo de testes por MySQL indisponível:** `LoginprojectApplicationTests` deixa de iniciar o contexto completo dependente do banco e passa a testar a implementação da porta sem conexão externa. Isso evita esse bloqueio no teste, mas não comprova inicialização Spring nem substitui um teste de contexto com banco descartável.
-- A falha reportada posteriormente de resolução de Spring Boot 3.0.15 não corresponde ao `pom.xml` lido: ele declara 3.0.9. O `pom.xml` não foi alterado; não há evidência suficiente para atualizar dependências vulneráveis ou afirmar CVEs corrigidos.
-- T-01 não pode obter observações reais do comportamento anterior nesta fase: o artefato contém apenas o código atual, sem resultados de execução anterior. Os testes marcados T-01 caracterizam os comportamentos inferidos do código, como suposição; a baseline de respostas, erros e efeitos deve ser revisada.
-- **Corrige falha de passo de testes por token `java` isolado:** os arquivos de teste apresentados começam com declarações Java válidas.
-- Os DTOs e o conteúdo JSON da consulta foram definidos por suposição a partir dos campos disponíveis em `Users` e `Role`. A equivalência completa dos campos serializados pela entidade, inclusive propriedades de `UserDetails`, não foi comprovada.
-- A implementação preserva a sequência observada no caso de uso, inclusive a busca por senha, o tratamento de nulos e o salvamento de papéis. A busca por papel inexistente e a consulta de usuário inexistente durante autenticação merecem revisão por dependerem do comportamento atual de nulos.
-- Não foram adicionadas métricas, traces ou logs de observabilidade: não há especificação de observabilidade nem biblioteca existente confirmada nas entradas.
-- Q-1 e Q-2 seguem abertas; critérios de ADR-03 e baseline de ADR-02 são suposições. Nenhum CA aprovado foi fornecido.
-- Resultado de build e testes: não executado neste ambiente.
+- **Corrige falha de Executar testes:** os arquivos `LoginprojectApplicationTests.java` e `ArchitectureBoundaryTests.java` lidos começam com declarações `package` válidas, sem o token `java` isolado apontado no diagnóstico anterior.
+- A execução mais recente reportada não pôde ser concluída por falta de permissão no wrapper; outro diagnóstico mencionou o parent 3.0.15, mas o `pom.xml` lido declara 3.0.13. Build e testes devem ser confirmados no ambiente do PR.
+- T-01 não pôde registrar uma baseline executada antes da refatoração. Os testes caracterizam comportamentos inferidos do código (suposição); revisar respostas, erros e efeitos observáveis conforme ADR-02.
+- Os critérios de arquitetura e a baseline seguem propostas para Q-1 e Q-2 (suposição). Não há CA aprovados.
+- A compatibilidade exata dos payloads, inclusive propriedades serializadas na resposta da consulta, não foi comprovada por comparação HTTP com a versão anterior.
+- A configuração de observabilidade usa a API OpenTelemetry, mas não há exportador configurado nesta mudança; métricas e traces dependem de agente ou SDK no ambiente.
+- A inicialização da aplicação com MySQL não foi confirmada nesta execução.
