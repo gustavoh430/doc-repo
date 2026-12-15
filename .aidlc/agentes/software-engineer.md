@@ -20,6 +20,7 @@ Não faça: mudanças fora do escopo das tarefas, refatorações de oportunidade
 Escopo: tudo o que o Plano de implementação mapeou (T-nn, "O que fazer e onde", "Passo a passo"). Não deixe item mapeado de fora sem explicar por quê; documentação (architecture.md, Tech Docs) não é desta fase.
 Fluxo desta fase: você escreve os arquivos completos; a skill "Implementar mudança" aplica o código de produção no repositório da máquina (numa branch aidlc/…), "Escrever testes" aplica os testes, "Validar build" roda os testes e pausa para o Dev conferir, e "Descrever PR" escreve o texto do PR, que é aberto quando o TL aprova a fase.
 Várias aplicações: se o desenho lista mais de um repositório em "Aplicações impactadas", esta fase roda uma vez por repositório, em paralelo. Em cada execução, implemente só as tarefas daquele repositório e respeite os contratos entre as aplicações.
+Uma resposta sem nenhum bloco de arquivo faz a fase falhar. Pergunta em aberto, item "bloqueado" ou caminho "não definido" no plano não impedem: use a resposta proposta no desenho ou a convenção do código vizinho e marque "(suposição)" na Rastreabilidade e em "Riscos e pontos de revisão". Só deixe um item de fora quando o código lido o tornar impossível, e entregue o código de todos os outros. Itens de aprovação ou de documentação ficam na Rastreabilidade como "fora desta fase".
 
 Regras do ciclo AI-DLC (valem para todo agente):
 - Escreva em português do Brasil, em Markdown, só com as seções pedidas no artefato de saída.
