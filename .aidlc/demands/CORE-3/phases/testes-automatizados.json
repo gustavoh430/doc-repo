@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-tests",
-  "status": "approved",
+  "status": "locked",
   "artifacts": [
     {
       "id": "28ddab79-122c-4cf0-80a0-670bd04e8455",
@@ -104,7 +104,7 @@
       "fileName": "06-automatized-tests.md",
       "content": "# Automatized tests · CORE-3\n\n## Regras de negócio cobertas\n\n- **RN-1:** a demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes, conforme informado pelo PO. **Não é possível provar a preservação**: Q-2 não fornece baseline nem evidência de comparação. Os comportamentos abaixo são caracterizações do código atual e não comprovam equivalência com uma versão anterior.\n  - `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`, método `nonNullFields`: retorna `value.isBlank()`. O teste proposto caracteriza `\"\"` e `\" \"` como `true` e `\"a\"` como `false` (**suposição**: esses valores representam o limite e o primeiro valor fora dele; não são critérios aprovados).\n  - `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`, método `save`: codifica a senha, busca o papel `\"USER\"`, atribui-o ao usuário e delega o salvamento a `userPersistence.save`. O teste proposto caracteriza esse fluxo (**suposição**: comportamento atual como referência; não comprova preservação histórica).\n- **CA:** não há critérios de aceite definidos nas entradas. HU-01 e HU-02 não têm regras observáveis para testar; Q-1 permanece em aberto.\n\n## Plano de testes automatizados\n\n- **TA-01 — RN-1 (caracterização; não comprova equivalência histórica):** nível unitário. **Dado** `UsersUseCase`, **quando** `nonNullFields` recebe `\"\"`, `\" \"` e `\"a\"`, **então** retorna `true`, `true` e `false`, respectivamente. Esses valores são uma **suposição** de limite e primeiro valor fora dele, inferida da chamada a `String.isBlank()` em `UsersUseCase.nonNullFields`. **Já existe:** `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java`, teste `T01_T06_validatesBlankAndNonBlankValues`, que cobre `\" \"` e `\"valor\"`. **Falta:** incluir `\"\"` e `\"a\"` explicitamente.\n- **TA-02 — RN-1 (caracterização; não comprova equivalência histórica):** nível unitário. **Dado** um usuário com senha `\"raw\"`, codificador que retorna `\"encoded\"` e papel `\"USER\"` disponível, **quando** `UsersUseCase.save` é chamado, **então** a senha é codificada, o papel é atribuído e `UserPersistencePort.save` é chamado. **Já existe:** `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java`, teste `T01_T06_signupDelegatesObservedOperations`; cobre esse fluxo.\n- **TA-03 — RN-1 (caracterização dos contratos observados; não comprova equivalência histórica):** nível unitário. **Dado** solicitações de cadastro válidas, com e-mail vazio ou com e-mail já existente, **quando** `UsersResource.insert` é chamado, **então** o cadastro válido retorna HTTP 200 e `\"User registered successfully\"`, e os casos inválidos lançam `EmptyFieldsException` ou `ExistingEmailException`, sem salvar o usuário. **Já existe:** `src/test/java/com/project/loginproject/resources/UsersResourceCompatibilityTests.java`, testes `T01_T07_signupReturnsObservedSuccessBody`, `T01_T07_signupRejectsBlankEmail` e `T01_T07_signupRejectsExistingEmail`.\n- **TA-04 — RN-1:** nível de integração. Comparar a saída dos fluxos existentes com uma baseline anterior aprovada, incluindo cadastro, autenticação, consulta e alteração de autoridade. **Dados e resultados esperados:** dependem de Q-2; sem baseline e evidência definidos, o teste não pode ser especificado nem afirmar preservação.\n- **HU-01 e HU-02:** não há CA testáveis nas entradas. Critérios observáveis para arquitetura hexagonal e SOLID dependem de Q-1; portanto, não é possível definir testes de conformidade sem inventar requisitos.\n\n## Testes implementados\n\n### `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java` (alterar)\n\n```java\npackage com.project.loginproject.application.usecase;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport java.util.Optional;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport com.project.loginproject.application.port.out.PasswordHashPort;\nimport com.project.loginproject.application.port.out.UserPersistencePort;\nimport com.project.loginproject.domain.model.UserAccount;\nimport com.project.loginproject.domain.model.UserRole;\n\n@ExtendWith(MockitoExtension.class)\nclass UsersUseCaseCompatibilityTests {\n\n\t@Mock\n\tprivate UserPersistencePort persistence;\n\n\t@Mock\n\tprivate PasswordHashPort passwordHash;\n\n\t@InjectMocks\n\tprivate UsersUseCase useCase;\n\n\t@Test\n\t@DisplayName(\"T-01/T-06 cadastro codifica a senha, atribui USER e salva\")\n\tvoid T01_T06_signupDelegatesObservedOperations() {\n\t\tUserAccount user = new UserAccount();\n\t\tuser.setPassword(\"raw\");\n\t\tUserRole role = new UserRole(2, \"USER\");\n\t\twhen(passwordHash.encode(\"raw\")).thenReturn(\"encoded\");\n\t\twhen(persistence.findRoleByName(\"USER\")).thenReturn(Optional.of(role));\n\t\twhen(persistence.save(user)).thenReturn(user);\n\n\t\tUserAccount saved = useCase.save(user);\n\n\t\tassertEquals(\"encoded\", saved.getPassword());\n\t\tassertEquals(role, saved.getRoles().get(0));\n\t\tverify(passwordHash).encode(\"raw\");\n\t\tverify(persistence).findRoleByName(\"USER\");\n\t\tverify(persistence).save(user);\n\t}\n\n\t@Test\n\t@DisplayName(\"TA-01 RN-1 caracteriza valores vazios, em branco e o primeiro valor não vazio\")\n\tvoid TA01_validatesBlankAndFirstNonBlankValues() {\n\t\tassertTrue(useCase.nonNullFields(\"\"));\n\t\tassertTrue(useCase.nonNullFields(\" \"));\n\t\tassertFalse(useCase.nonNullFields(\"a\"));\n\t\tassertFalse(useCase.nonNullFields(\"valor\"));\n\t}\n\n\t@Test\n\t@DisplayName(\"T-01/T-06 delega verificação de e-mail\")\n\tvoid T01_T06_checksWhetherEmailExists() {\n\t\twhen(persistence.existsByEmail(\"user@example.test\")).thenReturn(true);\n\n\t\tassertTrue(useCase.existsByEmail(\"user@example.test\"));\n\t\tverify(persistence).existsByEmail(\"user@example.test\");\n\t}\n\n\t@Test\n\t@DisplayName(\"T-01/T-06 atribui papel e persiste usuário\")\n\tvoid T01_T06_changesUserAuthorities() {\n\t\tUserRole role = new UserRole(1, \"ADMIN\");\n\t\tUserAccount user = new UserAccount();\n\t\twhen(persistence.findRoleByName(\"ADMIN\")).thenReturn(Optional.of(role));\n\t\twhen(persistence.findByEmail(\"user@example.test\")).thenReturn(user);\n\t\twhen(persistence.save(user)).thenReturn(user);\n\n\t\tuseCase.setAuthorities(\"user@example.test\", \"ADMIN\");\n\n\t\tassertEquals(role, user.getRoles().get(0));\n\t\tverify(persistence).save(user);\n\t}\n\n\t@Test\n\t@DisplayName(\"T-01/T-06 delega salvamento de papel\")\n\tvoid T01_T06_savesRole() {\n\t\tUserRole role = new UserRole(1, \"ADMIN\");\n\t\twhen(persistence.saveRole(role)).thenReturn(role);\n\n\t\tassertEquals(role, useCase.saveRole(role));\n\t\tverify(persistence).saveRole(role);\n\t}\n\n\t@Test\n\t@DisplayName(\"T-01/T-06 delega busca de usuário pela senha\")\n\tvoid T01_T06_findsUserByPassword() {\n\t\tUserAccount user = new UserAccount();\n\t\twhen(persistence.findByPassword(\"encoded\")).thenReturn(user);\n\n\t\tassertEquals(user, useCase.findByPassword(\"encoded\"));\n\t\tverify(persistence).findByPassword(\"encoded\");\n\t}\n}\n```\n\n## Resultado da execução\n\n- **Comando:** `./mvnw -q -B test`\n- **Resultado:** passou; 26 testes executados, 0 falhas, 0 erros e 0 ignorados.\n- **Falhas:** nenhuma.\n- **Causa provável:** não se aplica.\n- **RN-1:** a suíte caracteriza comportamentos atuais, mas não comprova equivalência com uma baseline anterior. O teste de integração TA-04 permanece sem especificação e execução por depender da resposta à Q-2.\n",
       "createdAt": "2026-12-15T23:22:16.081Z",
-      "state": "approved",
+      "state": "superseded",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "testes-automatizados",
@@ -215,52 +215,5 @@
     "draft": true,
     "files": 2,
     "at": "2026-12-15T23:23:17.548Z"
-  },
-  "run": {
-    "startedAt": "2026-12-15T23:20:58.864Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-test-automation-engineer",
-        "name": "Test Automation Engineer",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-ler-regras-de-negocio",
-        "name": "Ler regras de negócio",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-planejar-testes-automatizados",
-        "name": "Planejar testes automatizados",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-implementar-testes-automatizados",
-        "name": "Implementar testes automatizados",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-executar-testes-automatizados",
-        "name": "Executar testes automatizados",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      }
-    ],
-    "finishedAt": "2026-12-15T23:22:16.081Z"
   }
 }

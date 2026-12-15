@@ -1,5 +1,5 @@
 {
   "phaseId": "ph-delivery",
-  "status": "ready",
+  "status": "locked",
   "artifacts": []
 }
