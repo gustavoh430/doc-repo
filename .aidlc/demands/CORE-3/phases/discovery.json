@@ -1,5 +1,108 @@
 {
   "phaseId": "ph-discovery",
   "status": "ready",
-  "artifacts": []
+  "artifacts": [],
+  "conversation": {
+    "status": "open",
+    "messages": [
+      {
+        "id": "138a2748-d20a-46fe-9fb5-1d1e097f48d3",
+        "role": "agent",
+        "text": "Qual problema queremos resolver e para quem?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "8d180fe3-0166-476d-8abc-033b3e59b6ea",
+        "role": "po",
+        "text": "A aplicacao loginproject está numa arquitetura mvc. No entanto, isso foge dos padroes adotados. Por isso, precisamos atualiza-la para o padrao hexagonal. além disso, precisamos adapt[a-la para seguir o SOLID, com todas as caracteristas desse padrao.",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "d66a3368-e06d-4bd1-b228-c2972cc7e28c",
+        "role": "agent",
+        "text": "Como isso acontece hoje? Quais são as dores do processo atual?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "d573b1ed-74a1-4a9b-bebb-2be93093ef07",
+        "role": "po",
+        "text": "Hoje o padrao é mvc. Nao há portas e adaptadores que separam o nucleo da regra de negocio. Além disso, nao há separacao de responsabilidades, nao há interfaces (adaptadores) entre as classes, os pacotes nao estao organizados numa estrutura hexagonal. Por fim, os padroes de solid nao estao sendo seguidos tambem",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "fd71dbcf-1bbf-45ca-a034-c317d85629ef",
+        "role": "agent",
+        "text": "Qual resultado esperamos e como saberemos que deu certo (métricas)?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "f83f3e7b-daee-49dc-bcfa-9681cc158906",
+        "role": "po",
+        "text": "Esperamos que o pacote esteja seguindo as regras do hexagonal e do SOLID",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "7ba47565-dfc4-418b-945f-eb736f6b2b13",
+        "role": "agent",
+        "text": "Quais regras de negócio, restrições regulatórias ou prazos existem?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "cb7f834c-2e7c-467b-8447-b62857872d0c",
+        "role": "po",
+        "text": "Nao ha prazos",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "8e0dd958-8b3c-4454-8139-d6b99c249a83",
+        "role": "agent",
+        "text": "O que está fora do escopo desta demanda?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "3a5c83a4-0e0e-47e1-9115-31244f3c137c",
+        "role": "po",
+        "text": "Alteracao de lógica, regras de negócio e funcionalidades",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "b9f95571-6c7e-4c87-bd66-9392493c3377",
+        "role": "agent",
+        "text": "Quem são os usuários e stakeholders impactados?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "c1f82838-522d-4a0f-abc5-ae813a85c913",
+        "role": "po",
+        "text": "Time de TI",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "01df4f25-17ff-47b9-bba9-f415d7ffcfea",
+        "role": "agent",
+        "text": "Há dependências, riscos ou dúvidas já conhecidos?",
+        "by": "Roteiro",
+        "at": "2026-12-15T09:39:59.965Z"
+      },
+      {
+        "id": "84e401f1-2ba5-4c96-854d-be2f174a830b",
+        "role": "po",
+        "text": "Nao",
+        "by": "Gustavo",
+        "at": "2026-12-15T09:39:59.965Z"
+      }
+    ]
+  }
 }
