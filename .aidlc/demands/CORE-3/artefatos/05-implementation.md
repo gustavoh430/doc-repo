@@ -1838,9 +1838,10 @@ public class ImpUserDetailsService implements UserDetailsService {
 
 ## Resultado dos testes
 
-- `./mvnw -q -B test`: não executado; o ambiente negou a permissão de execução do wrapper (`Permission denied`).
-- `mvn -q -B test`: não executado; Maven não está disponível (`mvn: command not found`).
-- Testes executados: 0. Não foi possível determinar falhas de código ou a quantidade de testes da suíte.
+- Comando: `./mvnw -q -B test`
+- Resultado: falhou. Foram executados 31 testes: 0 falhas de asserção, 1 erro e 0 ignorados.
+- Erro: `LoginprojectApplicationTests.contextLoadsWithSingleUsersOperationsImplementation` — falha ao carregar o contexto Spring porque a conexão com MySQL foi recusada. Causa provável: banco de teste indisponível no ambiente.
+- Os demais 30 testes passaram.
 
 ## Riscos e pontos de revisão
 
