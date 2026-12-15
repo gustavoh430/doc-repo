@@ -1231,9 +1231,11 @@ Configuração: `CorrelationIdFilter` gera e propaga o ID de correlação via MD
 
 ## Resultado dos testes
 
-- `./mvnw -q -B test`: não executado; o ambiente negou permissão para executar `mvnw` (código 126).
-- `mvn -q -B test`: não executado; Maven não está instalado ou disponível no `PATH` (código 127).
-- Testes executados: 0. Não foi possível obter contagem de testes ou falhas de código.
+- Comando: `./mvnw -q -B test`
+- **Falhou:** 29 testes executados; 3 falhas, 4 erros e 0 ignorados.
+- **Falha de código/teste:** `JpaUserPersistenceAdapterTests.T14_roleOperationsConvertAndDelegate`, `JpaUserPersistenceAdapterTests.java:116` — igualdade entre instâncias de `UserRole` falhou; a causa provável é o teste comparar objetos sem igualdade por valor.
+- **Erros nos testes HTTP:** `UsersResourceCompatibilityTests.java:80, 95, 114, 126, 154 e 172` — Mockito não conseguiu criar mocks de `JWTGenerator`; a causa provável é o Byte Buddy usado pelo projeto não suportar Java 26 (suporta até Java 23). Os erros nas verificações de exceção decorrem da falha ao criar o mock.
+- A execução do wrapper foi iniciada, corrigindo o bloqueio anterior de permissão; Maven não precisou estar instalado separadamente. A suíte continua falhando.
 
 ## Riscos e pontos de revisão
 
