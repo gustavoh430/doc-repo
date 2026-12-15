@@ -1,7 +1,59 @@
 {
   "phaseId": "ph-discovery",
-  "status": "ready",
-  "artifacts": [],
+  "status": "review",
+  "artifacts": [
+    {
+      "id": "510b4230-ad7a-46e9-90f3-aa4925dd4314",
+      "version": 1,
+      "fileName": "01-discovery.md",
+      "content": "# Discovery · CORE-3\n\n## Problema\n\nO time de TI é impactado porque a aplicação `loginproject` usa MVC, o que, segundo o PO, “foge dos padrões adotados”. O PO relata que não há portas e adaptadores separando o núcleo das regras de negócio, falta separação de responsabilidades e interfaces entre classes, e os pacotes não estão organizados em estrutura hexagonal; também afirma que os princípios SOLID não estão sendo seguidos.\n\nIsso importa porque a aplicação não está alinhada aos padrões esperados pelo time. Se o problema não for resolvido, essa falta de alinhamento permanecerá; o PO não detalhou outros custos ou impactos concretos. O volume de pessoas impactadas não foi informado.\n\n## Contexto\n\n- Sistema: aplicação `loginproject`, atualmente descrita pelo PO como baseada em MVC.\n- Dados pessoais: não informado se a aplicação trata dados pessoais.\n- Restrições regulatórias: não informadas.\n- Restrição técnica: adequar a aplicação aos padrões hexagonal e SOLID, sem alterar lógica, regras de negócio ou funcionalidades.\n- Prazo: o PO informou que “não há prazos”.\n- Não há artefatos aprovados nem acesso ao código nesta fase.\n\n## Stakeholders\n\n- **Time de TI:** grupo impactado pela adequação da aplicação aos padrões esperados.\n\n## Entrevista com o PO\n\n- **Pergunta:** Qual problema queremos resolver e para quem?  \n  **Resposta do PO (Gustavo):** “A aplicacao loginproject está numa arquitetura mvc” e isso “foge dos padroes adotados”; é preciso atualizá-la para o padrão hexagonal e para seguir o SOLID.  \n  **O que muda no entendimento:** O objetivo é adequar a aplicação aos padrões hexagonal e SOLID. **Em aberto:** critérios observáveis para definir e validar essa conformidade (Q-1).\n\n- **Pergunta:** Como isso acontece hoje? Quais são as dores do processo atual?  \n  **Resposta do PO (Gustavo):** “Nao há portas e adaptadores”, falta separação de responsabilidades e interfaces entre classes, os pacotes não seguem uma estrutura hexagonal e “os padroes de solid nao estao sendo seguidos”.  \n  **O que muda no entendimento:** Essas são as lacunas atuais relatadas pelo PO. **Em aberto:** critérios para avaliar a estrutura e a conformidade pretendida (Q-1).\n\n- **Pergunta:** Qual resultado esperamos e como saberemos que deu certo (métricas)?  \n  **Resposta do PO (Gustavo):** “Esperamos que o pacote esteja seguindo as regras do hexagonal e do SOLID.”  \n  **O que muda no entendimento:** O resultado esperado é a conformidade com esses padrões; não foram definidos indicadores ou método de validação (Q-1).\n\n- **Pergunta:** Quais regras de negócio, restrições regulatórias ou prazos existem?  \n  **Resposta do PO (Gustavo):** “Nao ha prazos.”  \n  **O que muda no entendimento:** Não há prazo informado. Regras de negócio aplicáveis e restrições regulatórias não foram esclarecidas (Q-3).\n\n- **Pergunta:** O que está fora do escopo desta demanda?  \n  **Resposta do PO (Gustavo):** “Alteracao de lógica, regras de negócio e funcionalidades.”  \n  **O que muda no entendimento:** A adequação não deve alterar esses elementos. **Em aberto:** como verificar a preservação do comportamento existente (Q-2).\n\n- **Pergunta:** Quem são os usuários e stakeholders impactados?  \n  **Resposta do PO (Gustavo):** “Time de TI.”  \n  **O que muda no entendimento:** O grupo impactado informado é o time de TI.\n\n- **Pergunta:** Há dependências, riscos ou dúvidas já conhecidos?  \n  **Resposta do PO (Gustavo):** “Nao.”  \n  **O que muda no entendimento:** O PO não identificou dependências, riscos ou dúvidas conhecidos; as questões de definição e validação acima continuam em aberto (Q-1 a Q-3).\n\n## História de usuário\n\nComo integrante do time de TI, quero que a aplicação `loginproject` siga os padrões hexagonal e SOLID, para que esteja alinhada aos padrões adotados pelo time.\n\n## Critérios de aceite\n\n- **Dado** o estado atual da aplicação `loginproject`, **quando** a demanda for concluída, **então** a organização da aplicação deverá seguir o padrão hexagonal e separar o núcleo das regras de negócio por meio de portas e adaptadores, conforme solicitado pelo PO. A forma de verificar essa conformidade depende da resposta a Q-1.\n- **Dado** o estado atual da aplicação `loginproject`, **quando** a demanda for concluída, **então** a aplicação deverá seguir os princípios SOLID, conforme solicitado pelo PO. A forma de verificar todos os princípios depende da resposta a Q-1.\n- **Dado** o comportamento existente da aplicação, **quando** a adequação for realizada, **então** não deverão ser alteradas a lógica, as regras de negócio nem as funcionalidades (RN-1). A evidência de preservação depende da resposta a Q-2.\n\n## Regras de negócio\n\n- **RN-1:** A demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes, conforme informado pelo PO.\n\n## Fora de escopo\n\n- Alteração de lógica.\n- Alteração de regras de negócio.\n- Alteração de funcionalidades.\n\n## Riscos e perguntas em aberto\n\n- **Q-1 — PO e TL:** Quais critérios observáveis definem que a aplicação segue o padrão hexagonal e cada princípio SOLID, e como essa conformidade será validada? Bloqueia a definição de critérios verificáveis para a adequação.\n- **Q-2 — PO e TL:** Qual referência do comportamento atual e qual evidência serão usadas para confirmar que lógica, regras de negócio e funcionalidades não foram alteradas? Bloqueia a validação da restrição de escopo.\n- **Q-3 — PO:** A aplicação trata dados pessoais ou está sujeita a restrições regulatórias relevantes? Há regras de negócio existentes que precisam ser consideradas, sem alterá-las? Bloqueia a confirmação do contexto de dados e restrições aplicáveis.\n\n## Context\n\n- **Sistema:** aplicação `loginproject`, descrita pelo PO como atualmente baseada em MVC e a ser adequada aos padrões hexagonal e SOLID.\n- **Canais envolvidos:** não informados.\n- **Dados:** não foi informado se a aplicação trata dados pessoais; a presença de dados pessoais não está confirmada.\n- **Restrições técnicas:** a adequação não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes, conforme informado pelo PO.\n- **Restrições regulatórias:** não informadas.\n- **Prazo:** o PO informou que “não há prazos”.\n- **Dependências externas:** o PO informou que não há dependências ou riscos conhecidos.\n",
+      "createdAt": "2026-12-15T09:40:31.527Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 1,
+        "phaseKey": "discovery",
+        "agent": "Discovery Analyst",
+        "skills": [
+          "Mapear problema",
+          "Analisar contexto",
+          "Entrevistar o PO"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "Auto (Copilot)",
+        "validation": {
+          "typeKey": "discovery",
+          "typeName": "Discovery",
+          "missing": [],
+          "checked": 6,
+          "ok": true
+        },
+        "produces": "discovery",
+        "pipeline": [
+          {
+            "name": "Discovery Analyst",
+            "chars": 5070,
+            "ms": 11620
+          },
+          {
+            "name": "Mapear problema",
+            "chars": 665,
+            "ms": 2918
+          },
+          {
+            "name": "Analisar contexto",
+            "chars": 641,
+            "ms": 1926
+          },
+          {
+            "name": "Entrevistar o PO",
+            "chars": 3087,
+            "ms": 6476
+          }
+        ]
+      }
+    }
+  ],
   "conversation": {
     "status": "complete",
     "messages": [
@@ -105,5 +157,44 @@
       }
     ],
     "completedAt": "2026-12-15T09:40:04.246Z"
+  },
+  "run": {
+    "startedAt": "2026-12-15T09:40:08.329Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-discovery-analyst",
+        "name": "Discovery Analyst",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-mapear-problema",
+        "name": "Mapear problema",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-analisar-contexto",
+        "name": "Analisar contexto",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-entrevistar-po",
+        "name": "Entrevistar o PO",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-15T09:40:31.526Z"
   }
 }
