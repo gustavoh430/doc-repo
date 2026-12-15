@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-implementation",
-  "status": "ready",
+  "status": "failed",
   "artifacts": [
     {
       "id": "113b5845-257b-4436-95d1-a913ea7a7b81",
@@ -286,5 +286,29 @@
     "draft": true,
     "files": 12,
     "at": "2026-12-15T11:21:21.460Z"
-  }
+  },
+  "failure": {
+    "at": "2026-12-15T22:18:51.893Z",
+    "step": "",
+    "kind": "execucao",
+    "cause": "execucao",
+    "reason": "\"Aplicar lib de observabilidade\" não pôde aplicar as mudanças no repositório: src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java: aparece mais de uma vez; src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java: marcado como criar, mas já existe (use alterar); src/main/java/com/project/loginproject/application/port/out/UserDe",
+    "artifactId": null
+  },
+  "toFix": [
+    {
+      "id": "156afa76-2404-4064-aed7-c2282d8abb59",
+      "at": "2026-12-15T22:18:51.893Z",
+      "phaseKey": "implementacao",
+      "phaseName": "Implementation",
+      "step": "",
+      "kind": "execucao",
+      "itemKey": "",
+      "cause": "execucao",
+      "reason": "\"Aplicar lib de observabilidade\" não pôde aplicar as mudanças no repositório: src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java: aparece mais de uma vez; src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java: marcado como criar, mas já existe (use alterar); src/main/java/com/project/loginproject/application/port/out/UserDe",
+      "repo": "",
+      "commands": [],
+      "excerpt": ""
+    }
+  ]
 }
