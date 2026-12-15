@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-inception",
-  "status": "review",
+  "status": "approved",
   "artifacts": [
     {
       "id": "313afdfd-6495-4bf4-90c1-f06d85c219dd",
@@ -64,7 +64,7 @@
       "fileName": "02-inception.md",
       "content": "# Inception · CORE-3\n\n## Mapa de histórias\n\n**Épico — Adequar a aplicação `loginproject` aos padrões esperados, preservando o comportamento existente.**\n\n1. **Etapa: organizar a aplicação segundo o padrão hexagonal**\n   - **HU-01:** Organização hexagonal da aplicação.\n   - **Padrão de quebra:** por preocupação arquitetural, separada da conformidade com SOLID.\n   - **Dependência:** Q-1; os critérios observáveis ainda não foram definidos.\n\n2. **Etapa: alinhar a aplicação aos princípios SOLID**\n   - **HU-02:** Conformidade com SOLID.\n   - **Padrão de quebra:** por conjunto de princípios de qualidade, separado da organização hexagonal.\n   - **Dependência:** Q-1; os critérios observáveis para cada princípio ainda não foram definidos.\n\n3. **Etapa transversal: preservar o comportamento existente**\n   - **HU-03:** Preservação da lógica, das regras de negócio e das funcionalidades.\n   - **Padrão de quebra:** por regra de negócio, conforme RN-1.\n   - **Dependência:** Q-2; faltam a referência do comportamento atual e a evidência de comparação. Esta etapa é uma restrição transversal, não uma entrega independente confirmada.\n\n**Mínimo da primeira entrega:** não determinável com as entradas disponíveis. Q-1 impede validar fatias de conformidade, e Q-2 impede definir a validação da preservação. Portanto, nenhuma fatia pode ser marcada como mínima e testável sem esclarecimentos adicionais.\n\n## Histórias de usuário\n\n**HU-01:** Como integrante do time de TI, quero que a aplicação `loginproject` tenha organização hexagonal, para que esteja alinhada ao padrão adotado pelo time.  \n**Origem:** conversa com o PO: a aplicação deve ser atualizada para o padrão hexagonal.\n\n**HU-02:** Como integrante do time de TI, quero que a aplicação `loginproject` siga os princípios SOLID, para que esteja alinhada aos padrões adotados pelo time.  \n**Origem:** conversa com o PO: os princípios SOLID não estão sendo seguidos e devem ser adotados.\n\n## Critérios de aceite\n\nNão é possível definir critérios de aceite testáveis com as informações disponíveis. A conformidade de HU-01 e HU-02 depende dos critérios observáveis ainda em aberto em Q-1; a preservação de comportamento depende da referência e da evidência ainda em aberto em Q-2 (RN-1). Sem essas definições, não há resultados de caminho feliz, erro ou limite que possam ser especificados sem inventar requisitos.\n\n## Regras de negócio\n\n- **RN-1:** A demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes, conforme informado pelo PO.\n\n## Perguntas em aberto\n\n- **Q-1 — PO e TL:** Quais critérios observáveis definem que a aplicação segue o padrão hexagonal e cada princípio SOLID, e como essa conformidade será validada?\n- **Q-2 — PO e TL:** Qual referência do comportamento atual e qual evidência serão usadas para confirmar que lógica, regras de negócio e funcionalidades não foram alteradas?\n- **Q-3 — PO:** A aplicação trata dados pessoais ou está sujeita a restrições regulatórias relevantes? Há regras de negócio existentes que precisam ser consideradas, sem alterá-las?\n",
       "createdAt": "2026-12-15T22:08:28.064Z",
-      "state": "draft",
+      "state": "approved",
       "provenance": {
         "workflowVersion": 2,
         "phaseKey": "inception",
@@ -107,6 +107,11 @@
             "ms": 3113
           }
         ]
+      },
+      "decision": {
+        "by": "Gustavo",
+        "at": "2026-12-15T22:08:44.005Z",
+        "note": ""
       }
     }
   ],
