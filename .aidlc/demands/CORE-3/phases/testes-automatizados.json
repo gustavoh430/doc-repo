@@ -1,5 +1,144 @@
 {
   "phaseId": "ph-tests",
-  "status": "ready",
-  "artifacts": []
+  "status": "review",
+  "artifacts": [
+    {
+      "id": "28ddab79-122c-4cf0-80a0-670bd04e8455",
+      "version": 1,
+      "fileName": "06-automatized-tests.md",
+      "content": "# Automatized tests · CORE-3\n\n## Regras de negócio cobertas\n\n- **RN-1:** a demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes. **Não há implementação dessa restrição como verificação no código lido.** `UsersResource.insert`, `UsersResource.login`, `UsersResource.RequestUsers` e `UsersResource.setAuthorities`, em `src/main/java/com/project/loginproject/resources/UsersResource.java`, implementam operações existentes; `UsersUseCase.save` e `UsersUseCase.SetAuthoritiesService`, em `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`, também implementam operações, mas nenhum desses métodos compara o comportamento com uma referência aprovada. Q-2 segue pendente; RN-1 não pode ser comprovada por testes nesta fase.\n\n- **CA-01.1 e CA-01.2 — HU-01; RN-1:** os valores exatos são **0** critérios arquiteturais não atendidos e **0** diferenças para aprovação; **1** critério não atendido ou **1** diferença impede aprovação. **Não há checklist nem avaliador arquitetural no código lido.** Q-1 e Q-2 seguem pendentes; não há arquivo ou método de produção que implemente esses critérios. Não é possível provar os CA nesta fase.\n\n- **CA-02.1 e CA-02.2 — HU-02; RN-1:** os valores exatos são **0** critérios SOLID não atendidos e **0** diferenças para aprovação; **1** critério não atendido ou **1** diferença impede aprovação. **Não há checklists nem avaliador SOLID no código lido.** Q-1 e Q-2 seguem pendentes; não há arquivo ou método de produção que implemente esses critérios. Não é possível provar os CA nesta fase.\n\n- **CA-03.1 e CA-03.2 — HU-03; RN-1:** os valores exatos são **0** diferenças para aprovação e **1** diferença para impedir aprovação. `UsersResource.insert`, `UsersResource.login`, `UsersResource.RequestUsers` e `UsersResource.setAuthorities`, em `src/main/java/com/project/loginproject/resources/UsersResource.java`, são métodos de operações existentes, não comparadores de comportamento. **Não há referência nem casos aprovados de Q-2, nem método de comparação no código lido.** Não é possível provar os CA nesta fase.\n\n## Plano de testes automatizados\n\n**Estado:** TA-01 a TA-06 não podem ser implementados sem presumir critérios ou comportamento. Q-1 não define os checklists nem como avaliar arquitetura hexagonal e SOLID; Q-2 não define a referência comportamental nem os casos de verificação.\n\n- **TA-01 — CA-01.1; RN-1.** Nível previsto: integração (suposição; depende de Q-1 e Q-2). Com o checklist hexagonal e a referência aprovados, avaliar a aplicação: **0** critérios arquiteturais não atendidos e **0** diferenças permitem aprovação. Dados: checklist, referência e casos aprovados, ainda pendentes. **Bloqueado; sem teste implementado.**\n- **TA-02 — CA-01.2; RN-1.** Nível previsto: integração (suposição; depende de Q-1 e Q-2). Com os mesmos dados, verificar que **1** critério arquitetural não atendido ou **1** diferença impede aprovação. **Bloqueado; sem teste implementado.**\n- **TA-03 — CA-02.1; RN-1.** Nível previsto: integração (suposição; depende de Q-1 e Q-2). Com os checklists SOLID e a referência aprovados, avaliar a aplicação: **0** critérios SOLID não atendidos e **0** diferenças permitem aprovação. Dados pendentes. **Bloqueado; sem teste implementado.**\n- **TA-04 — CA-02.2; RN-1.** Nível previsto: integração (suposição; depende de Q-1 e Q-2). Com os mesmos dados, verificar que **1** critério SOLID não atendido ou **1** diferença impede aprovação. **Bloqueado; sem teste implementado.**\n- **TA-05 — CA-03.1; RN-1.** Nível previsto: contrato (suposição; depende de Q-2). Comparar a aplicação com a referência aprovada nos casos definidos: **0** diferenças permite aprovação da preservação. Dados pendentes. **Bloqueado; sem teste implementado.**\n- **TA-06 — CA-03.2; RN-1.** Nível previsto: contrato (suposição; depende de Q-2). Na mesma comparação, verificar que **1** diferença impede aprovação da preservação. **Bloqueado; sem teste implementado.**\n- **TA-07 — diagnóstico do contexto Spring; não cobre RN-1 nem os CA.** Nível: integração. Executar o teste existente de carregamento do contexto Spring; resultado esperado: o contexto carrega sem falha. Não requer dados de teste específicos.\n\n## Testes implementados\n\nTA-01 a TA-06 permanecem bloqueados pelas definições pendentes de Q-1 e Q-2. O teste abaixo mantém somente a verificação de carregamento do contexto existente, identificada como TA-07; ela não comprova RN-1 nem os critérios de aceite.\n\n### `src/test/java/com/project/loginproject/LoginprojectApplicationTests.java` (alterar)\n\n```java\npackage com.project.loginproject;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.boot.test.context.SpringBootTest;\n\n@SpringBootTest\nclass LoginprojectApplicationTests {\n\n\t@Test\n\tvoid TA_07_contextLoads() {\n\t}\n\n}\n```\n\n## Resultado da execução\n\n- **Comando:** `./mvnw -q -B test`\n- **Resultado:** falhou com código de saída `126`, antes de iniciar o Maven.\n- **Testes executados:** 0.\n- **Falha:** `/bin/sh: ./mvnw: Permission denied`. Não houve falha de teste nem arquivo/linha de teste associado.\n- **Causa provável:** o ambiente não permite executar o script `mvnw` diretamente.\n- **Classificação:** falha de execução do ambiente, não do teste nem do código; não há evidência para atribuí-la à RN-1.\n",
+      "createdAt": "2026-12-15T11:24:21.002Z",
+      "state": "draft",
+      "provenance": {
+        "workflowVersion": 2,
+        "phaseKey": "testes-automatizados",
+        "agent": "Test Automation Engineer",
+        "skills": [
+          "Ler regras de negócio",
+          "Planejar testes automatizados",
+          "Implementar testes automatizados",
+          "Executar testes automatizados"
+        ],
+        "simulated": false,
+        "model": "copilot",
+        "modelName": "Auto (Copilot)",
+        "validation": {
+          "typeKey": "testes-automatizados",
+          "typeName": "Testes automatizados",
+          "missing": [],
+          "checked": 3,
+          "ok": true,
+          "code": {
+            "files": 1,
+            "summary": "1 arquivo (1 alterar)",
+            "problems": []
+          }
+        },
+        "codeReads": 21,
+        "produces": "testes-automatizados",
+        "workspace": {
+          "branch": "aidlc/core-3-teste-v2",
+          "base": "aidlc/core-3-teste",
+          "files": [
+            "src/test/java/com/project/loginproject/LoginprojectApplicationTests.java"
+          ]
+        },
+        "pauses": [
+          {
+            "step": "Executar testes automatizados",
+            "by": "Gustavo",
+            "at": "2026-12-15T11:24:20.872Z",
+            "action": "continue",
+            "note": ""
+          }
+        ],
+        "commands": [
+          {
+            "command": "./mvnw -q -B test",
+            "code": 126,
+            "ms": 1948
+          }
+        ],
+        "pipeline": [
+          {
+            "name": "Test Automation Engineer",
+            "chars": 3530,
+            "ms": 15707
+          },
+          {
+            "name": "Ler regras de negócio",
+            "chars": 2074,
+            "ms": 11007
+          },
+          {
+            "name": "Planejar testes automatizados",
+            "chars": 3219,
+            "ms": 10125
+          },
+          {
+            "name": "Implementar testes automatizados",
+            "chars": 614,
+            "ms": 5490
+          },
+          {
+            "name": "Correção do código",
+            "chars": 2700,
+            "ms": 21379
+          },
+          {
+            "name": "Executar testes automatizados",
+            "chars": 483,
+            "ms": 8229
+          }
+        ]
+      }
+    }
+  ],
+  "run": {
+    "startedAt": "2026-12-15T11:21:20.977Z",
+    "progress": 100,
+    "steps": [
+      {
+        "kind": "agent",
+        "refId": "ag-test-automation-engineer",
+        "name": "Test Automation Engineer",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-ler-regras-de-negocio",
+        "name": "Ler regras de negócio",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-planejar-testes-automatizados",
+        "name": "Planejar testes automatizados",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-implementar-testes-automatizados",
+        "name": "Implementar testes automatizados",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      },
+      {
+        "kind": "skill",
+        "refId": "sk-executar-testes-automatizados",
+        "name": "Executar testes automatizados",
+        "version": "1.0.0",
+        "status": "done",
+        "progress": 100
+      }
+    ],
+    "finishedAt": "2026-12-15T11:24:21.001Z"
+  }
 }
