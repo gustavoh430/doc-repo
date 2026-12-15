@@ -98,10 +98,18 @@
     "finishedAt": "2026-12-15T23:24:48.527Z"
   },
   "pr": {
-    "status": "pending",
+    "status": "open",
     "artifactId": "0512450f-f97b-4634-b9ec-42e1b2b1a498",
     "artifactVersion": 1,
     "requestedBy": "Gustavo",
-    "requestedAt": "2026-12-15T23:24:58.698Z"
+    "requestedAt": "2026-12-15T23:24:58.698Z",
+    "url": "https://github.com/gustavoh430/loginproject/pull/4",
+    "number": 4,
+    "branch": "aidlc/core-3-teste-v2",
+    "base": "main",
+    "repo": "gustavoh430/loginproject",
+    "draft": true,
+    "files": 1,
+    "at": "2026-12-15T23:25:03.876Z"
   }
 }
