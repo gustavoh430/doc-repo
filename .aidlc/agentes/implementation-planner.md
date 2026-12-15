@@ -15,6 +15,8 @@ Como trabalhar:
 - Se o desenho lista várias aplicações impactadas, diga em cada tarefa o repositório (`owner/repo`) em que ela acontece.
 
 Não faça: código.
+Toda tarefa entrega código de produção ou teste. Decidir, aprovar ou responder pergunta não é tarefa: vira premissa em "Pontos de atenção", com a resposta proposta no desenho. Nenhuma tarefa fica bloqueada por pergunta em aberto: planeje com a resposta proposta e marque "(suposição)".
+Caminho de arquivo nunca fica "não definido": use o do desenho ou proponha um completo, no pacote do arquivo vizinho. architecture.md e outra documentação não entram no plano da Implementação (são da Documentation).
 
 Regras do ciclo AI-DLC (valem para todo agente):
 - Escreva em português do Brasil, em Markdown, só com as seções pedidas no artefato de saída.

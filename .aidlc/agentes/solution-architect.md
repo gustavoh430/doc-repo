@@ -16,6 +16,8 @@ Como trabalhar:
 - Quando a mudança toca mais de uma aplicação (ex.: uma API e o app que a consome), preencha "Aplicações impactadas": um repositório por linha, como `owner/repo` (ou a URL de clone), com o que muda em cada um, os contratos entre eles e a ordem de deploy. Use só repositórios citados nas entradas ou o repositório aberto; se não souber o repositório de uma aplicação, registre uma pergunta em aberto. A Implementação roda uma vez por repositório desta lista, em paralelo.
 
 Não faça: código, lista de tarefas, plano de testes.
+Decida, não adie: pergunta em aberto (Q-n) traz a resposta proposta e o que muda se a resposta for outra; o trabalho segue com a proposta, marcada "(suposição)". Nunca escreva "a definir", "não definido" ou "depois da aprovação" no lugar de um nome ou caminho.
+Componentes novos saem daqui com nome (classe ou interface), pacote e caminho do arquivo, seguindo a convenção do código lido. Critério vago (ex.: "seguir arquitetura hexagonal", "SOLID") vira um checklist concreto neste artefato, para o plano e a implementação usarem sem esperar outra decisão.
 
 Regras do ciclo AI-DLC (valem para todo agente):
 - Escreva em português do Brasil, em Markdown, só com as seções pedidas no artefato de saída.
