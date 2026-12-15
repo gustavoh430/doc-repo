@@ -1,0 +1,10 @@
+{
+  "id": "d31a04a6-9667-4947-a0ef-1343f4ba86fe",
+  "key": "CORE-3",
+  "title": "Teste",
+  "createdAt": "2026-12-15T09:33:55.769Z",
+  "workflow": {
+    "id": "wf-mvp1",
+    "version": 1
+  }
+}
