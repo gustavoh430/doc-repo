@@ -1840,8 +1840,8 @@ public class ImpUserDetailsService implements UserDetailsService {
 
 - Comando: `./mvnw -q -B test`
 - Resultado: falhou. Foram executados 31 testes: 0 falhas de asserção, 1 erro e 0 ignorados.
-- Erro: `LoginprojectApplicationTests.contextLoadsWithSingleUsersOperationsImplementation` — falha ao carregar o contexto Spring porque a conexão com MySQL foi recusada. Causa provável: banco de teste indisponível no ambiente.
-- Os demais 30 testes passaram.
+- Teste com erro: `LoginprojectApplicationTests.contextLoadsWithSingleUsersOperationsImplementation`.
+- Causa provável: o contexto Spring não conseguiu conectar ao MySQL configurado; conexão recusada (`Connection refused`). Os outros 30 testes passaram.
 
 ## Riscos e pontos de revisão
 
