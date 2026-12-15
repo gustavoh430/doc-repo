@@ -3,7 +3,7 @@
   "status": "ready",
   "artifacts": [],
   "conversation": {
-    "status": "open",
+    "status": "complete",
     "messages": [
       {
         "id": "138a2748-d20a-46fe-9fb5-1d1e097f48d3",
@@ -103,6 +103,7 @@
         "by": "Gustavo",
         "at": "2026-12-15T09:39:59.965Z"
       }
-    ]
+    ],
+    "completedAt": "2026-12-15T09:40:04.246Z"
   }
 }
