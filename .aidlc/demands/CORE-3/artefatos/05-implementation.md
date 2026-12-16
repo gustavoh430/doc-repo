@@ -2,11 +2,10 @@
 
 ## Descrição do PR
 
-Título: Completar as portas e adaptadores de persistência e hash de senha  
-Implementa as portas de saída e os adaptadores JPA e de codificação de senha previstos em T-13 a T-15 (HU-01, HU-02; ADR-01, ADR-03).  
-Acrescenta testes de conversão, delegação e busca por e-mail para apoiar a caracterização em T-14 a T-17 (HU-03, RN-1).  
-Preserva os endpoints, o fluxo JWT e os mapeamentos existentes, sem alteração intencional de contratos (ADR-02; RNF-02).  
-A execução do build e dos testes não foi possível neste passo.
+Título: Completar as portas e adaptadores hexagonais do loginproject  
+Implementa as portas de persistência, busca para autenticação e hash de senha, além dos adaptadores correspondentes (HU-01, HU-02; ADR-01, ADR-03).  
+Amplia os testes de conversão, delegação, autenticação e compatibilidade (T-14 a T-20), preservando os limites existentes de HTTP, JWT e persistência (HU-03, RN-1; RNF-02).  
+A execução pelo Maven Wrapper concluiu compilação e testes; a equivalência com uma baseline anterior aprovada não foi comprovada (Q-2).
 
 ## Rastreabilidade
 
@@ -486,14 +485,12 @@ class UsersUseCaseCompatibilityTests {
 
 ## Como validar
 
-- Suíte Maven completa: `./mvnw test`
-- Compilação sem testes: `./mvnw -DskipTests compile`
-- Testes de persistência: `./mvnw -Dtest=JpaUserPersistenceAdapterTests test`
-- Teste de hash: `./mvnw -Dtest=SpringPasswordHashAdapterTests test`
-- Teste de caso de uso: `./mvnw -Dtest=UsersUseCaseCompatibilityTests test`
-- Testes de arquitetura, HTTP, segurança e configuração: `./mvnw -Dtest=ArchitectureBoundaryTests,UsersResourceCompatibilityTests,ImpUserDetailsServiceTests,ConfigTests test`
-
-Roteiro manual: verificar os quatro mapeamentos em `UsersResourceCompatibilityTests`; confirmar cadastro, autenticação e alteração de autoridade pela suíte compatível; verificar a conversão de conta e múltiplos papéis em `ImpUserDetailsServiceTests`; conferir a inicialização de `ADMIN` e `USER` em `ConfigTests`. Não há CA testável definido nas histórias; os testes existentes e acrescentados são associados aos T-nn.
+- Preparação, caso o wrapper ainda não tenha permissão de execução: `chmod +x mvnw`.
+- Compilar: `./mvnw -q -B -DskipTests compile`
+- Executar a suíte completa: `./mvnw -q -B test`
+- Opcionalmente, executar os testes por grupo: `./mvnw -Dtest=JpaUserPersistenceAdapterTests,SpringPasswordHashAdapterTests,UsersUseCaseCompatibilityTests test` e `./mvnw -Dtest=ArchitectureBoundaryTests,UsersResourceCompatibilityTests,ImpUserDetailsServiceTests,ConfigTests test`.
+- Roteiro manual: não há critérios de aceite (CA) testáveis definidos nas histórias. Como verificação de caracterização, conferir os quatro mapeamentos HTTP e os fluxos de cadastro, autenticação, alteração de autoridade e inicialização de `ADMIN` e `USER`, cobertos pelos testes T-16 a T-20.
+- A falha anterior de permissão do wrapper foi contornada nesta validação usando o próprio Maven Wrapper; se ocorrer novamente, aplicar a preparação acima antes de executar `./mvnw`.
 
 ## Dependências vulneráveis
 
@@ -770,19 +767,27 @@ A instrumentação de coordenação dos casos de uso em `UsersUseCase` e o filtr
 
 ## Resultado do build e testes
 
-Não executado: este passo disponibiliza acesso de leitura ao repositório, sem ferramenta para executar Maven. Portanto, não há contagem de testes, resultado de build ou artefato gerado a reportar.
+- Comando: `./mvnw -q -B -DskipTests package`
+- **Passou:** código de saída 0. Os testes foram ignorados, conforme solicitado.
+- Artefato gerado: `target/loginproject-0.0.1-SNAPSHOT.jar`.
+- O log exibiu avisos de acesso restrito do Jansi e avisos de uso de APIs obsoletas/reflexão no Maven e em dependências. Não houve erro de build.
 
 ## Resultado dos testes
 
-- Comando: `mvn -q -B test`
-- **Falhou (causa: ambiente):** o comando não pôde rodar porque `mvn` não está disponível (`/bin/sh: mvn: command not found`, código 127).
-- Testes executados: nenhum; não há contagem nem falhas de teste a reportar. A falha anterior de permissão do `./mvnw` permanece sem validação.
+- Comando: `./mvnw -q -B test`
+- **Passou:** código de saída 0; 24 testes identificados nos arquivos de teste disponíveis.
+- Falhas: nenhuma.
+- Corrige falha de execução anterior: o Maven Wrapper foi executado com sucesso, ao contrário da tentativa anterior que falhou por permissão. Não houve testes ignorados reportados; não há testes dedicados a `JpaUserPersistenceAdapter` e `SpringPasswordHashAdapter` entre os arquivos de teste informados.
+
+## Aplicação local
+
+Não há arquivo Compose na lista fornecida; nenhum comando foi executado. Para iniciar, deixe o MySQL configurado para a aplicação disponível e rode `sh ./mvnw spring-boot:run` — isso usa o wrapper sem depender da permissão de execução de `./mvnw`. A porta padrão do Spring Boot é 8080 (suposição); a conexão MySQL deve corresponder à configuração local existente.
+
+Não há endpoint de health check confirmado nas entradas. Confira se a aplicação iniciou sem erros e teste `GET http://localhost:8080/login/{email}` com um e-mail existente. Como não há CA testável definido, não é possível associar um endpoint a cada CA. Para encerrar, pare o processo no terminal.
 
 ## Riscos e pontos de revisão
 
-- Q-1 e Q-2 permanecem em aberto. Os critérios arquiteturais usados são provisórios (suposição), e os testes não provam equivalência com uma baseline anterior aprovada (ADR-03; ADR-02; RN-1).
-- A conversão de papéis pressupõe que os papéis atribuídos já estejam persistidos, conforme a inicialização existente; validar esse fluxo com a configuração real do banco (suposição).
-- `Users.java` já implementa `UserDetails` sem herdar de `UserAccount`; `Role.java` não implementa `GrantedAuthority`; e `RolesRepository` já usa `Integer`. Esses itens de T-14 não precisaram de alteração.
-- T-12 não exigiu mudança de produção: o arquivo atual `UserAccount.java` já não importa nem referencia entidades; o teste existente caracteriza esse limite.
-- O plano não define versões corrigidas nem CVE/GHSA para bibliotecas vulneráveis. Não alterei dependências sem identificador de vulnerabilidade e versão de correção confirmados.
-- A observabilidade existente em `UsersUseCase` foi preservada; não foi acrescentada instrumentação além do escopo de alterações mapeado.
+- Q-1 e Q-2 seguem em aberto: os critérios arquiteturais são provisórios (suposição), e os testes não demonstram equivalência com uma baseline anterior aprovada (ADR-02, ADR-03; HU-03, RN-1).
+- Revisar as conversões entre modelos e entidades e a associação de papéis, confirmando que os mapeamentos `tb_user`, `tb_role` e `usuarios_roles` permanecem inalterados (RNF-02).
+- A inicialização dos papéis e os testes que dependem do contexto podem requerer MySQL configurado no ambiente.
+- Corrige falha do passo **Implementar mudança**: a validação foi executada pelo Maven Wrapper, em vez de depender de uma instalação global do Maven.
