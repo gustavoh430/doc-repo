@@ -544,13 +544,9 @@ Não executados: este agente não dispõe de ferramenta para rodar Maven ou subi
 
 - **Comando:** `./mvnw -q -B test`
 - **Resultado:** falhou; 32 testes executados, 5 falhas, 0 erros e 0 ignorados.
-- **Falhas:** todos os testes abaixo são de `JpaUserPersistenceAdapterTests`:
-  - `T14_findByEmailConvertsEntityToModel` — esperado e recebido diferem ao comparar papéis (`UserRole`); `src/test/java/com/project/loginproject/adapters/out/persistence/JpaUserPersistenceAdapterTests.java:53`.
-  - `T14_findByPasswordDelegatesAndConvertsEntity` — comparação de papéis falhou; mesmo arquivo, linha 66.
-  - `T14_findRoleByNameConvertsEntityToModel` — comparação do `Optional<UserRole>` falhou; mesmo arquivo, linha 88.
-  - `T14_saveConvertsModelToEntityAndSavedEntityToModel` — comparação de papéis falhou; mesmo arquivo, linha 121.
-  - `T14_saveRoleConvertsModelToEntityAndBack` — comparação de `UserRole` falhou; mesmo arquivo, linha 137.
-- **Causa provável:** `UserRole` não implementa igualdade por valor, então as comparações esperadas nos testes falham ao comparar instâncias distintas.
+- **Falhas:** `T14_findByEmailConvertsEntityToModel` (linha 53), `T14_findByPasswordDelegatesAndConvertsEntity` (linha 66), `T14_findRoleByNameConvertsEntityToModel` (linha 88), `T14_saveConvertsModelToEntityAndSavedEntityToModel` (linha 121) e `T14_saveRoleConvertsModelToEntityAndBack` (linha 137), todos em `src/test/java/com/project/loginproject/adapters/out/persistence/JpaUserPersistenceAdapterTests.java`.
+- **Causa provável:** `UserRole` não compara instâncias por valor; as asserções recebem objetos distintos com os mesmos dados.
+- A falha anterior permanece sem correção nesta etapa; não foi possível repetir os testes após uma alteração.
 
 ## Riscos e pontos de revisão
 
