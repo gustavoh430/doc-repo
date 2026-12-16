@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-tests",
-  "status": "ready",
+  "status": "locked",
   "artifacts": [
     {
       "id": "28ddab79-122c-4cf0-80a0-670bd04e8455",
