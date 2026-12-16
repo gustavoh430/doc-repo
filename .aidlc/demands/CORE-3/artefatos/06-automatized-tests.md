@@ -72,5 +72,5 @@ class UserRoleTests {
 
 - **Comando:** `./mvnw -q -B test`
 - **Resultado:** falhou; 34 testes executados, 0 falhas de asserção, 3 erros e 0 testes ignorados.
-- **Erros:** `UserRoleTests.T02_roleFieldsAreAvailable` (`UserRoleTests.java:14`), `TA01_T14_rolesWithSameValuesAreEqual` (`UserRoleTests.java:23`) e `TA02_T14_roleEqualityHandlesIdentityAndNullValues` (`UserRoleTests.java:38`). Todos reportam `UserRole cannot be resolved to a type`.
-- **Causa provável:** problema de compilação ou resolução da classe pelo teste. `UserRole.java` existe no pacote correspondente; a execução não permite concluir que a igualdade por valor falhou. A falha impede validar **RN-1 (HU-03)** para o comportamento coberto por **T-14**.
+- **Falhas:** `UserRoleTests.T02_roleFieldsAreAvailable` (`UserRoleTests.java:14`), `TA01_T14_rolesWithSameValuesAreEqual` (`UserRoleTests.java:23`) e `TA02_T14_roleEqualityHandlesIdentityAndNullValues` (`UserRoleTests.java:38`). Todas reportam `UserRole cannot be resolved to a type`.
+- **Causa provável:** os erros ocorrem na resolução de `UserRole` pelo teste. A classe existe em `src/main/java/com/project/loginproject/domain/model/UserRole.java` e o teste declara o mesmo pacote, mas a execução não esclarece por que a compilação não a resolve. Não foi possível confirmar a causa nem corrigir antes da execução; portanto, **RN-1 (HU-03)** não foi validada para o comportamento de **T-14**. A falha está na compilação/resolução do teste, não há evidência de falha na lógica de igualdade do código de produção.
