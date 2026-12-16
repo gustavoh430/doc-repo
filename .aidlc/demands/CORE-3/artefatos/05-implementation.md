@@ -10,26 +10,22 @@ A execução do build e dos testes não foi possível neste passo.
 
 ## Rastreabilidade
 
-| T-nn | Linha de “O que fazer e onde” / item mapeado | HU/CA | Arquivos de produção | Testes que provam |
-|---|---|---|---|---|
-| T-12 | `UserAccount.java`: sem alteração necessária; já não referencia entidades | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum | `UserAccountTests` |
-| T-13 | Criar `UserPersistencePort` com operações de persistência e papéis | HU-01, HU-02; nenhum CA testável definido | `application/port/out/UserPersistencePort.java` | `UsersUseCaseCompatibilityTests`; `JpaUserPersistenceAdapterTests` |
-| T-13 | Criar `UserDetailsLookupPort` para busca por e-mail | HU-01, HU-02; nenhum CA testável definido | `application/port/out/UserDetailsLookupPort.java` | `ImpUserDetailsServiceTests`; `JpaUserPersistenceAdapterTests` |
-| T-13 | Criar `PasswordHashPort` para codificação de senha | HU-01, HU-02; nenhum CA testável definido | `application/port/out/PasswordHashPort.java` | `UsersUseCaseCompatibilityTests`; `SpringPasswordHashAdapterTests` |
-| T-14 | Implementar adaptador JPA e converter modelos e entidades | HU-01, HU-02, HU-03; nenhum CA testável definido | `adapters/out/persistence/JpaUserPersistenceAdapter.java` | `JpaUserPersistenceAdapterTests` |
-| T-14 | Separar entidade `Users` do modelo de domínio | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum: `Users.java` já é entidade JPA independente de `UserAccount` | `JpaUserPersistenceAdapterTests`; `ArchitectureBoundaryTests` |
-| T-14 | Preservar mapeamento da entidade `Role` | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum: `Role.java` já não implementa `GrantedAuthority` | `JpaUserPersistenceAdapterTests` |
-| T-14 | Alinhar o identificador de `RolesRepository` a `Integer` | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum: `RolesRepository.java` já usa `Integer` | `JpaUserPersistenceAdapterTests` |
-| T-15 | Implementar adaptador de codificação Spring Security | HU-01, HU-02, HU-03; nenhum CA testável definido | `adapters/out/security/SpringPasswordHashAdapter.java` | `SpringPasswordHashAdapterTests` |
-| T-16 | Ajustar `UsersUseCase` às portas | HU-02, HU-03; nenhum CA testável definido | Nenhum: já utiliza `UserPersistencePort` e `PasswordHashPort`, sem imports de JPA ou Spring Security | `UsersUseCaseCompatibilityTests` |
-| T-17 | Compatibilizar `ImpUserDetailsService` com a porta | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum: já consulta `UserDetailsLookupPort` e converte os papéis na borda | `ImpUserDetailsServiceTests` |
-| T-18 | Compatibilizar `UsersResource` com os modelos | HU-01, HU-03; nenhum CA testável definido | Nenhum: não foi necessária mudança no recurso ou nas rotas | `UsersResourceCompatibilityTests` |
-| T-19 | Validar limites arquiteturais | HU-01, HU-02; nenhum CA testável definido | Nenhum: verificação mapeada é de teste | `ArchitectureBoundaryTests` |
-| T-20 | Validar composição e inicialização de papéis | HU-01, HU-02, HU-03; nenhum CA testável definido | Nenhum: `config.config` já usa `UsersOperations` para inicializar papéis | `ConfigTests` |
+| T-nn / item mapeado | HU/CA | arquivos de produção | testes que provam |
+|---|---|---|---|
+| T-12 — `UserAccount` sem referência a entidades | HU-01, HU-02, HU-03; sem CA definido | Nenhuma alteração: o arquivo já usa `UserRole` e não referencia entidades | `UserAccountTests.T12_domainModelContainsOnlyCoreTypes` |
+| T-13 — contratos `UserPersistencePort`, `UserDetailsLookupPort` e `PasswordHashPort` | HU-01, HU-02; sem CA definido | Os três arquivos de porta criados abaixo | `LoginprojectApplicationTests.T10_UsersUseCaseIsTheSinglePortImplementation`; os testes específicos das portas não estão entre os arquivos disponíveis |
+| T-14 — adaptador JPA e conversões | HU-01, HU-02, HU-03; sem CA definido | `JpaUserPersistenceAdapter.java` criado abaixo. `Users.java` já é entidade JPA independente de `UserAccount`; `Role.java` não implementa `GrantedAuthority`; `RolesRepository.java` já usa `Integer` | `JpaUserPersistenceAdapterTests` não existe entre os arquivos disponíveis; cobertura específica pendente |
+| T-15 — adaptador de codificação de senha | HU-01, HU-02, HU-03; sem CA definido | `SpringPasswordHashAdapter.java` criado abaixo | `SpringPasswordHashAdapterTests` não existe entre os arquivos disponíveis; cobertura específica pendente |
+| T-16 — caso de uso pelas portas | HU-02, HU-03; sem CA definido | Nenhuma alteração necessária: `UsersUseCase` já usa as portas e preserva a instrumentação | `UsersUseCaseCompatibilityTests` existente cobre cadastro, validação, busca, alteração de autoridade e salvamento de papel |
+| T-17 — busca para autenticação | HU-01, HU-02, HU-03; sem CA definido | Nenhuma alteração necessária: `ImpUserDetailsService` já consulta `UserDetailsLookupPort` e converte os papéis | `ImpUserDetailsServiceTests.T17_loadUserConvertsCoreModelAndMultipleRoles` |
+| T-18 — compatibilidade dos endpoints | HU-01, HU-03; sem CA definido | Nenhuma alteração necessária: `UsersResource` já usa os tipos do núcleo e mantém os mapeamentos | `UsersResourceCompatibilityTests.T18_httpMappingsRemainCompatible` |
+| T-19 — limites arquiteturais | HU-01, HU-02; sem CA definido | Nenhuma alteração de produção adicional | `ArchitectureBoundaryTests.T11_corePackagesDoNotImportFrameworks`, `T19_domainDoesNotImportEntities` e `T19_useCaseAndAdaptersUsePorts` |
+| T-20 — composição e inicialização de papéis | HU-01, HU-02, HU-03; sem CA definido | Nenhuma alteração necessária: `config` já compõe `UsersOperations` com `UsersUseCase` e inicializa os papéis pela porta | `ConfigTests.T09_runSavesBothRolesThroughPort` e `T20_usersOperationsBeanUsesUseCaseAndPorts` |
+| Falha anterior — permissão de execução do wrapper | Fora de T-nn | Não é possível corrigir o bit executável do arquivo pelo conteúdo de código deste artefato. `sh ./mvnw` contorna a falha ao executar localmente, mas não corrige o comando automatizado `./mvnw` | Não executado neste passo; requer ajuste da permissão do arquivo no repositório/ambiente |
 
 ## Código de produção
 
-### `src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java` (alterar)
+### `src/main/java/com/project/loginproject/application/port/out/UserPersistencePort.java` (criar)
 ```java
 package com.project.loginproject.application.port.out;
 
@@ -54,7 +50,7 @@ public interface UserPersistencePort {
 }
 ```
 
-### `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java` (alterar)
+### `src/main/java/com/project/loginproject/application/port/out/UserDetailsLookupPort.java` (criar)
 ```java
 package com.project.loginproject.application.port.out;
 
@@ -66,7 +62,7 @@ public interface UserDetailsLookupPort {
 }
 ```
 
-### `src/main/java/com/project/loginproject/application/port/out/PasswordHashPort.java` (alterar)
+### `src/main/java/com/project/loginproject/application/port/out/PasswordHashPort.java` (criar)
 ```java
 package com.project.loginproject.application.port.out;
 
@@ -76,15 +72,16 @@ public interface PasswordHashPort {
 }
 ```
 
-### `src/main/java/com/project/loginproject/adapters/out/persistence/JpaUserPersistenceAdapter.java` (alterar)
+### `src/main/java/com/project/loginproject/adapters/out/persistence/JpaUserPersistenceAdapter.java` (criar)
 ```java
 package com.project.loginproject.adapters.out.persistence;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.project.loginproject.application.port.out.UserDetailsLookupPort;
 import com.project.loginproject.application.port.out.UserPersistencePort;
@@ -92,7 +89,6 @@ import com.project.loginproject.domain.model.UserAccount;
 import com.project.loginproject.domain.model.UserRole;
 import com.project.loginproject.entities.Role;
 import com.project.loginproject.entities.Users;
-import com.project.loginproject.observability.Observability;
 import com.project.loginproject.repositories.RolesRepository;
 import com.project.loginproject.repositories.UsersRepository;
 
@@ -108,59 +104,42 @@ public class JpaUserPersistenceAdapter implements UserPersistencePort, UserDetai
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public UserAccount findByEmail(String email) {
-		return Observability.observe("persistence.find_user_by_email",
-				() -> toModel(usersRepository.findByEmail(email)));
+		return toModel(usersRepository.findByEmail(email));
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public UserAccount findByPassword(String password) {
-		return Observability.observe("persistence.find_user_by_password",
-				() -> toModel(usersRepository.findByPassword(password)));
+		return toModel(usersRepository.findByPassword(password));
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public Boolean existsByEmail(String email) {
-		return Observability.observe("persistence.exists_by_email",
-				() -> usersRepository.existsByEmail(email));
+		return usersRepository.existsByEmail(email);
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public Optional<UserRole> findRoleByName(String name) {
-		return Observability.observe("persistence.find_role_by_name",
-				() -> rolesRepository.findByName(name).map(this::toModel));
+		return rolesRepository.findByName(name).map(this::toModel);
 	}
 
 	@Override
+	@Transactional
 	public UserAccount save(UserAccount user) {
-		return Observability.observe("persistence.save_user", () -> {
-			Users entity = new Users();
-			entity.setId(user.getId());
-			entity.setName(user.getName());
-			entity.setAge(user.getAge());
-			entity.setEmail(user.getEmail());
-			entity.setPassword(user.getPassword());
-
-			List<Role> roles = new ArrayList<>();
-			for (UserRole role : user.getRoles()) {
-				Role persistedRole = rolesRepository.findByName(role.getName())
-						.orElseThrow(() -> new IllegalArgumentException("Role does not exist: " + role.getName()));
-				roles.add(persistedRole);
-			}
-			entity.setRoles(roles);
-
-			return toModel(usersRepository.save(entity));
-		});
+		return toModel(usersRepository.save(toEntity(user)));
 	}
 
 	@Override
+	@Transactional
 	public UserRole saveRole(UserRole role) {
-		return Observability.observe("persistence.save_role", () -> {
-			Role entity = new Role();
-			entity.setId(role.getId());
-			entity.setName(role.getName());
-			return toModel(rolesRepository.save(entity));
-		});
+		Role entity = new Role();
+		entity.setId(role.getId());
+		entity.setName(role.getName());
+		return toModel(rolesRepository.save(entity));
 	}
 
 	private UserAccount toModel(Users entity) {
@@ -168,21 +147,40 @@ public class JpaUserPersistenceAdapter implements UserPersistencePort, UserDetai
 			return null;
 		}
 
-		List<UserRole> roles = entity.getRoles() == null
-				? new ArrayList<>()
-				: entity.getRoles().stream().map(this::toModel).toList();
-
+		List<UserRole> roles = entity.getRoles().stream()
+				.map(this::toModel)
+				.collect(Collectors.toList());
 		return new UserAccount(entity.getId(), entity.getName(), entity.getAge(), entity.getEmail(),
 				entity.getPassword(), roles);
 	}
 
-	private UserRole toModel(Role role) {
-		return new UserRole(role.getId(), role.getName());
+	private UserRole toModel(Role entity) {
+		return new UserRole(entity.getId(), entity.getName());
+	}
+
+	private Users toEntity(UserAccount user) {
+		Users entity = new Users();
+		entity.setId(user.getId());
+		entity.setName(user.getName());
+		entity.setAge(user.getAge());
+		entity.setEmail(user.getEmail());
+		entity.setPassword(user.getPassword());
+
+		List<Role> roles = user.getRoles().stream()
+				.map(role -> rolesRepository.findByName(role.getName()).orElseGet(() -> {
+					Role newRole = new Role();
+					newRole.setId(role.getId());
+					newRole.setName(role.getName());
+					return newRole;
+				}))
+				.collect(Collectors.toList());
+		entity.setRoles(roles);
+		return entity;
 	}
 }
 ```
 
-### `src/main/java/com/project/loginproject/adapters/out/security/SpringPasswordHashAdapter.java` (alterar)
+### `src/main/java/com/project/loginproject/adapters/out/security/SpringPasswordHashAdapter.java` (criar)
 ```java
 package com.project.loginproject.adapters.out.security;
 
@@ -190,7 +188,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.project.loginproject.application.port.out.PasswordHashPort;
-import com.project.loginproject.observability.Observability;
 
 @Component
 public class SpringPasswordHashAdapter implements PasswordHashPort {
@@ -203,7 +200,7 @@ public class SpringPasswordHashAdapter implements PasswordHashPort {
 
 	@Override
 	public String encode(String rawPassword) {
-		return Observability.observe("security.encode_password", () -> passwordEncoder.encode(rawPassword));
+		return passwordEncoder.encode(rawPassword);
 	}
 }
 ```
@@ -215,7 +212,7 @@ public class SpringPasswordHashAdapter implements PasswordHashPort {
 package com.project.loginproject.adapters.out.persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -285,14 +282,17 @@ class JpaUserPersistenceAdapterTests {
 		when(usersRepository.findByPassword("hash")).thenReturn(entity);
 		when(usersRepository.existsByEmail("user@example.test")).thenReturn(true);
 		when(rolesRepository.findByName("ADMIN")).thenReturn(Optional.of(role));
+		when(rolesRepository.findByName("UNKNOWN")).thenReturn(Optional.empty());
 
 		assertEquals("user@example.test", adapter.findByPassword("hash").getEmail());
 		assertTrue(adapter.existsByEmail("user@example.test"));
 		assertEquals("ADMIN", adapter.findRoleByName("ADMIN").orElseThrow().getName());
+		assertTrue(adapter.findRoleByName("UNKNOWN").isEmpty());
 
 		verify(usersRepository).findByPassword("hash");
 		verify(usersRepository).existsByEmail("user@example.test");
 		verify(rolesRepository).findByName("ADMIN");
+		verify(rolesRepository).findByName("UNKNOWN");
 	}
 
 	@Test
@@ -327,11 +327,12 @@ class JpaUserPersistenceAdapterTests {
 	}
 
 	@Test
-	@DisplayName("T-14 busca inexistente não cria modelo de usuário")
+	@DisplayName("T-14 busca de usuário inexistente retorna null")
 	void T14_missingEmailReturnsNull() {
 		when(usersRepository.findByEmail("missing@example.test")).thenReturn(null);
 
-		assertFalse(Optional.ofNullable(adapter.findByEmail("missing@example.test")).isPresent());
+		assertNull(adapter.findByEmail("missing@example.test"));
+		verify(usersRepository).findByEmail("missing@example.test");
 	}
 }
 ```
@@ -400,8 +401,8 @@ class UsersUseCaseCompatibilityTests {
 	private UsersUseCase useCase;
 
 	@Test
-	@DisplayName("T-01/T-06 cadastro codifica a senha, atribui USER e salva")
-	void T01_T06_signupDelegatesObservedOperations() {
+	@DisplayName("T-16 cadastro codifica a senha, atribui USER e salva")
+	void T16_signupDelegatesObservedOperations() {
 		UserAccount user = new UserAccount();
 		user.setPassword("raw");
 		UserRole role = new UserRole(2, "USER");
@@ -419,8 +420,8 @@ class UsersUseCaseCompatibilityTests {
 	}
 
 	@Test
-	@DisplayName("TA-01 RN-1 caracteriza valores vazios, em branco e o primeiro valor não vazio")
-	void TA01_validatesBlankAndFirstNonBlankValues() {
+	@DisplayName("T-16 valida valores vazios, em branco e o primeiro valor não vazio")
+	void T16_validatesBlankAndFirstNonBlankValues() {
 		assertTrue(useCase.nonNullFields(""));
 		assertTrue(useCase.nonNullFields(" "));
 		assertFalse(useCase.nonNullFields("a"));
@@ -428,8 +429,8 @@ class UsersUseCaseCompatibilityTests {
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 delega verificação de e-mail")
-	void T01_T06_checksWhetherEmailExists() {
+	@DisplayName("T-16 delega verificação de e-mail")
+	void T16_checksWhetherEmailExists() {
 		when(persistence.existsByEmail("user@example.test")).thenReturn(true);
 
 		assertTrue(useCase.existsByEmail("user@example.test"));
@@ -447,8 +448,8 @@ class UsersUseCaseCompatibilityTests {
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 atribui papel e persiste usuário")
-	void T01_T06_changesUserAuthorities() {
+	@DisplayName("T-16 atribui papel e persiste usuário")
+	void T16_changesUserAuthorities() {
 		UserRole role = new UserRole(1, "ADMIN");
 		UserAccount user = new UserAccount();
 		when(persistence.findRoleByName("ADMIN")).thenReturn(Optional.of(role));
@@ -462,8 +463,8 @@ class UsersUseCaseCompatibilityTests {
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 delega salvamento de papel")
-	void T01_T06_savesRole() {
+	@DisplayName("T-16 delega salvamento de papel")
+	void T16_savesRole() {
 		UserRole role = new UserRole(1, "ADMIN");
 		when(persistence.saveRole(role)).thenReturn(role);
 
@@ -472,8 +473,8 @@ class UsersUseCaseCompatibilityTests {
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 delega busca de usuário pela senha")
-	void T01_T06_findsUserByPassword() {
+	@DisplayName("T-16 delega busca de usuário pela senha")
+	void T16_findsUserByPassword() {
 		UserAccount user = new UserAccount();
 		when(persistence.findByPassword("encoded")).thenReturn(user);
 
@@ -494,9 +495,288 @@ class UsersUseCaseCompatibilityTests {
 
 Roteiro manual: verificar os quatro mapeamentos em `UsersResourceCompatibilityTests`; confirmar cadastro, autenticação e alteração de autoridade pela suíte compatível; verificar a conversão de conta e múltiplos papéis em `ImpUserDetailsServiceTests`; conferir a inicialização de `ADMIN` e `USER` em `ConfigTests`. Não há CA testável definido nas histórias; os testes existentes e acrescentados são associados aos T-nn.
 
+## Dependências vulneráveis
+
+| biblioteca | versão atual | versão corrigida | vulnerabilidade (CVE/GHSA) | risco da troca |
+|---|---:|---:|---|---|
+| Spring Boot (parent e dependências gerenciadas) | 3.2.10 | 3.2.11 | CVE-2024-38820 (Spring Framework; confirmar no scanner da empresa) | Atualização de patch; pode atualizar versões transitivas gerenciadas. Validar build e testes. |
+
+### `pom.xml` (alterar)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.11</version>
+		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.project</groupId>
+	<artifactId>loginproject</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>loginproject</name>
+	<description>Register and Login system using JPA, MySQL, Spring Security and more</description>
+	<properties>
+		<java.version>17</java.version>
+		<opentelemetry.version>1.32.0</opentelemetry.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>2.3.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-api</artifactId>
+			<version>${opentelemetry.version}</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt</artifactId>
+			<version>0.9.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+```
+
+## Observabilidade aplicada
+
+Biblioteca: OpenTelemetry API, já declarada no `pom.xml`, com a instrumentação existente em `Observability`. As operações abaixo geram spans, incrementam `loginproject.operations`, registram duração em `loginproject.operation.duration` e emitem logs com operação, resultado e ID de correlação. Não são registrados e-mails, senhas, papéis ou outros dados pessoais.
+
+Não é necessária configuração adicional nos métodos. A configuração de SDK/exportador para envio de métricas e traces não está confirmada no código consultado; deve ser fornecida pelo ambiente, se houver exportação externa.
+
+### `src/main/java/com/project/loginproject/adapters/out/persistence/UserPersistenceAdapter.java` (alterar)
+```java
+package com.project.loginproject.adapters.out.persistence;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Repository;
+
+import com.project.loginproject.application.port.out.UserPersistencePort;
+import com.project.loginproject.domain.model.UserAccount;
+import com.project.loginproject.domain.model.UserRole;
+import com.project.loginproject.entities.Role;
+import com.project.loginproject.entities.Users;
+import com.project.loginproject.observability.Observability;
+import com.project.loginproject.repositories.RolesRepository;
+import com.project.loginproject.repositories.UsersRepository;
+
+@Repository
+public class UserPersistenceAdapter implements UserPersistencePort {
+
+	private final UsersRepository usersRepository;
+	private final RolesRepository rolesRepository;
+
+	public UserPersistenceAdapter(UsersRepository usersRepository, RolesRepository rolesRepository) {
+		this.usersRepository = usersRepository;
+		this.rolesRepository = rolesRepository;
+	}
+
+	@Override
+	public UserAccount findByEmail(String email) {
+		return Observability.observe("persistence.user.find_by_email",
+				() -> toModel(usersRepository.findByEmail(email)));
+	}
+
+	@Override
+	public UserAccount findByPassword(String password) {
+		return Observability.observe("persistence.user.find_by_password",
+				() -> toModel(usersRepository.findByPassword(password)));
+	}
+
+	@Override
+	public Boolean existsByEmail(String email) {
+		return Observability.observe("persistence.user.exists_by_email",
+				() -> usersRepository.existsByEmail(email));
+	}
+
+	@Override
+	public UserAccount save(UserAccount user) {
+		return Observability.observe("persistence.user.save", () -> {
+			Users entity = new Users();
+			entity.setId(user.getId());
+			entity.setName(user.getName());
+			entity.setAge(user.getAge());
+			entity.setEmail(user.getEmail());
+			entity.setPassword(user.getPassword());
+
+			List<Role> roles = user.getRoles().stream()
+					.map(role -> rolesRepository.findByName(role.getName()).orElseGet(() -> {
+						Role newRole = new Role();
+						newRole.setId(role.getId());
+						newRole.setName(role.getName());
+						return newRole;
+					}))
+					.collect(Collectors.toList());
+			entity.setRoles(roles);
+
+			return toModel(usersRepository.save(entity));
+		});
+	}
+
+	@Override
+	public Optional<UserRole> findRoleByName(String name) {
+		return Observability.observe("persistence.role.find_by_name",
+				() -> rolesRepository.findByName(name).map(this::toModel));
+	}
+
+	@Override
+	public UserRole saveRole(UserRole role) {
+		return Observability.observe("persistence.role.save", () -> {
+			Role entity = new Role();
+			entity.setId(role.getId());
+			entity.setName(role.getName());
+			return toModel(rolesRepository.save(entity));
+		});
+	}
+
+	private UserAccount toModel(Users entity) {
+		if (entity == null) {
+			return null;
+		}
+
+		List<UserRole> roles = entity.getRoles().stream()
+				.map(this::toModel)
+				.collect(Collectors.toList());
+
+		return new UserAccount(entity.getId(), entity.getName(), entity.getAge(), entity.getEmail(),
+				entity.getPassword(), roles);
+	}
+
+	private UserRole toModel(Role entity) {
+		return new UserRole(entity.getId(), entity.getName());
+	}
+}
+```
+
+### `src/main/java/com/project/loginproject/adapters/out/security/UserDetailsLookupAdapter.java` (alterar)
+```java
+package com.project.loginproject.adapters.out.security;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Repository;
+
+import com.project.loginproject.application.port.out.UserDetailsLookupPort;
+import com.project.loginproject.domain.model.UserAccount;
+import com.project.loginproject.domain.model.UserRole;
+import com.project.loginproject.entities.Users;
+import com.project.loginproject.observability.Observability;
+import com.project.loginproject.repositories.UsersRepository;
+
+@Repository
+public class UserDetailsLookupAdapter implements UserDetailsLookupPort {
+
+	private final UsersRepository usersRepository;
+
+	public UserDetailsLookupAdapter(UsersRepository usersRepository) {
+		this.usersRepository = usersRepository;
+	}
+
+	@Override
+	public UserAccount findByEmail(String email) {
+		return Observability.observe("persistence.user_details.find_by_email", () -> {
+			Users entity = usersRepository.findByEmail(email);
+			if (entity == null) {
+				return null;
+			}
+
+			List<UserRole> roles = entity.getRoles().stream()
+					.map(role -> new UserRole(role.getId(), role.getName()))
+					.collect(Collectors.toList());
+
+			return new UserAccount(entity.getId(), entity.getName(), entity.getAge(), entity.getEmail(),
+					entity.getPassword(), roles);
+		});
+	}
+}
+```
+
+### `src/main/java/com/project/loginproject/adapters/out/security/SpringPasswordHashAdapter.java` (criar)
+```java
+package com.project.loginproject.adapters.out.security;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import com.project.loginproject.application.port.out.PasswordHashPort;
+import com.project.loginproject.observability.Observability;
+
+@Component
+public class SpringPasswordHashAdapter implements PasswordHashPort {
+
+	private final PasswordEncoder passwordEncoder;
+
+	public SpringPasswordHashAdapter(PasswordEncoder passwordEncoder) {
+		this.passwordEncoder = passwordEncoder;
+	}
+
+	@Override
+	public String encode(String rawPassword) {
+		return Observability.observe("security.password.encode", () -> passwordEncoder.encode(rawPassword));
+	}
+}
+```
+
+A instrumentação de coordenação dos casos de uso em `UsersUseCase` e o filtro de correlação já existem e foram preservados. Os novos spans de persistência e codificação registram apenas nomes estáticos de operação e resultado, sem atributos com dados pessoais.
+
 ## Resultado do build e testes
 
 Não executado: este passo disponibiliza acesso de leitura ao repositório, sem ferramenta para executar Maven. Portanto, não há contagem de testes, resultado de build ou artefato gerado a reportar.
+
+## Resultado dos testes
+
+- Comando: `mvn -q -B test`
+- **Falhou (causa: ambiente):** o comando não pôde rodar porque `mvn` não está disponível (`/bin/sh: mvn: command not found`, código 127).
+- Testes executados: nenhum; não há contagem nem falhas de teste a reportar. A falha anterior de permissão do `./mvnw` permanece sem validação.
 
 ## Riscos e pontos de revisão
 
