@@ -2,128 +2,68 @@
 
 ## Regras de negócio cobertas
 
-- **RN-1:** a demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes, conforme informado pelo PO. **Não é possível provar a preservação**: Q-2 não fornece baseline nem evidência de comparação. Os comportamentos abaixo são caracterizações do código atual e não comprovam equivalência com uma versão anterior.
-  - `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`, método `nonNullFields`: retorna `value.isBlank()`. O teste proposto caracteriza `""` e `" "` como `true` e `"a"` como `false` (**suposição**: esses valores representam o limite e o primeiro valor fora dele; não são critérios aprovados).
-  - `src/main/java/com/project/loginproject/application/usecase/UsersUseCase.java`, método `save`: codifica a senha, busca o papel `"USER"`, atribui-o ao usuário e delega o salvamento a `userPersistence.save`. O teste proposto caracteriza esse fluxo (**suposição**: comportamento atual como referência; não comprova preservação histórica).
-- **CA:** não há critérios de aceite definidos nas entradas. HU-01 e HU-02 não têm regras observáveis para testar; Q-1 permanece em aberto.
+- **RN-1 (HU-03):** “A demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes.” Essa regra ampla não está implementada como uma regra local verificável em um método específico. O teste relacionado a **T-14** cobre somente a igualdade de `UserRole`: `src/main/java/com/project/loginproject/domain/model/UserRole.java`, métodos `equals(Object)` e `hashCode()`. O código considera iguais papéis cujos campos `id` e `name` são iguais, e calcula o hash com base nesses campos. Isso não comprova a preservação integral do comportamento; a baseline e a evidência comparativa de **Q-2** continuam pendentes.
+- **Sem CA testável:** a Inception não definiu critérios de aceite testáveis; portanto, não há **CA-nn.m** a associar aos testes.
 
 ## Plano de testes automatizados
 
-- **TA-01 — RN-1 (caracterização; não comprova equivalência histórica):** nível unitário. **Dado** `UsersUseCase`, **quando** `nonNullFields` recebe `""`, `" "` e `"a"`, **então** retorna `true`, `true` e `false`, respectivamente. Esses valores são uma **suposição** de limite e primeiro valor fora dele, inferida da chamada a `String.isBlank()` em `UsersUseCase.nonNullFields`. **Já existe:** `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java`, teste `T01_T06_validatesBlankAndNonBlankValues`, que cobre `" "` e `"valor"`. **Falta:** incluir `""` e `"a"` explicitamente.
-- **TA-02 — RN-1 (caracterização; não comprova equivalência histórica):** nível unitário. **Dado** um usuário com senha `"raw"`, codificador que retorna `"encoded"` e papel `"USER"` disponível, **quando** `UsersUseCase.save` é chamado, **então** a senha é codificada, o papel é atribuído e `UserPersistencePort.save` é chamado. **Já existe:** `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java`, teste `T01_T06_signupDelegatesObservedOperations`; cobre esse fluxo.
-- **TA-03 — RN-1 (caracterização dos contratos observados; não comprova equivalência histórica):** nível unitário. **Dado** solicitações de cadastro válidas, com e-mail vazio ou com e-mail já existente, **quando** `UsersResource.insert` é chamado, **então** o cadastro válido retorna HTTP 200 e `"User registered successfully"`, e os casos inválidos lançam `EmptyFieldsException` ou `ExistingEmailException`, sem salvar o usuário. **Já existe:** `src/test/java/com/project/loginproject/resources/UsersResourceCompatibilityTests.java`, testes `T01_T07_signupReturnsObservedSuccessBody`, `T01_T07_signupRejectsBlankEmail` e `T01_T07_signupRejectsExistingEmail`.
-- **TA-04 — RN-1:** nível de integração. Comparar a saída dos fluxos existentes com uma baseline anterior aprovada, incluindo cadastro, autenticação, consulta e alteração de autoridade. **Dados e resultados esperados:** dependem de Q-2; sem baseline e evidência definidos, o teste não pode ser especificado nem afirmar preservação.
-- **HU-01 e HU-02:** não há CA testáveis nas entradas. Critérios observáveis para arquitetura hexagonal e SOLID dependem de Q-1; portanto, não é possível definir testes de conformidade sem inventar requisitos.
+- **TA-01 — RN-1 / T-14:** nível unitário. **Já existe** em `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `T14_rolesWithSameValuesAreEqual`. Dado papéis com valores `(2, "USER")`, `(3, "USER")` e `(2, "ADMIN")`; quando comparados; então os papéis com valores iguais são iguais e têm o mesmo hash, e a diferença em `id` ou `name` resulta em desigualdade. Esse teste verifica a igualdade por valor em `UserRole.equals(Object)` e `UserRole.hashCode()`; não comprova sozinho a preservação integral exigida por RN-1, cuja baseline permanece pendente em Q-2.
+- **TA-02 — RN-1 / T-14:** nível unitário. **Falta** no repositório; priorizar. Dado papéis com ambos os campos nulos, com `id` nulo e `name` `"USER"`, e com `id` `1` e `name` nulo; quando comparados; então papéis com campos nulos correspondentes são iguais e têm o mesmo hash, a diferença em qualquer campo resulta em desigualdade, a instância é igual a si mesma e não é igual a `null`.
+- **Critérios de aceite:** não há CA testável definido na Inception. A cobertura acima se limita ao comportamento de igualdade de `UserRole` alterado em T-14; não substitui a referência comparativa ainda pendente em Q-2.
 
 ## Testes implementados
 
-### `src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java` (alterar)
+### `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java` (alterar)
 
 ```java
-package com.project.loginproject.application.usecase;
+package com.project.loginproject.domain.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
-import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.project.loginproject.application.port.out.PasswordHashPort;
-import com.project.loginproject.application.port.out.UserPersistencePort;
-import com.project.loginproject.domain.model.UserAccount;
-import com.project.loginproject.domain.model.UserRole;
-
-@ExtendWith(MockitoExtension.class)
-class UsersUseCaseCompatibilityTests {
-
-	@Mock
-	private UserPersistencePort persistence;
-
-	@Mock
-	private PasswordHashPort passwordHash;
-
-	@InjectMocks
-	private UsersUseCase useCase;
+class UserRoleTests {
 
 	@Test
-	@DisplayName("T-01/T-06 cadastro codifica a senha, atribui USER e salva")
-	void T01_T06_signupDelegatesObservedOperations() {
-		UserAccount user = new UserAccount();
-		user.setPassword("raw");
-		UserRole role = new UserRole(2, "USER");
-		when(passwordHash.encode("raw")).thenReturn("encoded");
-		when(persistence.findRoleByName("USER")).thenReturn(Optional.of(role));
-		when(persistence.save(user)).thenReturn(user);
-
-		UserAccount saved = useCase.save(user);
-
-		assertEquals("encoded", saved.getPassword());
-		assertEquals(role, saved.getRoles().get(0));
-		verify(passwordHash).encode("raw");
-		verify(persistence).findRoleByName("USER");
-		verify(persistence).save(user);
-	}
-
-	@Test
-	@DisplayName("TA-01 RN-1 caracteriza valores vazios, em branco e o primeiro valor não vazio")
-	void TA01_validatesBlankAndFirstNonBlankValues() {
-		assertTrue(useCase.nonNullFields(""));
-		assertTrue(useCase.nonNullFields(" "));
-		assertFalse(useCase.nonNullFields("a"));
-		assertFalse(useCase.nonNullFields("valor"));
-	}
-
-	@Test
-	@DisplayName("T-01/T-06 delega verificação de e-mail")
-	void T01_T06_checksWhetherEmailExists() {
-		when(persistence.existsByEmail("user@example.test")).thenReturn(true);
-
-		assertTrue(useCase.existsByEmail("user@example.test"));
-		verify(persistence).existsByEmail("user@example.test");
-	}
-
-	@Test
-	@DisplayName("T-01/T-06 atribui papel e persiste usuário")
-	void T01_T06_changesUserAuthorities() {
+	@DisplayName("T-02 representa id e nome do papel")
+	void T02_roleFieldsAreAvailable() {
 		UserRole role = new UserRole(1, "ADMIN");
-		UserAccount user = new UserAccount();
-		when(persistence.findRoleByName("ADMIN")).thenReturn(Optional.of(role));
-		when(persistence.findByEmail("user@example.test")).thenReturn(user);
-		when(persistence.save(user)).thenReturn(user);
 
-		useCase.setAuthorities("user@example.test", "ADMIN");
-
-		assertEquals(role, user.getRoles().get(0));
-		verify(persistence).save(user);
+		assertEquals(1, role.getId());
+		assertEquals("ADMIN", role.getName());
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 delega salvamento de papel")
-	void T01_T06_savesRole() {
-		UserRole role = new UserRole(1, "ADMIN");
-		when(persistence.saveRole(role)).thenReturn(role);
+	@DisplayName("TA-01 / T-14 compara papéis por id e nome")
+	void TA01_T14_rolesWithSameValuesAreEqual() {
+		UserRole first = new UserRole(2, "USER");
+		UserRole sameValues = new UserRole(2, "USER");
+		UserRole differentId = new UserRole(3, "USER");
+		UserRole differentName = new UserRole(2, "ADMIN");
 
-		assertEquals(role, useCase.saveRole(role));
-		verify(persistence).saveRole(role);
+		assertEquals(first, sameValues);
+		assertEquals(first.hashCode(), sameValues.hashCode());
+		assertNotEquals(first, differentId);
+		assertNotEquals(first, differentName);
+		assertNotEquals(first, null);
 	}
 
 	@Test
-	@DisplayName("T-01/T-06 delega busca de usuário pela senha")
-	void T01_T06_findsUserByPassword() {
-		UserAccount user = new UserAccount();
-		when(persistence.findByPassword("encoded")).thenReturn(user);
+	@DisplayName("TA-02 / T-14 trata identidade e campos nulos")
+	void TA02_T14_roleEqualityHandlesIdentityAndNullValues() {
+		UserRole role = new UserRole(null, null);
+		UserRole sameNullValues = new UserRole(null, null);
+		UserRole differentId = new UserRole(1, null);
+		UserRole differentName = new UserRole(null, "USER");
 
-		assertEquals(user, useCase.findByPassword("encoded"));
-		verify(persistence).findByPassword("encoded");
+		assertEquals(role, role);
+		assertEquals(role, sameNullValues);
+		assertEquals(role.hashCode(), sameNullValues.hashCode());
+		assertNotEquals(role, null);
+		assertNotEquals(role, differentId);
+		assertNotEquals(role, differentName);
 	}
 }
 ```
@@ -131,7 +71,6 @@ class UsersUseCaseCompatibilityTests {
 ## Resultado da execução
 
 - **Comando:** `./mvnw -q -B test`
-- **Resultado:** passou; 26 testes executados, 0 falhas, 0 erros e 0 ignorados.
-- **Falhas:** nenhuma.
-- **Causa provável:** não se aplica.
-- **RN-1:** a suíte caracteriza comportamentos atuais, mas não comprova equivalência com uma baseline anterior. O teste de integração TA-04 permanece sem especificação e execução por depender da resposta à Q-2.
+- **Resultado:** falhou; 34 testes executados, 0 falhas de asserção, 3 erros e 0 testes ignorados.
+- **Erros:** `UserRoleTests.T02_roleFieldsAreAvailable` (`UserRoleTests.java:14`), `TA01_T14_rolesWithSameValuesAreEqual` (`UserRoleTests.java:23`) e `TA02_T14_roleEqualityHandlesIdentityAndNullValues` (`UserRoleTests.java:38`). Todos reportam `UserRole cannot be resolved to a type`.
+- **Causa provável:** problema de compilação ou resolução da classe pelo teste. `UserRole.java` existe no pacote correspondente; a execução não permite concluir que a igualdade por valor falhou. A falha impede validar **RN-1 (HU-03)** para o comportamento coberto por **T-14**.
