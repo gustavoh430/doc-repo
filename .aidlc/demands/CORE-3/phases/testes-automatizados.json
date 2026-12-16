@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-tests",
-  "status": "failed",
+  "status": "ready",
   "artifacts": [
     {
       "id": "28ddab79-122c-4cf0-80a0-670bd04e8455",
@@ -394,93 +394,6 @@
     "files": 2,
     "at": "2026-12-15T23:23:17.548Z"
   },
-  "run": {
-    "startedAt": "2026-12-16T00:29:36.777Z",
-    "progress": 100,
-    "steps": [
-      {
-        "kind": "agent",
-        "refId": "ag-test-automation-engineer",
-        "name": "Test Automation Engineer",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-ler-regras-de-negocio",
-        "name": "Ler regras de negócio",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-planejar-testes-automatizados",
-        "name": "Planejar testes automatizados",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-implementar-testes-automatizados",
-        "name": "Implementar testes automatizados",
-        "version": "1.0.0",
-        "status": "done",
-        "progress": 100
-      },
-      {
-        "kind": "skill",
-        "refId": "sk-executar-testes-automatizados",
-        "name": "Executar testes automatizados",
-        "version": "1.0.0",
-        "status": "failed",
-        "progress": 100
-      }
-    ],
-    "resume": true,
-    "resumeFrom": "Executar testes automatizados",
-    "note": "valide o que deu de errado, corrija e, somente depois, execute o teste",
-    "finishedAt": "2026-12-16T00:30:03.984Z"
-  },
-  "resume": {
-    "fromStep": 4,
-    "stepName": "Executar testes automatizados",
-    "draft": "# Automatized tests · CORE-3\n\n## Regras de negócio cobertas\n\n- **RN-1 (HU-03):** “A demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes.” Essa regra ampla não está implementada como uma regra local verificável em um método específico. O teste relacionado a **T-14** cobre somente a igualdade de `UserRole`: `src/main/java/com/project/loginproject/domain/model/UserRole.java`, métodos `equals(Object)` e `hashCode()`. O código considera iguais papéis cujos campos `id` e `name` são iguais, e calcula o hash com base nesses campos. Isso não comprova a preservação integral do comportamento; a baseline e a evidência comparativa de **Q-2** continuam pendentes.\n- **Sem CA testável:** a Inception não definiu critérios de aceite testáveis; portanto, não há **CA-nn.m** a associar aos testes.\n\n## Plano de testes automatizados\n\n- **TA-01 — RN-1 / T-14:** nível unitário. **Já existe** em `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `T14_rolesWithSameValuesAreEqual`. Dado papéis com valores `(2, \"USER\")`, `(3, \"USER\")` e `(2, \"ADMIN\")`; quando comparados; então os papéis com valores iguais são iguais e têm o mesmo hash, e a diferença em `id` ou `name` resulta em desigualdade. Esse teste verifica a igualdade por valor em `UserRole.equals(Object)` e `UserRole.hashCode()`; não comprova sozinho a preservação integral exigida por RN-1, cuja baseline permanece pendente em Q-2.\n- **TA-02 — RN-1 / T-14:** nível unitário. **Falta** no repositório; priorizar. Dado papéis com ambos os campos nulos, com `id` nulo e `name` `\"USER\"`, e com `id` `1` e `name` nulo; quando comparados; então papéis com campos nulos correspondentes são iguais e têm o mesmo hash, a diferença em qualquer campo resulta em desigualdade, a instância é igual a si mesma e não é igual a `null`.\n- **Critérios de aceite:** não há CA testável definido na Inception. A cobertura acima se limita ao comportamento de igualdade de `UserRole` alterado em T-14; não substitui a referência comparativa ainda pendente em Q-2.\n\n## Testes implementados\n\n### `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java` (alterar)\n\n```java\npackage com.project.loginproject.domain.model;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nclass UserRoleTests {\n\n\t@Test\n\t@DisplayName(\"T-02 representa id e nome do papel\")\n\tvoid T02_roleFieldsAreAvailable() {\n\t\tUserRole role = new UserRole(1, \"ADMIN\");\n\n\t\tassertEquals(1, role.getId());\n\t\tassertEquals(\"ADMIN\", role.getName());\n\t}\n\n\t@Test\n\t@DisplayName(\"TA-01 / T-14 compara papéis por id e nome\")\n\tvoid TA01_T14_rolesWithSameValuesAreEqual() {\n\t\tUserRole first = new UserRole(2, \"USER\");\n\t\tUserRole sameValues = new UserRole(2, \"USER\");\n\t\tUserRole differentId = new UserRole(3, \"USER\");\n\t\tUserRole differentName = new UserRole(2, \"ADMIN\");\n\n\t\tassertEquals(first, sameValues);\n\t\tassertEquals(first.hashCode(), sameValues.hashCode());\n\t\tassertNotEquals(first, differentId);\n\t\tassertNotEquals(first, differentName);\n\t\tassertNotEquals(first, null);\n\t}\n\n\t@Test\n\t@DisplayName(\"TA-02 / T-14 trata identidade e campos nulos\")\n\tvoid TA02_T14_roleEqualityHandlesIdentityAndNullValues() {\n\t\tUserRole role = new UserRole(null, null);\n\t\tUserRole sameNullValues = new UserRole(null, null);\n\t\tUserRole differentId = new UserRole(1, null);\n\t\tUserRole differentName = new UserRole(null, \"USER\");\n\n\t\tassertEquals(role, role);\n\t\tassertEquals(role, sameNullValues);\n\t\tassertEquals(role.hashCode(), sameNullValues.hashCode());\n\t\tassertNotEquals(role, null);\n\t\tassertNotEquals(role, differentId);\n\t\tassertNotEquals(role, differentName);\n\t}\n}\n```\n",
-    "local": {
-      "branch": "aidlc/core-3-teste-v2",
-      "base": "aidlc/core-3-teste",
-      "applied": {
-        "src/test/java/com/project/loginproject/domain/model/UserRoleTests.java": "alterar",
-        "src/test/java/com/project/loginproject/application/usecase/UsersUseCaseCompatibilityTests.java": "alterar"
-      }
-    },
-    "signals": [],
-    "pauses": [],
-    "trace": [
-      {
-        "name": "Test Automation Engineer",
-        "chars": 3125,
-        "ms": 16257
-      },
-      {
-        "name": "Ler regras de negócio",
-        "chars": 795,
-        "ms": 5401
-      },
-      {
-        "name": "Planejar testes automatizados",
-        "chars": 1229,
-        "ms": 6525
-      },
-      {
-        "name": "Implementar testes automatizados",
-        "chars": 1707,
-        "ms": 5788
-      }
-    ]
-  },
   "toFix": [
     {
       "id": "ac441c0a-8547-4eaa-b9ef-32d4c22ac593",
@@ -524,15 +437,5 @@
       ],
       "excerpt": "## Resultado da execução\n\n- **Comando:** `./mvnw -q -B test`\n- **Resultado:** falhou; 34 testes executados, 0 falhas de asserção, 3 erros e 0 testes ignorados.\n- **Falhas:** `UserRoleTests.T02_roleFieldsAreAvailable` (`UserRoleTests.java:14`), `TA01_T14_rolesWithSameValuesAreEqual` (`UserRoleTests.java:23`) e `TA02_T14_roleEqualityHandlesIdentityAndNullValues` (`UserRoleTests.java:38`). Todas reportam `UserRole cannot be resolved to a type`.\n- **Causa provável:** os erros ocorrem na resolução de `UserRole` pelo teste. A classe existe em `src/main/java/com/project/loginproject/domain/model/UserRole.java` e o teste declara o mesmo pacote, mas a execução não esclarece por que a compilação não a resolve. Não foi possível confirmar a causa nem corrigir antes da execução; portanto, **RN-1 (HU-03)** não foi validada para o comportamento de **T-14**. A falha está na compilação/resolução do teste, não há evidência de falha na lógica de igualdade do código de produção."
     }
-  ],
-  "failure": {
-    "at": "2026-12-16T00:30:03.985Z",
-    "step": "Executar testes automatizados",
-    "kind": "skill",
-    "cause": "codigo",
-    "reason": "Os três testes de UserRoleTests não resolvem UserRole, impedindo validar RN-1 (HU-03) e T-14.",
-    "artifactId": "8dfc048e-63a0-4acd-bacf-99f9682bb924",
-    "log": "[21:29:38] CORE-3 · Automatized tests · pipeline com 5 passo(s): agente Test Automation Engineer → skill Ler regras de negócio → skill Planejar testes automatizados → skill Implementar testes automatizados → skill Executar testes automatizados · lê o código de /Users/gustavohenriquedeoliveiragodinho/Documents/Documentos/codigo/loginproject\n[21:29:38] CORE-3 · Automatized tests · passo 1 concluído.\n[21:29:38] CORE-3 · Automatized tests · passo 2 concluído.\n[21:29:38] CORE-3 · Automatized tests · passo 3 concluído.\n[21:29:38] CORE-3 · Automatized tests · passo 4 concluído.\n[21:29:38] CORE-3 · Automatized tests · retomando do passo 5 (Executar testes automatizados); os 4 passo(s) anteriores ficam como estavam.\n[21:29:38] CORE-3 · Automatized tests · passo 5: skill Executar testes automatizados → modelo…\n[21:29:42] CORE-3 · Automatized tests · ler_arquivo {\"caminho\":\"src/test/java/com/project/loginproject/domain/model/UserRoleTests.java\"}\n[21:29:42] CORE-3 · Automatized tests · ler_arquivo {\"caminho\":\"src/main/java/com/project/loginproject/domain/model/UserRole.java\"}\n[21:29:42] CORE-3 · Automatized tests · ler_arquivo {\"caminho\":\"pom.xml\"}\n[21:29:42] CORE-3 · Automatized tests · ler_arquivo {\"caminho\":\"src/test/java/com/project/loginproject/domain/model/UserAccountTests.java\"}\n[21:29:49] CORE-3 · Automatized tests · executar_comando {\"comando\":\"./mvnw -q -B test\"}\n[21:29:53] CORE-3 · Automatized tests · $ ./mvnw -q -B test  (em /Users/gustavohenriquedeoliveiragodinho/Documents/Documentos/codigo/loginproject)\n[21:29:55] CORE-3 · Automatized tests ·   → código 1 em 2 s\n[21:30:03] CORE-3 · Automatized tests · Executar testes automatizados: FALHA (codigo): Os três testes de UserRoleTests não resolvem UserRole, impedindo validar RN-1 (HU-03) e T-14.\n[21:30:03] CORE-3 · Automatized tests · passo 5 concluído.\n[21:30:03] CORE-3 · Automatized tests · passo 5 concluído.\n[21:30:03] CORE-3 · Automatized tests · artefato gerado por Auto (Copilot) (4741 caracteres).\n[21:30:03] CORE-3 · Automatized tests · falha em Executar testes automatizados: Os três testes de UserRoleTests não resolvem UserRole, impedindo validar RN-1 (HU-03) e T-14.",
-    "note": "valide o que deu de errado, corrija e, somente depois, execute o teste"
-  }
+  ]
 }
