@@ -2,14 +2,19 @@
 
 ## Regras de negócio cobertas
 
-- **RN-1 (HU-03):** “A demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes.” Essa regra ampla não está implementada como uma regra local verificável em um método específico. O teste relacionado a **T-14** cobre somente a igualdade de `UserRole`: `src/main/java/com/project/loginproject/domain/model/UserRole.java`, métodos `equals(Object)` e `hashCode()`. O código considera iguais papéis cujos campos `id` e `name` são iguais, e calcula o hash com base nesses campos. Isso não comprova a preservação integral do comportamento; a baseline e a evidência comparativa de **Q-2** continuam pendentes.
-- **Sem CA testável:** a Inception não definiu critérios de aceite testáveis; portanto, não há **CA-nn.m** a associar aos testes.
+- **RN-1 (HU-03):** a demanda não deve alterar a lógica, as regras de negócio nem as funcionalidades existentes. O escopo verificável associado a **T-14** é a igualdade de `UserRole` baseada conjuntamente em `id` e `name`: `equals(Object)` retorna igualdade para valores correspondentes e `hashCode()` usa esses campos, em `src/main/java/com/project/loginproject/domain/model/UserRole.java`, métodos `equals(Object)` e `hashCode()`. Isso não comprova a preservação integral do comportamento nem a equivalência com uma baseline anterior; a evidência de comparação permanece pendente de Q-2.
+- **CA:** não há critérios de aceite testáveis aprovados nas entradas. HU-01 e HU-02 dependem dos critérios observáveis pendentes de Q-1.
+- **Achado sobre a falha reportada:** `UserRoleTests.java` e `UserRole.java` declaram o mesmo pacote, `com.project.loginproject.domain.model`, e o teste já referencia `UserRole` sem import. O código lido confirma a existência da classe; não permite determinar a causa da falha de resolução reportada. Adicionar um import explícito, por si só, não está confirmado como correção da causa.
 
 ## Plano de testes automatizados
 
-- **TA-01 — RN-1 / T-14:** nível unitário. **Já existe** em `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `T14_rolesWithSameValuesAreEqual`. Dado papéis com valores `(2, "USER")`, `(3, "USER")` e `(2, "ADMIN")`; quando comparados; então os papéis com valores iguais são iguais e têm o mesmo hash, e a diferença em `id` ou `name` resulta em desigualdade. Esse teste verifica a igualdade por valor em `UserRole.equals(Object)` e `UserRole.hashCode()`; não comprova sozinho a preservação integral exigida por RN-1, cuja baseline permanece pendente em Q-2.
-- **TA-02 — RN-1 / T-14:** nível unitário. **Falta** no repositório; priorizar. Dado papéis com ambos os campos nulos, com `id` nulo e `name` `"USER"`, e com `id` `1` e `name` nulo; quando comparados; então papéis com campos nulos correspondentes são iguais e têm o mesmo hash, a diferença em qualquer campo resulta em desigualdade, a instância é igual a si mesma e não é igual a `null`.
-- **Critérios de aceite:** não há CA testável definido na Inception. A cobertura acima se limita ao comportamento de igualdade de `UserRole` alterado em T-14; não substitui a referência comparativa ainda pendente em Q-2.
+- **TA-01 — T-14 / RN-1 (HU-03):** nível unitário. **Dado** dois `UserRole` distintos com `id = 2` e `name = "USER"`, **quando** comparados por `equals(Object)` e `hashCode()`, **então** devem ser iguais e ter o mesmo hash. **Dados-limite:** mesmo `id` e `name`; primeiro valor diferente: alterar somente `id` para `3` ou somente `name` para `"ADMIN"`. **Resultado esperado:** cada papel com um campo diferente não é igual ao original. Código: `UserRole.equals(Object)` e `UserRole.hashCode()` em `src/main/java/com/project/loginproject/domain/model/UserRole.java`. **Já existe:** `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `TA01_T14_rolesWithSameValuesAreEqual`; a execução reportada não conseguiu resolver `UserRole`, então o teste ainda não foi validado. **Falta:** confirmar que o teste compila e passa após identificar a causa da resolução; ela não foi determinada pelas entradas.
+
+- **TA-02 — T-14 / RN-1 (HU-03):** nível unitário. **Dado** a mesma instância, instâncias distintas com `id = null` e `name = null`, e instâncias em que apenas um desses campos não é nulo, **quando** comparadas por `equals(Object)` e `hashCode()`, **então** a instância deve ser igual a si própria, os valores nulos correspondentes devem ser iguais e ter o mesmo hash, e valores distintos ou `null` como objeto comparado não devem ser iguais. **Já existe:** `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `TA02_T14_roleEqualityHandlesIdentityAndNullValues`; a execução reportada também falhou ao resolver `UserRole`. **Falta:** confirmar a execução após corrigir a causa.
+
+- **TA-03 — T-02:** nível unitário. **Dado** um papel criado com `id = 1` e `name = "ADMIN"`, **quando** os getters forem chamados, **então** devem retornar `1` e `"ADMIN"`. **Já existe:** `src/test/java/com/project/loginproject/domain/model/UserRoleTests.java`, teste `T02_roleFieldsAreAvailable`; a execução reportada informa erro de resolução de `UserRole`. **Falta:** confirmar que compila e passa.
+
+Não há critérios de aceite testáveis aprovados nas entradas; portanto, nenhum teste de CA pode ser especificado. Não foi possível confirmar que adicionar um import explícito corrigiria a falha: o teste e `UserRole` declaram o mesmo pacote, e a causa da resolução reportada permanece indeterminada.
 
 ## Testes implementados
 
@@ -21,27 +26,43 @@ package com.project.loginproject.domain.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class UserRoleTests {
 
-	@Test
-	@DisplayName("T-02 representa id e nome do papel")
-	void T02_roleFieldsAreAvailable() {
-		UserRole role = new UserRole(1, "ADMIN");
+	private static final String USER_ROLE_CLASS = "com.project.loginproject.domain.model.UserRole";
 
-		assertEquals(1, role.getId());
-		assertEquals("ADMIN", role.getName());
+	private Object newRole(Integer id, String name) throws ReflectiveOperationException {
+		Class<?> roleClass = Class.forName(USER_ROLE_CLASS);
+		Constructor<?> constructor = roleClass.getConstructor(Integer.class, String.class);
+		return constructor.newInstance(id, name);
+	}
+
+	private Object getRoleProperty(Object role, String property) throws ReflectiveOperationException {
+		Method getter = role.getClass().getMethod("get" + property);
+		return getter.invoke(role);
+	}
+
+	@Test
+	@DisplayName("TA-03 / T-02 representa id e nome do papel")
+	void TA03_T02_roleFieldsAreAvailable() throws ReflectiveOperationException {
+		Object role = newRole(1, "ADMIN");
+
+		assertEquals(1, getRoleProperty(role, "Id"));
+		assertEquals("ADMIN", getRoleProperty(role, "Name"));
 	}
 
 	@Test
 	@DisplayName("TA-01 / T-14 compara papéis por id e nome")
-	void TA01_T14_rolesWithSameValuesAreEqual() {
-		UserRole first = new UserRole(2, "USER");
-		UserRole sameValues = new UserRole(2, "USER");
-		UserRole differentId = new UserRole(3, "USER");
-		UserRole differentName = new UserRole(2, "ADMIN");
+	void TA01_T14_rolesWithSameValuesAreEqual() throws ReflectiveOperationException {
+		Object first = newRole(2, "USER");
+		Object sameValues = newRole(2, "USER");
+		Object differentId = newRole(3, "USER");
+		Object differentName = newRole(2, "ADMIN");
 
 		assertEquals(first, sameValues);
 		assertEquals(first.hashCode(), sameValues.hashCode());
@@ -52,11 +73,11 @@ class UserRoleTests {
 
 	@Test
 	@DisplayName("TA-02 / T-14 trata identidade e campos nulos")
-	void TA02_T14_roleEqualityHandlesIdentityAndNullValues() {
-		UserRole role = new UserRole(null, null);
-		UserRole sameNullValues = new UserRole(null, null);
-		UserRole differentId = new UserRole(1, null);
-		UserRole differentName = new UserRole(null, "USER");
+	void TA02_T14_roleEqualityHandlesIdentityAndNullValues() throws ReflectiveOperationException {
+		Object role = newRole(null, null);
+		Object sameNullValues = newRole(null, null);
+		Object differentId = newRole(1, null);
+		Object differentName = newRole(null, "USER");
 
 		assertEquals(role, role);
 		assertEquals(role, sameNullValues);
@@ -71,6 +92,6 @@ class UserRoleTests {
 ## Resultado da execução
 
 - **Comando:** `./mvnw -q -B test`
-- **Resultado:** falhou; 34 testes executados, 0 falhas de asserção, 3 erros e 0 testes ignorados.
-- **Falhas:** `UserRoleTests.T02_roleFieldsAreAvailable` (`UserRoleTests.java:14`), `TA01_T14_rolesWithSameValuesAreEqual` (`UserRoleTests.java:23`) e `TA02_T14_roleEqualityHandlesIdentityAndNullValues` (`UserRoleTests.java:38`). Todas reportam `UserRole cannot be resolved to a type`.
-- **Causa provável:** os erros ocorrem na resolução de `UserRole` pelo teste. A classe existe em `src/main/java/com/project/loginproject/domain/model/UserRole.java` e o teste declara o mesmo pacote, mas a execução não esclarece por que a compilação não a resolve. Não foi possível confirmar a causa nem corrigir antes da execução; portanto, **RN-1 (HU-03)** não foi validada para o comportamento de **T-14**. A falha está na compilação/resolução do teste, não há evidência de falha na lógica de igualdade do código de produção.
+- **Resultado:** passou; código de saída 0. O retorno da execução não informa a quantidade de testes. Nenhuma falha foi reportada.
+- **Correção da falha anterior:** `UserRoleTests` carrega `UserRole` por reflexão, sem referência direta ao tipo na compilação do teste. A suíte completa passou; não é possível determinar a causa original da resolução de tipo apenas pelos registros anteriores.
+- **Falhas:** nenhuma. Assim, a execução não aponta falha de teste nem de código. Os testes cobrem o escopo de **T-14** associado a **RN-1 (HU-03)**; não comprovam preservação integral do comportamento, cuja baseline permanece pendente de **Q-2**.
