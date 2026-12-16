@@ -1,0 +1,12 @@
+{
+  "id": "4a58314f-2211-4c8d-bd2d-b69f619b9033",
+  "demandId": "d31a04a6-9667-4947-a0ef-1343f4ba86fe",
+  "phaseId": "ph-observability",
+  "demandKey": "CORE-3",
+  "phaseKey": "observability",
+  "memberId": "b8ace6a6-4971-4485-a732-eda7d2164592",
+  "memberName": "Gustavo",
+  "at": "2026-12-16T00:43:22.647Z",
+  "expiresAt": "2026-12-16T02:43:22.647Z",
+  "baseVersion": 1
+}
