@@ -680,7 +680,7 @@
       "key": "implementar-mudanca",
       "name": "Implementar mudança",
       "description": "Escreve os arquivos de produção completos e a rastreabilidade tarefa → código.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "origin": "builtin",
       "tags": [
         "engineering"

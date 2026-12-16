@@ -1,7 +1,7 @@
 ---
 ferramentas: ler-codigo
 ao-concluir: aplicar-no-workspace
-compilar: ./mvnw -q -B -DskipTests compile | ./mvnw clean package
+compilar: ./mvnw -q -B -DskipTests compile | ./mvnw clean package | ./mvnw spring-boot:run
 ---
 Escreva "Código de produção" e "Rastreabilidade".
 Código de produção: um bloco por arquivo no formato obrigatório (### `caminho` (criar|alterar|remover) + bloco com o conteúdo COMPLETO). Implemente todas as T-nn do plano. Antes de alterar, leia o arquivo atual e preserve o que não faz parte da mudança.
