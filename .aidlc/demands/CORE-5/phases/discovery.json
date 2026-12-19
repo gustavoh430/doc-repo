@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "ready",
+  "status": "failed",
   "artifacts": [],
   "conversation": {
     "status": "complete",
@@ -56,5 +56,31 @@
       }
     ],
     "completedAt": "2026-12-19T11:52:21.276Z"
-  }
+  },
+  "failure": {
+    "at": "2026-12-19T11:53:27.139Z",
+    "step": "",
+    "kind": "execucao",
+    "cause": "execucao",
+    "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+    "artifactId": null,
+    "log": "[08:53:26] CORE-5 · Discovery · falhou: GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações."
+  },
+  "toFix": [
+    {
+      "id": "59e811da-da62-4702-9a2c-383ba28f77fe",
+      "at": "2026-12-19T11:53:27.139Z",
+      "phaseKey": "discovery",
+      "phaseName": "Discovery",
+      "step": "",
+      "kind": "execucao",
+      "itemKey": "",
+      "cause": "execucao",
+      "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+      "repo": "",
+      "problems": [],
+      "commands": [],
+      "excerpt": ""
+    }
+  ]
 }
