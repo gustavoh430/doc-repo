@@ -3,7 +3,7 @@
   "status": "ready",
   "artifacts": [],
   "conversation": {
-    "status": "open",
+    "status": "complete",
     "messages": [
       {
         "id": "d7b209b5-4978-4964-8c9b-5286ff38b7a4",
@@ -54,6 +54,7 @@
         "by": "Agente de discovery",
         "at": "2026-12-19T11:50:31.009Z"
       }
-    ]
+    ],
+    "completedAt": "2026-12-19T11:52:21.276Z"
   }
 }

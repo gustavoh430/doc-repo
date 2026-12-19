@@ -1,6 +1,6 @@
 # Conversa de Discovery · CORE-5
 
-Status: em andamento
+Status: concluída
 
 **Agente:** Qual problema queremos resolver e para quem?
 
