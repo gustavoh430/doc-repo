@@ -39,6 +39,13 @@
         "text": "Qual resultado esperamos e como saberemos que deu certo (métricas)?",
         "by": "Agente de discovery",
         "at": "2026-12-19T11:46:31.052Z"
+      },
+      {
+        "id": "ba682c52-56f9-44ac-9331-123ff194db8b",
+        "role": "po",
+        "text": "Esperamos que nao haja mais apontamentos o archunit na esteira",
+        "by": "Gustavo",
+        "at": "2026-12-19T11:50:28.273Z"
       }
     ]
   }

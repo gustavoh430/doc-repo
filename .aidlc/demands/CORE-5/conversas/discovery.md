@@ -11,3 +11,5 @@ Status: em andamento
 **PO (Gustavo):** Estamos fora do padrao e, por isso, logo seremos bloqueados na esteira de desenvolvimento
 
 **Agente:** Qual resultado esperamos e como saberemos que deu certo (métricas)?
+
+**PO (Gustavo):** Esperamos que nao haja mais apontamentos o archunit na esteira
