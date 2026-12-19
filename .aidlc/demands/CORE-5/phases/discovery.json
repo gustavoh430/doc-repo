@@ -32,6 +32,13 @@
         "text": "Estamos fora do padrao e, por isso, logo seremos bloqueados na esteira de desenvolvimento",
         "by": "Gustavo",
         "at": "2026-12-19T11:46:28.502Z"
+      },
+      {
+        "id": "1f993172-7814-4ceb-ab01-b859adf84ac2",
+        "role": "agent",
+        "text": "Qual resultado esperamos e como saberemos que deu certo (métricas)?",
+        "by": "Agente de discovery",
+        "at": "2026-12-19T11:46:31.052Z"
       }
     ]
   }

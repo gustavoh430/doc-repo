@@ -9,3 +9,5 @@ Status: em andamento
 **Agente:** Como isso acontece hoje? Quais são as dores do processo atual?
 
 **PO (Gustavo):** Estamos fora do padrao e, por isso, logo seremos bloqueados na esteira de desenvolvimento
+
+**Agente:** Qual resultado esperamos e como saberemos que deu certo (métricas)?
