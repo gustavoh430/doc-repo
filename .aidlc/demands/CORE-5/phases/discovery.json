@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "ready",
+  "status": "failed",
   "artifacts": [],
   "conversation": {
     "status": "complete",
@@ -59,21 +59,6 @@
   },
   "toFix": [
     {
-      "id": "59e811da-da62-4702-9a2c-383ba28f77fe",
-      "at": "2026-12-19T11:53:27.139Z",
-      "phaseKey": "discovery",
-      "phaseName": "Discovery",
-      "step": "",
-      "kind": "execucao",
-      "itemKey": "",
-      "cause": "execucao",
-      "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
-      "repo": "",
-      "problems": [],
-      "commands": [],
-      "excerpt": ""
-    },
-    {
       "id": "9bc7dc3f-4581-42d2-a9ca-69b57d2016dd",
       "at": "2026-12-19T12:05:09.547Z",
       "phaseKey": "discovery",
@@ -102,6 +87,30 @@
       "problems": [],
       "commands": [],
       "excerpt": ""
+    },
+    {
+      "id": "b163d31b-0c7c-4f66-821d-9d920cf8af38",
+      "at": "2026-12-19T21:49:31.896Z",
+      "phaseKey": "discovery",
+      "phaseName": "Discovery",
+      "step": "",
+      "kind": "execucao",
+      "itemKey": "",
+      "cause": "execucao",
+      "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+      "repo": "",
+      "problems": [],
+      "commands": [],
+      "excerpt": ""
     }
-  ]
+  ],
+  "failure": {
+    "at": "2026-12-19T21:49:31.896Z",
+    "step": "",
+    "kind": "execucao",
+    "cause": "execucao",
+    "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+    "artifactId": null,
+    "log": "[18:49:31] CORE-5 · Discovery · falhou: GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações."
+  }
 }
