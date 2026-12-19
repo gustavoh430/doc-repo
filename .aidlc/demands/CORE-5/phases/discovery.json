@@ -18,6 +18,13 @@
         "text": "quero resolver do problema de arquitetura fora dos padroes do hexagonal",
         "by": "Gustavo",
         "at": "2026-12-19T11:45:47.641Z"
+      },
+      {
+        "id": "ba4314c1-1ab0-4a0d-82dd-8aca45ded3b6",
+        "role": "agent",
+        "text": "Como isso acontece hoje? Quais são as dores do processo atual?",
+        "by": "Agente de discovery",
+        "at": "2026-12-19T11:45:50.218Z"
       }
     ]
   }
