@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "ready",
+  "status": "failed",
   "artifacts": [],
   "conversation": {
     "status": "complete",
@@ -72,6 +72,30 @@
       "problems": [],
       "commands": [],
       "excerpt": ""
+    },
+    {
+      "id": "9bc7dc3f-4581-42d2-a9ca-69b57d2016dd",
+      "at": "2026-12-19T12:05:09.547Z",
+      "phaseKey": "discovery",
+      "phaseName": "Discovery",
+      "step": "",
+      "kind": "execucao",
+      "itemKey": "",
+      "cause": "execucao",
+      "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+      "repo": "",
+      "problems": [],
+      "commands": [],
+      "excerpt": ""
     }
-  ]
+  ],
+  "failure": {
+    "at": "2026-12-19T12:05:09.547Z",
+    "step": "",
+    "kind": "execucao",
+    "cause": "execucao",
+    "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
+    "artifactId": null,
+    "log": "[09:05:09] CORE-5 · Discovery · falhou: GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações."
+  }
 }
