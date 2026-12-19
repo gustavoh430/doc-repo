@@ -46,6 +46,13 @@
         "text": "Esperamos que nao haja mais apontamentos o archunit na esteira",
         "by": "Gustavo",
         "at": "2026-12-19T11:50:28.273Z"
+      },
+      {
+        "id": "1b3d24ad-519c-4b20-9215-33475050772b",
+        "role": "agent",
+        "text": "Quais regras de negócio, restrições regulatórias ou prazos existem?",
+        "by": "Agente de discovery",
+        "at": "2026-12-19T11:50:31.009Z"
       }
     ]
   }

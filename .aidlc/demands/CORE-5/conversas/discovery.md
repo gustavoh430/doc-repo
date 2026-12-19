@@ -13,3 +13,5 @@ Status: em andamento
 **Agente:** Qual resultado esperamos e como saberemos que deu certo (métricas)?
 
 **PO (Gustavo):** Esperamos que nao haja mais apontamentos o archunit na esteira
+
+**Agente:** Quais regras de negócio, restrições regulatórias ou prazos existem?
