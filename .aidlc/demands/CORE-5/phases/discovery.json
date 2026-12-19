@@ -1,5 +1,17 @@
 {
   "phaseId": "ph-discovery",
   "status": "ready",
-  "artifacts": []
+  "artifacts": [],
+  "conversation": {
+    "status": "open",
+    "messages": [
+      {
+        "id": "d7b209b5-4978-4964-8c9b-5286ff38b7a4",
+        "role": "agent",
+        "text": "Qual problema queremos resolver e para quem?",
+        "by": "Agente de discovery",
+        "at": "2026-12-19T11:45:21.165Z"
+      }
+    ]
+  }
 }
