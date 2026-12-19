@@ -25,6 +25,13 @@
         "text": "Como isso acontece hoje? Quais são as dores do processo atual?",
         "by": "Agente de discovery",
         "at": "2026-12-19T11:45:50.218Z"
+      },
+      {
+        "id": "e22c9770-9ef9-485d-bd15-0e76fd54d7e4",
+        "role": "po",
+        "text": "Estamos fora do padrao e, por isso, logo seremos bloqueados na esteira de desenvolvimento",
+        "by": "Gustavo",
+        "at": "2026-12-19T11:46:28.502Z"
       }
     ]
   }

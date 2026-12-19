@@ -7,3 +7,5 @@ Status: em andamento
 **PO (Gustavo):** quero resolver do problema de arquitetura fora dos padroes do hexagonal
 
 **Agente:** Como isso acontece hoje? Quais são as dores do processo atual?
+
+**PO (Gustavo):** Estamos fora do padrao e, por isso, logo seremos bloqueados na esteira de desenvolvimento
