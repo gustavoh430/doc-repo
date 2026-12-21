@@ -1,6 +1,6 @@
 {
   "phaseId": "ph-discovery",
-  "status": "failed",
+  "status": "ready",
   "artifacts": [],
   "conversation": {
     "status": "complete",
@@ -103,14 +103,5 @@
       "commands": [],
       "excerpt": ""
     }
-  ],
-  "failure": {
-    "at": "2026-12-19T21:50:12.444Z",
-    "step": "",
-    "kind": "execucao",
-    "cause": "execucao",
-    "reason": "GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações.",
-    "artifactId": null,
-    "log": "[18:50:12] CORE-5 · Discovery · falhou: GitHub Copilot: instale a Copilot CLI (@github/copilot) e entre com \"/login\" dentro do comando \"copilot\". Ou desligue \"Geração com IA\" em Configurações."
-  }
+  ]
 }
